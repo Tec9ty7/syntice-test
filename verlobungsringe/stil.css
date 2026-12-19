@@ -1,0 +1,84 @@
+/* Gestaltung der Ring-Konfiguratoren: verlobungsringe/ und trauringe/ */
+.vr-kopf { padding: 36px 0 24px; }
+.vr-kopf h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.08; margin: 0 0 8px; }
+.vr-kopf p { margin: 0; color: var(--ink-2); max-width: 80ch; font-size: 16px; }
+.vr { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.vr-links { position: sticky; top: 96px; }
+#drei { position: relative; height: min(66vh, 680px); min-height: 360px; background: #e6e0d7; overflow: hidden; }
+#drei canvas { display: block; width: 100%; height: 100%; }
+#drei > p { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; color: #3a3630; text-align: center; }
+.hat3d #drei > p { display: none; }
+.drei-knoepfe { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: flex; gap: 6px; }
+.drei-knoepfe button { width: 44px; height: 44px; font: inherit; border: 1px solid rgba(255,255,255,.45); background: rgba(20,22,29,.75); color: #fff; cursor: pointer; }
+.drei-knoepfe button:hover { background: rgba(40,44,56,.9); }
+.drei-knoepfe button:focus-visible { outline: 2px solid #e292ab; outline-offset: 2px; }
+.handknopf { position: absolute; left: 12px; top: 12px; z-index: 2; min-height: 44px; padding: 6px 16px; font: inherit; font-size: 14px; border: 1px solid rgba(255,255,255,.45); background: rgba(20,22,29,.75); color: #fff; cursor: pointer; }
+.handknopf:hover { background: rgba(40,44,56,.9); }
+.handknopf:focus-visible { outline: 2px solid #e292ab; outline-offset: 2px; }
+.haut { position: absolute; right: 12px; top: 12px; z-index: 2; display: flex; }
+.haut button { width: 44px; height: 44px; padding: 8px; border: 0; background: none; cursor: pointer; }
+.haut i { display: block; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(20,22,29,.5); }
+.haut button[aria-pressed=true] i { box-shadow: 0 0 0 2px #14161d, 0 0 0 4px #fff; }
+.haut button:focus-visible { outline: 2px solid #14161d; }
+.handnote { position: absolute; left: 12px; bottom: 12px; z-index: 2; max-width: calc(100% - 130px); padding: 4px 10px; background: rgba(20,22,29,.75); color: #fff; font-size: 12px; line-height: 1.4; }
+.an-der-hand canvas { cursor: default !important; }
+.an-der-hand .drei-knoepfe button:nth-child(1), .an-der-hand .drei-knoepfe button:nth-child(2), .an-der-hand .drei-knoepfe button:nth-child(5) { display: none; }
+.vr-note { color: var(--ink-2); font-size: 13px; margin: 10px 0 0; }
+.vr fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 22px 0 24px; min-width: 0; }
+.vr fieldset:first-child { border-top: 0; padding-top: 0; }
+.vr legend { float: left; width: 100%; padding: 0; margin: 0 0 12px; font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+.vr legend ~ * { clear: both; }
+.vr h3 { font: inherit; font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+[data-gruppe] + [data-gruppe] h3 { margin-top: 18px; }
+.wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.wahl.karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wahl label { position: relative; cursor: pointer; }
+.wahl input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.wahl span.feld { display: flex; align-items: center; gap: 10px; min-height: 44px; height: 100%; padding: 8px 14px; border: 1px solid var(--rand); font-size: 14px; line-height: 1.35; }
+.wahl label:hover .feld { border-color: var(--ink); }
+.wahl input:checked + .feld { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--soft); }
+.wahl input:focus-visible + .feld { outline: 2px solid var(--pink); outline-offset: 2px; }
+.wahl.welcher { margin-bottom: 18px; }
+.wahl small { display: block; color: var(--ink-2); font-size: 13px; }
+.wahl b { font-weight: 600; }
+.wahl svg { width: 24px; height: 24px; flex: none; }
+.punkt { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); flex: none; }
+.vr select, .vr input[type=text], .vr textarea { font: inherit; width: 100%; padding: 10px 12px; min-height: 44px; border: 1px solid var(--rand); border-radius: 0; background: #fff; color: var(--ink); }
+.vr select:focus-visible, .vr input[type=text]:focus-visible, .vr textarea:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.vr label.zeile { display: block; font-size: 14px; font-weight: 600; margin: 0 0 14px; }
+.vr label.zeile > * { display: block; font-weight: 400; margin-top: 6px; }
+.vr-ende { border-top: 1px solid var(--ink); padding-top: 22px; }
+.vr-ende h2 { font-size: 28px; margin: 0 0 10px; }
+.vr-ende dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0 0 18px; font-size: 14.5px; }
+.vr-ende dt { color: var(--ink-2); } .vr-ende dd { margin: 0; overflow-wrap: anywhere; }
+.vr-preis { font-size: 26px; font-variant-numeric: tabular-nums; margin: 0; }
+.vr-preis small { font-size: 14px; color: var(--ink-2); }
+.vr-ende .sw-btn { width: 100%; margin: 16px 0 4px; }
+#anfrage textarea { min-height: 260px; resize: vertical; font-size: 14px; }
+.vr-mobil { display: none; }
+.vr-weiter { margin: 72px 0 0; padding-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.vr-weiter h2 { font-size: 24px; margin: 0 0 6px; } .vr-weiter p { margin: 0 0 6px; color: var(--ink-2); }
+.vorlagen-h { font: inherit; font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+.vorlagen { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0 0 36px; }
+.vorlagen a { color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.35; }
+.vorlagen img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #e6e0d7; margin-bottom: 8px; }
+.vorlagen b { display: block; font-weight: 600; } .vorlagen small { color: var(--ink-2); font-size: 13px; }
+.vorlagen a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.vorlagen a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.vr-fragen { max-width: 820px; margin: 64px 0 0; } .vr-fragen h2 { font-size: 28px; margin: 0 0 12px; }
+.vr-fragen details { border-top: 1px solid var(--line); } .vr-fragen details:last-child { border-bottom: 1px solid var(--line); }
+.vr-fragen summary { padding: 14px 0; min-height: 44px; font-weight: 600; cursor: pointer; } .vr-fragen summary:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.vr-fragen p { margin: 0 0 18px; color: var(--ink-2); max-width: 70ch; }
+@media (max-width: 860px) {
+  .vorlagen { grid-template-columns: repeat(6, 132px); overflow-x: auto; margin: 0 -16px 18px; padding: 2px 16px 8px; }
+  .vr-kopf { padding: 22px 0 16px; }
+  .vr { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .vr-links { top: 0; z-index: 10; background: #fff; margin: 0 -16px; }
+  #drei { height: 38vh; min-height: 240px; }
+  .vr-links .vr-note { display: none; }
+  .vr-mobil { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .vr-mobil b { font-size: 16px; font-weight: 600; white-space: nowrap; }
+  html { scroll-padding-top: calc(38vh + 60px); }
+  .vr-weiter { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 48px; }
+}
+@media (max-width: 380px) { .wahl.karten { grid-template-columns: minmax(0, 1fr); } }

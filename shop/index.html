@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../gemein/logo/symbol-32.png">
+<link rel="apple-touch-icon" href="../gemein/logo/symbol-180.png">
+<link rel="canonical" href="https://syntice.ch/shop/">
+<meta property="og:type" content="website"><meta property="og:title" content="Syntice – Kollektion"><meta property="og:description" content="Schmuck mit Moissanit, laborgezüchteten Diamanten und synthetischen Farbsteinen: Ohrstecker, Ringe, Anhänger, Tennis- und Cuban-Ketten. Jedes Stück in 3D ansehen."><meta property="og:url" content="https://syntice.ch/shop/"><meta property="og:image" content="https://syntice.ch/shop/bilder/p4.webp">
+<title>Syntice – Kollektion</title>
+<meta name="description" content="Schmuck mit Moissanit, laborgezüchteten Diamanten und synthetischen Farbsteinen: Ohrstecker, Ringe, Anhänger, Tennis- und Cuban-Ketten. Jedes Stück in 3D ansehen.">
+<link rel="stylesheet" href="../gemein/swice.css">
+<style>
+.laden { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+.seite { position: sticky; top: 96px; max-height: calc(100vh - 110px); overflow-y: auto; padding: 2px 4px 20px 2px; }
+.seite legend { font-size: 14px; font-weight: 600; margin: 0 0 8px; padding: 0; }
+.seite fieldset { border: 0; margin: 24px 0 0; padding: 0; min-width: 0; }
+.seite button[data-k] { display: flex; justify-content: space-between; align-items: center; width: 100%; font: inherit; font-size: 14px; text-align: left; cursor: pointer; background: none; border: 0; color: var(--ink-2); padding: 6px 0; min-height: 34px; }
+.seite button:hover { color: var(--ink); }
+.seite button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.seite button[data-k]::before { content: ""; flex: 0 0 auto; width: 14px; height: 14px; border: 1px solid var(--rand); margin-right: 10px; }
+.seite button[data-k] { justify-content: flex-start; }
+.seite button[data-k][aria-pressed="true"]::before { background: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 3px #fff; }
+.seite button:focus-visible, .leiste select:focus-visible, .seite input:focus-visible, .filterknopf:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.seite input[type=search] { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 0; border-bottom: 1px solid var(--rand); border-radius: 0; padding: 0 2px; min-height: 42px; margin-bottom: 22px; }
+.leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 0 0 16px; }
+.leiste .anz { color: var(--ink-2); font-size: 13.5px; margin-right: auto; }
+.leiste label { font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; }
+.leiste select { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--rand); border-radius: 0; padding: 0 12px; min-height: 44px; }
+.laden .sw-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.filterknopf { display: none; }
+@media (max-width: 900px) {
+  .leiste label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .laden { grid-template-columns: 1fr; gap: 0; }
+  .seite { position: static; max-height: none; display: none; padding-bottom: 24px; }
+  .seite.offen { display: block; }
+  .filterknopf { display: inline-flex; min-height: 42px; padding: 6px 18px; }
+  .laden .sw-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.leer { text-align: center; padding: 40px 16px 60px; color: var(--ink-2); }
+.leer p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<!--kopf--><a class='sw-sprung' href='#inhalt'>Zum Inhalt</a><!--/kopf-->
+<div class="prototyp" role="note">Testfassung – es kann noch nichts bestellt werden.</div>
+<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Syntice Startseite'>Syntice</a><nav class='sw-haupt' aria-label='Hauptmenü'><a href='../verlobungsringe/'>Verlobungsringe</a><a href='../trauringe/'>Trauringe</a><a href='../shop/index.html'>Schmuck</a><a href='../info/steine.html'>Steinkunde</a></nav><nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
+<main id="inhalt" class="wrap">
+  <div class="kollkopf">
+  <h1>Kollektion</h1>
+  <p class="lead">Moissanit, laborgezüchtete Diamanten und synthetische Farbsteine in Silber und Gold. Jedes Stück lässt sich in 3D ansehen.</p>
+  </div>
+  <div class="reiter" id="kat" role="group" aria-label="Kategorie"></div>
+  <div class="laden">
+    <div class="seite" id="felder" role="search" aria-label="Filter">
+      <label><span class="sr-nur">Suchen</span><input type="search" id="q" placeholder="Suchen …" autocomplete="off"></label>
+      <div id="gruppen"></div>
+    </div>
+    <div>
+      <div class="leiste">
+        <span class="anz" id="anzahl" aria-live="polite"></span>
+        <button type="button" class="sw-btn zweit filterknopf" id="filterknopf" aria-expanded="false" aria-controls="felder">Filter</button>
+        <label><span>Sortieren</span> <select id="o"><option value="">Empfohlen</option><option value="auf">Preis aufsteigend</option><option value="ab">Preis absteigend</option><option value="name">Name A–Z</option></select></label>
+      </div>
+      <div class="sw-karten" id="gitter"></div>
+    </div>
+  </div>
+<section class="eigenes" aria-labelledby="h-eigenes">
+  <div><h2 id="h-eigenes">Stell dein eigenes Stück zusammen</h2><p>Wähle Schmuckart, Metall, Stein und Fassung und sieh das Stück sofort in 3D. Den Preis nennen wir dir auf Anfrage.</p></div>
+  <a class="sw-btn" href="../konfigurator/index.html">Stück gestalten</a>
+</section>
+</main>
+<div class="seitennote"><div class="wrap">Die Produktbilder und Tragebilder sind mit KI oder als 3D-Rendering erstellt und zeigen kein echtes Stück und keine echten Personen; Form und Grösse können abweichen. Preise sind Richtpreise in CHF, zuzüglich Versand, und noch nicht verbindlich. Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Syntice sind laborgezüchtet.</div></div>
+<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Syntice</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='../verlobungsringe/'>Verlobungsringe</a></li><li><a href='../trauringe/'>Trauringe</a></li><li><a href='../ringe/'>Ringe</a></li><li><a href='../ohrschmuck/'>Ohrschmuck</a></li><li><a href='../ketten/'>Ketten und Anhänger</a></li><li><a href='../armbaender/'>Armbänder</a></li><li><a href='../shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='../shop/index.html'>Alle Stücke</a></li><li><a href='../konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='../info/steine.html'>Steinkunde</a></li><li><a href='../info/vergleich.html'>Steine vergleichen</a></li><li><a href='../info/moissanit.html'>Moissanit</a></li><li><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='../info/farbsteine.html'>Farbsteine</a></li><li><a href='../info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='../info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='../info/fragen.html'>Fragen und Antworten</a></li><li><a href='../info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='../info/pflege.html'>Pflege</a></li><li><a href='../info/geschenke.html'>Geschenkfinder</a></li><li><a href='../info/kontakt.html'>Kontakt</a></li><li><a href='../info/ueber.html'>Über Syntice</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='../recht/agb.html'>AGB</a></li><li><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='../recht/datenschutz.html'>Datenschutz</a></li><li><a href='../recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Syntice sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Syntice</p></div></div><!--/fuss-->
+<script src="../gemein/swice.js"></script>
+<script src="../konfigurator/daten.js"></script>
+<script src="../konfigurator/produkte.js"></script>
+<script src="../konfigurator/preise.js"></script>
+<script src="../gemein/karte.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

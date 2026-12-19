@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../gemein/logo/symbol-32.png">
+<link rel="apple-touch-icon" href="../gemein/logo/symbol-180.png">
+<link rel="canonical" href="https://syntice.ch/info/vergleich.html">
+<title>Syntice – Steine vergleichen</title>
+<meta name="description" content="Moissanit, laborgezüchteter Diamant, Zirkonia und synthetische Farbsteine nebeneinander: in 3D drehen und Härte, Lichtbrechung und Feuer vergleichen.">
+<link rel="stylesheet" href="../gemein/swice.css">
+<!--og--><meta property="og:type" content="website"><meta property="og:title" content="Syntice – Steine vergleichen"><meta property="og:description" content="Moissanit, laborgezüchteter Diamant, Zirkonia und synthetische Farbsteine nebeneinander: in 3D drehen und Härte, Lichtbrechung und Feuer vergleichen."><meta property="og:url" content="https://syntice.ch/info/vergleich.html"><meta property="og:image" content="https://syntice.ch/gemein/logo/symbol-512.png"><!--/og-->
+</head>
+<body>
+<!--kopf--><a class='sw-sprung' href='#inhalt'>Zum Inhalt</a><div class='prototyp' role='note'>Testfassung – es kann noch nichts bestellt werden.</div><!--/kopf-->
+<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Syntice Startseite'>Syntice</a><nav class='sw-haupt' aria-label='Hauptmenü'><a href='../verlobungsringe/'>Verlobungsringe</a><a href='../trauringe/'>Trauringe</a><a href='../shop/index.html'>Schmuck</a><a href='../info/steine.html'>Steinkunde</a></nav><nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
+<main class="wrap text vglseite">
+<!--nachbar--><nav class='nachbar' aria-label='Wissen'><div><b>Wissen</b><a href='../info/steine.html'>Steinkunde</a><a href='../info/vergleich.html' aria-current='page'>Steine vergleichen</a><a href='../info/moissanit.html'>Moissanit</a><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a><a href='../info/farbsteine.html'>Farbsteine</a><a href='../info/metalle.html'>Metalle und Vergoldung</a><a href='../info/fassungen.html'>Fassungen</a></div></nav><!--/nachbar-->
+<h1 id="inhalt">Steine vergleichen</h1>
+<p class="lead">Wähle bis zu drei Steine und sieh sie nebeneinander: zuerst in 3D, darunter die Werte.</p>
+<div class="vgl" id="vgl">
+<canvas id="vgl-bild" aria-hidden="true"></canvas>
+<div class="vgl-spalte s1"><label class="sr" for="vgl-s1">Stein 1</label><select id="vgl-s1"></select><div class="vgl-fenster" tabindex="0" role="img" aria-label="3D-Ansicht"></div></div>
+<div class="vgl-spalte s2"><label class="sr" for="vgl-s2">Stein 2</label><select id="vgl-s2"></select><div class="vgl-fenster" tabindex="0" role="img" aria-label="3D-Ansicht"></div></div>
+<div class="vgl-spalte s3"><label class="sr" for="vgl-s3">Stein 3</label><select id="vgl-s3"></select><div class="vgl-fenster" tabindex="0" role="img" aria-label="3D-Ansicht"></div></div>
+</div>
+<div class="vgl-leiste">
+<fieldset class="vgl-zustand"><legend class="sr">Zustand</legend>
+<label><input type="radio" name="zustand" value="neu" checked><span>Neu</span></label>
+<label><input type="radio" name="zustand" value="alt"><span>Nach Jahren im Alltag</span></label>
+</fieldset>
+<button type="button" class="sw-link" id="vgl-halt">Drehung anhalten</button>
+</div>
+<p class="unter vgl-note"><b>Computergrafik, kein Foto.</b> Alle Steine sind im gleichen Brillantschliff und gleich gross gezeigt. Lichtbrechung und Farbzerlegung sind je Stein nach den Messwerten eingestellt; «Nach Jahren im Alltag» ist eine Veranschaulichung. Ziehen oder Pfeiltasten zum Drehen.</p>
+<div class="tabelle"><table class="vgl-werte" id="vgl-werte"></table></div>
+<noscript><p>Für den Vergleich braucht es JavaScript. Die Werte stehen auch in der <a href="steine.html">Steinkunde</a>.</p></noscript>
+<h2>So liest du den Vergleich</h2>
+<ul>
+<li><b>Härte</b> sagt, wie leicht ein Stein zerkratzt. Je weiter ein Stein unter 9 liegt, desto eher bekommt er im Alltag mit den Jahren Spuren.</li>
+<li><b>Lichtbrechung</b> steht für die Helligkeit des Funkelns: je höher, desto mehr Licht kommt zurück.</li>
+<li><b>Farbzerlegung</b> steht für die Regenbogenfarben. Moissanit zeigt am meisten davon.</li>
+</ul>
+<p>Syntice verwendet Moissanit, laborgezüchtete Diamanten und synthetische Farbsteine. Zirkonia ist nur zum Vergleich dabei.</p>
+<h2>Weiterlesen</h2>
+<nav class="sprung" aria-label="Weiterlesen"><a href="steine.html">Steinkunde</a><a href="moissanit.html">Moissanit</a><a href="labordiamant.html">Laborgezüchteter Diamant</a><a href="farbsteine.html">Farbsteine</a></nav>
+</main>
+<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Syntice</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='../verlobungsringe/'>Verlobungsringe</a></li><li><a href='../trauringe/'>Trauringe</a></li><li><a href='../ringe/'>Ringe</a></li><li><a href='../ohrschmuck/'>Ohrschmuck</a></li><li><a href='../ketten/'>Ketten und Anhänger</a></li><li><a href='../armbaender/'>Armbänder</a></li><li><a href='../shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='../shop/index.html'>Alle Stücke</a></li><li><a href='../konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='../info/steine.html'>Steinkunde</a></li><li><a href='../info/vergleich.html'>Steine vergleichen</a></li><li><a href='../info/moissanit.html'>Moissanit</a></li><li><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='../info/farbsteine.html'>Farbsteine</a></li><li><a href='../info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='../info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='../info/fragen.html'>Fragen und Antworten</a></li><li><a href='../info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='../info/pflege.html'>Pflege</a></li><li><a href='../info/geschenke.html'>Geschenkfinder</a></li><li><a href='../info/kontakt.html'>Kontakt</a></li><li><a href='../info/ueber.html'>Über Syntice</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='../recht/agb.html'>AGB</a></li><li><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='../recht/datenschutz.html'>Datenschutz</a></li><li><a href='../recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Syntice sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Syntice</p></div></div><!--/fuss-->
+<script src="../gemein/swice.js"></script>
+<script type="module" src="vergleich.js"></script>
+</body>
+</html>

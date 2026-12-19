@@ -1,0 +1,3 @@
+# Testfassung: nicht in Suchmaschinen aufnehmen
+User-agent: *
+Disallow: /

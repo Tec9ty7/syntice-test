@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="gemein/logo/symbol-32.png">
+<link rel="apple-touch-icon" href="gemein/logo/symbol-180.png">
+<link rel="canonical" href="https://syntice.ch/">
+<meta property="og:type" content="website"><meta property="og:title" content="Syntice – Schmuck mit Moissanit, Labordiamant und Farbsteinen"><meta property="og:description" content="Ringe, Ohrschmuck, Ketten und Armbänder mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist."><meta property="og:url" content="https://syntice.ch/"><meta property="og:image" content="https://syntice.ch/shop/bilder/p4.webp">
+<title>Syntice – Schmuck mit Moissanit, Labordiamant und Farbsteinen</title>
+<meta name="description" content="Ringe, Ohrschmuck, Ketten und Armbänder mit Moissanit, laborgezüchtetem Diamant und synthetischem Rubin, Saphir oder Smaragd. Jeder Stein wird so benannt, wie er ist.">
+<link rel="stylesheet" href="gemein/swice.css">
+<style>
+/* Aufbau: dunkler Einstieg, zwei helle Studioflächen, danach Weiss. Farbe kommt nur von Steinen und Metall. */
+main a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.voll { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.tl { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.ki { color: var(--ink-2); font-size: 13px; }
+/* Einstieg */
+.held { position: relative; overflow: hidden; background: var(--schiefer); color: #f1eee8; }
+.held img { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; object-position: center 46%; -webkit-mask: linear-gradient(90deg, transparent, #000 42%); mask: linear-gradient(90deg, transparent, #000 42%); }
+.held .wrap { position: relative; height: min(76vh, 680px); min-height: 520px; display: flex; flex-direction: column; justify-content: center; }
+.held h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -.015em; margin: 0 0 20px; }
+.held p { font-size: 18px; color: #c9c6c0; max-width: 34ch; margin: 0 0 32px; text-wrap: balance; }
+.held .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.held .sw-btn { background: #f1eee8; border-color: #f1eee8; color: var(--ink); }
+.held a:focus-visible { outline-color: #fff; }
+.zeile { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.held .zeile { position: absolute; right: 24px; bottom: 28px; color: #f1eee8; }
+@media (max-width: 760px) {
+  .held img { width: 100%; height: 400px; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+  .held .wrap { height: auto; min-height: 0; padding-top: 352px; padding-bottom: 28px; }
+  .held .zeile { position: static; margin-top: 28px; }
+}
+/* Studioflächen: die zwei Konfiguratoren */
+.atelier { display: grid; grid-template-columns: 3fr 2fr; gap: 4px; margin-top: 4px; }
+.atelier a { position: relative; height: 620px; overflow: hidden; background: var(--studio); text-decoration: none; display: flex; flex-direction: column; padding: 36px max(24px, calc(50vw - 636px)) 32px; }
+.atelier a + a { padding-left: 36px; }
+.atelier img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.atelier a > :not(img) { position: relative; }
+.atelier h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; margin: 0; }
+.atelier p { margin: 8px 0 auto; }
+.atelier .fuss { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.atelier .ki { color: var(--ink); }
+@media (max-width: 760px) { .atelier { grid-template-columns: 1fr; } .atelier a, .atelier a + a { height: 440px; padding: 24px 16px; } }
+/* Schliffe */
+.schliffe { display: flex; justify-content: space-between; gap: 8px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.schliffe a { min-width: 72px; text-align: center; font-size: 14px; color: var(--ink-2); text-decoration: none; }
+.schliffe a:hover { color: var(--ink); }
+.schliffe .schliff { display: block; width: 48px; height: 48px; margin: 0 auto 12px; color: var(--ink); stroke-width: .03; }
+@media (max-width: 900px) { .schliffe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 8px; padding: 32px 0; } }
+/* Abschnitte */
+.kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin: 88px 0 32px; }
+.kopf h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; margin: 0; }
+.kopf a { padding: 10px 0; }
+@media (max-width: 760px) { .kopf { margin: 56px 0 20px; } }
+/* Ausgewählte Stücke: eines gross, vier klein */
+#stuecke { grid-template-columns: 2fr 1fr 1fr; gap: 32px 20px; padding: 0; }
+@media (max-width: 760px) { #stuecke { grid-template-columns: 1fr 1fr; gap: 28px 10px; } }
+/* Nach Art und für wen */
+.art-wen { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: stretch; }
+.arten { list-style: none; margin: 0; padding: 0; }
+.art-wen > div { padding-right: 20px; } .arten li:first-child a { padding-top: 0; }
+.arten a { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); text-decoration: none; font: 400 26px/1.2 var(--serif); }
+.arten a:hover { border-color: var(--ink); }
+.arten span { font: 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink-2); }
+.wen { text-decoration: none; }
+.wen img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--schiefer); }
+.wen b { display: block; font: 400 24px/1.2 var(--serif); margin-top: 12px; }
+.wen small { display: block; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 760px) { .art-wen { grid-template-columns: 1fr 1fr; gap: 24px 10px; } .art-wen > div { grid-column: 1 / -1; padding: 0; } }
+.zusagen { list-style: none; margin: 72px 0 0; padding: 24px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid var(--line); font-size: 14px; }
+.zusagen b, .schritte b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.zusagen span, .schritte span, .hilfe span { color: var(--ink-2); }
+@media (max-width: 760px) { .zusagen { grid-template-columns: 1fr 1fr; margin-top: 48px; } }
+/* Steinvergleich */
+.steinband { margin-top: 64px; background: var(--soft); padding: 1px 0 72px; }
+.steinband .kopf { margin-top: 64px; }
+.steine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.steine article { display: flex; flex-direction: column; align-items: flex-start; }
+.steine .schliff { width: 56px; height: 56px; stroke-width: .03; margin-bottom: 16px; }
+.steine .farben { display: flex; gap: 8px; } .steine .farben > :nth-child(1) { color: #a01830; } .steine .farben > :nth-child(2) { color: #1f3f94; } .steine .farben > :nth-child(3) { color: #14694a; }
+.steine h3 { margin: 0 0 8px; font: 400 26px/1.15 var(--serif); }
+.steine p { margin: 0 0 16px; color: var(--ink-2); max-width: 36ch; }
+.steine dl { margin: 0 0 20px; display: grid; grid-template-columns: auto auto; gap: 6px 16px; font-size: 14px; }
+.steine dt { color: var(--ink-2); } .steine dd { margin: 0; }
+.steine .tl { margin-top: auto; padding: 10px 0; }
+@media (max-width: 900px) { .steine { grid-template-columns: 1fr; gap: 48px; } }
+/* Ablauf und Hilfe */
+.schritte { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; font-size: 14px; }
+.schritte li { counter-increment: s; }
+.schritte li::before { content: counter(s); display: block; font: 400 32px/1 var(--serif); margin-bottom: 12px; }
+@media (max-width: 760px) { .schritte { grid-template-columns: 1fr 1fr; } }
+.hilfe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; border-top: 1px solid var(--line); }
+.hilfe a { display: block; text-decoration: none; border-bottom: 1px solid var(--line); padding: 20px 0; font-size: 14px; }
+.hilfe a:hover { border-color: var(--ink); }
+.hilfe b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+@media (max-width: 760px) { .hilfe { grid-template-columns: 1fr; } }
+.preisnote { color: var(--ink-2); font-size: 14px; margin: 32px 0 0; }
+</style>
+</head>
+<body>
+<!--kopf--><a class='sw-sprung' href='#inhalt'>Zum Inhalt</a><div class='prototyp' role='note'>Testfassung – es kann noch nichts bestellt werden.</div><!--/kopf-->
+<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='index.html' aria-label='Syntice Startseite'>Syntice</a><nav class='sw-haupt' aria-label='Hauptmenü'><a href='verlobungsringe/'>Verlobungsringe</a><a href='trauringe/'>Trauringe</a><a href='shop/index.html'>Schmuck</a><a href='info/steine.html'>Steinkunde</a></nav><nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
+<main id="inhalt" class="wrap">
+  <section class="held voll">
+    <img src="shop/bilder/p4.webp" alt="Silberring mit rundem Stein im Halo auf dunklem Schiefer (KI-erstelltes Bild)" width="896" height="1200" fetchpriority="high">
+    <div class="wrap">
+      <h1>Viel Funkeln.<br>Ehrlich benannt.</h1>
+      <p>Schmuck in 925er Silber und Gold. Bei jedem Stück steht klar, welcher Stein es ist.</p>
+      <div class="knoepfe"><a class="sw-btn" href="shop/index.html">Kollektion ansehen</a><a class="tl" href="info/steine.html">Die Steine erklärt</a></div>
+      <div class="zeile"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#rund"/></svg>Moissanit, rund · KI-Bild</div>
+    </div>
+  </section>
+
+  <section class="atelier voll" aria-label="Konfiguratoren">
+    <a href="verlobungsringe/"><img src="gemein/atelier-ring.webp" width="1400" height="1128" alt=""><h2>Gestalte deinen Verlobungsring</h2><p>Fassung, Stein und Metall wählen, jede Auswahl sofort in 3D.</p><span class="fuss"><span class="tl">Ring gestalten</span><span class="ki">3D-Modell</span></span></a>
+    <a href="trauringe/"><img loading="lazy" src="gemein/atelier-paar.webp" width="1400" height="1128" alt=""><h2>Gestaltet eure Trauringe</h2><p>Zwei Ringe, gleich oder verschieden.</p><span class="fuss"><span class="tl">Trauringe gestalten</span><span class="ki">3D-Modell</span></span></a>
+  </section>
+
+  <nav class="schliffe" aria-label="Verlobungsring nach Schliff"><a href="verlobungsringe/#form=rund"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#rund"/></svg>Rund</a><a href="verlobungsringe/#form=oval"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#oval"/></svg>Oval</a><a href="verlobungsringe/#form=kissen"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#kissen"/></svg>Kissen</a><a href="verlobungsringe/#form=prinzess"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#prinzess"/></svg>Prinzess</a><a href="verlobungsringe/#form=smaragd"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#smaragd"/></svg>Smaragdschliff</a><a href="verlobungsringe/#form=tropfen"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#tropfen"/></svg>Tropfen</a><a href="verlobungsringe/#form=marquise"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#marquise"/></svg>Marquise</a><a href="verlobungsringe/#form=herz"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#herz"/></svg>Herz</a><a href="verlobungsringe/#form=radiant"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#radiant"/></svg>Radiant</a></nav>
+
+  <div class="kopf"><h2>Ausgewählte Stücke</h2><a class="tl" href="shop/index.html">Alle <span id="alle">57</span> Stücke</a></div>
+  <div class="sw-karten erst-gross" id="stuecke"></div>
+
+  <div class="kopf"><h2>Nach Art entdecken</h2></div>
+  <div class="art-wen">
+    <div><ul class="arten" id="arten"></ul><nav class="sprung" aria-label="Nach Machart"><a href="shop/index.html#a=solit%C3%A4r">Solitär</a><a href="shop/index.html#a=halo">Halo</a><a href="shop/index.html#a=tennis">Tennis</a><a href="shop/index.html#a=pav%C3%A9">Pavé</a><a href="shop/index.html#a=zarge">Zarge</a><a href="shop/index.html#s=farbstein">Farbsteine</a></nav></div>
+    <a class="wen" href="shop/index.html#g=damen"><img loading="lazy" src="shop/bilder/klein/p4_f.webp" srcset="shop/bilder/klein/p4_f.webp 448w, shop/bilder/p4_f.webp 896w" sizes="(max-width: 760px) 148px, 420px" width="896" height="1200" alt=""><b>Damen</b><small>Solitärringe, Halo-Ohrstecker, Anhänger</small><span class="ki">KI-Bild</span></a>
+    <a class="wen" href="shop/index.html#g=herren"><img loading="lazy" src="shop/bilder/klein/p18_m.webp" srcset="shop/bilder/klein/p18_m.webp 448w, shop/bilder/p18_m.webp 896w" sizes="(max-width: 760px) 148px, 420px" width="896" height="1200" alt=""><b>Herren</b><small>Cuban-Ketten, Tennisketten, Herrenringe</small><span class="ki">KI-Bild</span></a>
+  </div>
+
+  <ul class="zusagen">
+    <li><b>Im Labor gezüchtet</b><span>Kein Stein aus einer Mine.</span></li>
+    <li><b>Klar benannt</b><span>Moissanit heisst bei uns nie Diamant.</span></li>
+    <li><b>In 3D ansehen</b><span>Jedes Stück lässt sich drehen.</span></li>
+    <li><b>Schweiz, Liechtenstein, EU</b><span><a href="recht/versand-rueckgabe.html">Versand und Rückgabe</a></span></li>
+  </ul>
+
+  <div class="steinband voll"><div class="wrap">
+  <div class="kopf"><h2>Welcher Stein ist was?</h2><a class="tl" href="info/vergleich.html">Steine in 3D vergleichen</a></div>
+  <div class="steine">
+    <article>
+      <svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#rund"/></svg>
+      <h3>Moissanit</h3>
+      <p>Ein eigener Edelstein aus Siliziumkarbid, im Labor gezüchtet. Kein Diamant.</p>
+      <dl><dt>Härte (Mohs)</dt><dd>9¼</dd><dt>Wirkung</dt><dd>Sehr viel farbiges Feuer</dd></dl>
+      <a class="tl" href="shop/index.html#s=moissanit">Stücke mit Moissanit</a>
+    </article>
+    <article>
+      <svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#rund"/></svg>
+      <h3>Laborgezüchteter Diamant</h3>
+      <p>Kohlenstoff wie ein Diamant aus der Mine, aber im Labor gewachsen.</p>
+      <dl><dt>Härte (Mohs)</dt><dd>10</dd><dt>Wirkung</dt><dd>Klares, weisses Funkeln</dd></dl>
+      <a class="tl" href="shop/index.html#s=diamant">Stücke mit Labordiamant</a>
+    </article>
+    <article>
+      <span class="farben"><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#oval"/></svg><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#kissen"/></svg><svg class="schliff" aria-hidden="true"><use href="gemein/schliffe.svg#smaragd"/></svg></span>
+      <h3>Synthetische Farbsteine</h3>
+      <p>Rubin, Saphir und Smaragd, im Labor gezüchtet. Hier zählt die Farbe.</p>
+      <dl><dt>Härte (Mohs)</dt><dd>9, Smaragd 7½–8</dd><dt>Wirkung</dt><dd>Kräftiges Rot, Blau, Grün</dd></dl>
+      <a class="tl" href="shop/index.html#s=farbstein">Stücke mit Farbstein</a>
+    </article>
+  </div>
+
+  </div></div>
+
+  <div class="kopf"><h2>So entsteht dein Stück</h2></div>
+  <ol class="schritte">
+    <li><b>Stück wählen</b><span>Such dir in der Kollektion aus, was dir gefällt.</span></li>
+    <li><b>Anpassen</b><span>Metall, Grösse und je nach Stück Stein oder Länge bestimmst du selbst.</span></li>
+    <li><b>In 3D ansehen</b><span>Dreh das Modell deiner Auswahl, bevor du dich entscheidest.</span></li>
+    <li><b>Anfertigung</b><span>Viele Stücke werden erst nach der Bestellung in der Werkstatt gefertigt.</span></li>
+  </ol>
+
+  <div class="kopf"><h2>Gut zu wissen</h2></div>
+  <div class="hilfe">
+    <a href="info/ringgroesse.html"><b>Ringgrösse messen</b><span>Anleitung für zu Hause.</span></a>
+    <a href="info/pflege.html"><b>Pflege</b><span>So bleibt der Schmuck schön.</span></a>
+    <a href="info/fragen.html"><b>Fragen und Antworten</b><span>Bestellung, Versand, Steine.</span></a>
+    <a href="info/geschenke.html"><b>Geschenkfinder</b><span>Vier Fragen, passende Stücke.</span></a>
+    <a href="info/fassungen.html"><b>Fassungen erklärt</b><span>Krappen, Zarge, Halo im Vergleich.</span></a>
+    <a href="info/ueber.html"><b>Über Syntice</b><span>Woran wir uns halten.</span></a>
+  </div>
+<p class="preisnote">Alle Preise sind Richtpreise in CHF, zuzüglich Versand, und noch nicht verbindlich.</p>
+</main>
+<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Syntice</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='verlobungsringe/'>Verlobungsringe</a></li><li><a href='trauringe/'>Trauringe</a></li><li><a href='ringe/'>Ringe</a></li><li><a href='ohrschmuck/'>Ohrschmuck</a></li><li><a href='ketten/'>Ketten und Anhänger</a></li><li><a href='armbaender/'>Armbänder</a></li><li><a href='shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='shop/index.html'>Alle Stücke</a></li><li><a href='konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='info/steine.html'>Steinkunde</a></li><li><a href='info/vergleich.html'>Steine vergleichen</a></li><li><a href='info/moissanit.html'>Moissanit</a></li><li><a href='info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='info/farbsteine.html'>Farbsteine</a></li><li><a href='info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='info/fragen.html'>Fragen und Antworten</a></li><li><a href='info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='info/pflege.html'>Pflege</a></li><li><a href='info/geschenke.html'>Geschenkfinder</a></li><li><a href='info/kontakt.html'>Kontakt</a></li><li><a href='info/ueber.html'>Über Syntice</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='recht/agb.html'>AGB</a></li><li><a href='recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='recht/datenschutz.html'>Datenschutz</a></li><li><a href='recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Syntice sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Syntice</p></div></div><!--/fuss-->
+<script src="konfigurator/daten.js"></script>
+<script src="konfigurator/produkte.js"></script>
+<script src="konfigurator/preise.js"></script>
+<script src="gemein/karte.js"></script>
+<script src="gemein/swice.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

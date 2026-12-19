@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../gemein/logo/symbol-32.png">
+<link rel="apple-touch-icon" href="../gemein/logo/symbol-180.png">
+<title>Syntice – Warenkorb</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../gemein/swice.css">
+<style>
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 22px 0 14px; }
+.korb { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+@media (max-width: 820px) { .korb { grid-template-columns: 1fr; } }
+.posten { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 12px; margin-bottom: 12px; }
+.posten .b { position: relative; width: 96px; aspect-ratio: 3 / 4; border-radius: 0; overflow: hidden; background: #12141a; }
+.posten img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.posten .ki { position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 10px; }
+.posten h2 { font-size: 16px; margin: 0 0 2px; }
+.posten h2 a { text-decoration: none; } .posten h2 a:hover { text-decoration: underline; }
+.posten dl { margin: 0; font-size: 13px; color: var(--ink-2); display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
+.posten dt { white-space: nowrap; } .posten dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.menge { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0; }
+.menge button { font: inherit; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 18px; border-radius: 0; }
+.menge button:disabled { opacity: .35; cursor: not-allowed; }
+.menge output { min-width: 22px; text-align: center; font-weight: 600; }
+.weg { font: inherit; font-size: 13px; background: none; border: 0; color: var(--ink-2); text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 4px; }
+.pr { margin-left: auto; font-weight: 700; }
+.menge button:focus-visible, .weg:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.summe { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 16px; position: sticky; top: 96px; }
+.summe h2 { font-size: 16px; margin: 0 0 10px; }
+.summe table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.summe td { padding: 4px 0; } .summe td:last-child { text-align: right; }
+.summe .tot td { border-top: 1px solid var(--line); padding-top: 10px; font-weight: 700; font-size: 17px; }
+.summe .sw-btn { display: flex; width: 100%; margin-top: 12px; }
+.klein { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+.leer { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 28px 18px; text-align: center; }
+.leer p { color: var(--ink-2); margin: 0 0 14px; }
+/* Design 12.12.2026: Posten als Zeilen mit Linie, Zusammenfassung auf hellgrauem Feld */
+h1 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; }
+.posten { grid-template-columns: 132px minmax(0, 1fr); gap: 22px; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 22px 0; margin: 0; }
+.posten:first-child { border-top: 1px solid var(--line); }
+.posten .b { width: 132px; aspect-ratio: 4 / 5; }
+.posten h2 { font-family: inherit; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.summe { background: var(--soft); border: 0; padding: 26px; }
+.summe h2 { font-family: inherit; font-size: 12px; font-weight: 600; }
+.leer { border: 0; background: var(--soft); padding: 56px 18px; }
+@media (max-width: 560px) { .posten { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } .posten .b { width: 96px; } }
+</style>
+</head>
+<body>
+<!--kopf--><a class='sw-sprung' href='#inhalt'>Zum Inhalt</a><div class='prototyp' role='note'>Testfassung – es kann noch nichts bestellt werden.</div><!--/kopf-->
+<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Syntice Startseite'>Syntice</a><nav class='sw-haupt' aria-label='Hauptmenü'><a href='../verlobungsringe/'>Verlobungsringe</a><a href='../trauringe/'>Trauringe</a><a href='../shop/index.html'>Schmuck</a><a href='../info/steine.html'>Steinkunde</a></nav><nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
+<main id="inhalt" class="wrap">
+<p class="sr" id="korb-ansage" role="status" aria-live="polite"></p>
+  <h1>Warenkorb</h1>
+  <div id="liste"></div>
+</main>
+<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Syntice</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='../verlobungsringe/'>Verlobungsringe</a></li><li><a href='../trauringe/'>Trauringe</a></li><li><a href='../ringe/'>Ringe</a></li><li><a href='../ohrschmuck/'>Ohrschmuck</a></li><li><a href='../ketten/'>Ketten und Anhänger</a></li><li><a href='../armbaender/'>Armbänder</a></li><li><a href='../shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='../shop/index.html'>Alle Stücke</a></li><li><a href='../konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='../info/steine.html'>Steinkunde</a></li><li><a href='../info/vergleich.html'>Steine vergleichen</a></li><li><a href='../info/moissanit.html'>Moissanit</a></li><li><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='../info/farbsteine.html'>Farbsteine</a></li><li><a href='../info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='../info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='../info/fragen.html'>Fragen und Antworten</a></li><li><a href='../info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='../info/pflege.html'>Pflege</a></li><li><a href='../info/geschenke.html'>Geschenkfinder</a></li><li><a href='../info/kontakt.html'>Kontakt</a></li><li><a href='../info/ueber.html'>Über Syntice</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='../recht/agb.html'>AGB</a></li><li><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='../recht/datenschutz.html'>Datenschutz</a></li><li><a href='../recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Syntice sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Syntice</p></div></div><!--/fuss-->
+<script src="../gemein/swice.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

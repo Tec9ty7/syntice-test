@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../gemein/logo/symbol-32.png">
+<link rel="apple-touch-icon" href="../gemein/logo/symbol-180.png">
+<link rel="canonical" href="https://syntice.ch/trauringe/">
+<title>Trauringe selbst gestalten – Syntice</title>
+<meta name="description" content="Stellt eure Trauringe in 3D zusammen: Profil, Breite, Metall, Oberfläche, Steine und Gravur, für jeden Ring einzeln.">
+<base href="../konfigurator/">
+<link rel="stylesheet" href="../gemein/swice.css">
+<link rel="stylesheet" href="../verlobungsringe/stil.css">
+<style>
+.welcher3d { position: absolute; left: 12px; top: 12px; z-index: 2; display: flex; }
+.welcher3d button { min-height: 44px; padding: 6px 16px; font: inherit; font-size: 14px; border: 1px solid rgba(255,255,255,.45); margin-left: -1px; background: rgba(20,22,29,.75); color: #fff; cursor: pointer; }
+.welcher3d button:hover { background: rgba(40,44,56,.9); }
+.welcher3d button[aria-pressed=true] { background: #fff; color: #14161d; }
+.welcher3d button:focus-visible { outline: 2px solid #e292ab; outline-offset: 2px; z-index: 1; }
+.vr legend small { font-family: var(--sans, inherit); font-size: 14px; color: var(--ink-2); margin-left: 10px; }
+.wahl svg.profil { width: 36px; height: 24px; }
+.jering + .jering { margin-top: 10px; }
+.vr-ende h3 { display: flex; justify-content: space-between; font-size: 16px; }
+.vr-ende h3 span { font-variant-numeric: tabular-nums; }
+</style>
+<!--og--><meta property="og:type" content="website"><meta property="og:title" content="Trauringe selbst gestalten – Syntice"><meta property="og:description" content="Stellt eure Trauringe in 3D zusammen: Profil, Breite, Metall, Oberfläche, Steine und Gravur, für jeden Ring einzeln."><meta property="og:url" content="https://syntice.ch/trauringe/"><meta property="og:image" content="https://syntice.ch/gemein/logo/symbol-512.png"><!--/og-->
+</head>
+<body>
+<!--kopf--><a class='sw-sprung' href='#inhalt'>Zum Inhalt</a><div class='prototyp' role='note'>Testfassung – es kann noch nichts bestellt werden.</div><!--/kopf-->
+<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Syntice Startseite'>Syntice</a><nav class='sw-haupt' aria-label='Hauptmenü'><a href='../verlobungsringe/'>Verlobungsringe</a><a href='../trauringe/'>Trauringe</a><a href='../shop/index.html'>Schmuck</a><a href='../info/steine.html'>Steinkunde</a></nav><nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
+<main class="wrap" id="inhalt">
+<div class="vr-kopf">
+<h1>Gestaltet eure Trauringe</h1>
+<p>Zwei Ringe, gleich oder verschieden. Wählt Profil, Breite, Metall, Oberfläche und Steine; die Ringe in 3D ändern sich mit.</p>
+<noscript><p>Für den Konfigurator braucht diese Seite JavaScript.</p></noscript>
+</div>
+<h2 class="vorlagen-h">Beginnt mit einer Vorlage oder wählt selbst</h2>
+<nav class="vorlagen" aria-label="Mit einer Vorlage beginnen"><a href="../trauringe/#ring1=gewoelbt_3_gelbgold_14_ein_weissgold_poliert_ohne_ohne_&amp;ring2=gewoelbt_5_gelbgold_14_ein_weissgold_poliert_ohne_ohne_"><img src="../trauringe/vorlagen/klassisch.webp" width="400" height="400" alt="" loading="lazy"><b>Klassisch</b><small>Gelbgold, poliert</small></a><a href="../trauringe/#ring1=flach_3_weissgold_14_ein_gelbgold_gebuerstet_ohne_ein_&amp;ring2=flach_5_weissgold_14_ein_gelbgold_gebuerstet_ohne_ohne_"><img src="../trauringe/vorlagen/stein.webp" width="400" height="400" alt="" loading="lazy"><b>Mit einem Stein</b><small>Weissgold, gebürstet</small></a><a href="../trauringe/#ring1=flach_4_weissgold_14_mitte_rosegold_gebuerstet_zwei_ein_&amp;ring2=flach_6_weissgold_14_mitte_rosegold_gebuerstet_zwei_ohne_"><img src="../trauringe/vorlagen/zweifarbig.webp" width="400" height="400" alt="" loading="lazy"><b>Zweifarbig</b><small>Weissgold und Roségold</small></a><a href="../trauringe/#ring1=bombiert_4_gelbgold_14_ein_weissgold_hammer_ohne_ohne_&amp;ring2=bombiert_6_gelbgold_14_ein_weissgold_hammer_ohne_ohne_"><img src="../trauringe/vorlagen/hammer.webp" width="400" height="400" alt="" loading="lazy"><b>Hammerschlag</b><small>Gelbgold, rundum gewölbt</small></a><a href="../trauringe/#ring1=gewoelbt_2.5_rosegold_14_ein_weissgold_poliert_ohne_halb_&amp;ring2=gewoelbt_5_rosegold_14_ein_weissgold_poliert_ohne_ohne_"><img src="../trauringe/vorlagen/besetzt.webp" width="400" height="400" alt="" loading="lazy"><b>Halb besetzt</b><small>Roségold, poliert</small></a><a href="../trauringe/#ring1=schraeg_4_silber925_14_ein_weissgold_sandmatt_mitte_ohne_&amp;ring2=schraeg_6_silber925_14_ein_weissgold_sandmatt_mitte_ohne_"><img src="../trauringe/vorlagen/silber.webp" width="400" height="400" alt="" loading="lazy"><b>In Silber</b><small>Sandmatt, eine Fuge</small></a></nav>
+<div class="vr">
+<div class="vr-links">
+<div id="drei" role="group" aria-label="3D-Ansicht eurer Trauringe"><p>Die Ringe werden geladen. Bleibt die Fläche leer, kann dein Browser kein 3D anzeigen; die Auswahl funktioniert trotzdem.</p><span class="welcher3d" id="welcher" role="group" aria-label="Welchen Ring ändern?"><button type="button" value="beide">Beide</button><button type="button" value="0">Ring 1</button><button type="button" value="1">Ring 2</button></span></div>
+<div class="vr-mobil" aria-hidden="true"><span>Richtpreis für das Paar</span><b data-preis></b></div>
+<p class="vr-note">Links Ring 1, rechts Ring 2. 3D-Modell eurer Auswahl, kein Foto. Die fertigen Ringe können in Details abweichen. Zum Drehen ziehen, zum Zoomen + und − benutzen.</p>
+</div>
+<div>
+<form id="wahl" data-ohne-senden autocomplete="off"></form>
+<section class="vr-ende" aria-labelledby="h-ring">
+<h2 id="h-ring">Eure Ringe</h2>
+<div id="liste"></div>
+<p class="vr-preis" aria-live="polite"><span data-preis></span> <small>Richtpreis für das Paar, zuzüglich Versand</small></p>
+<p class="vr-note">Geschätzt und noch nicht verbindlich. Den genauen Preis nennen wir euch in der Offerte, bevor ihr bestellt.</p>
+<button class="sw-btn" type="button" id="anfragen">Unverbindlich anfragen</button>
+<button class="sw-link" type="button" id="link">Link zu diesen Ringen kopieren</button>
+<p class="vr-note" id="meldung" role="status"></p>
+<div id="anfrage" hidden>
+<label class="zeile">Eure Anfrage<textarea id="text" readonly></textarea></label>
+<button class="sw-link" type="button" id="kopieren">Text kopieren</button>
+<p class="vr-note">Testfassung: Es wird nichts gesendet. Kopiert den Text und schickt ihn uns über die <a href="../info/kontakt.html">Kontaktseite</a>.</p>
+</div>
+</section>
+</div>
+</div>
+<section class="vr-fragen"><h2>Häufige Fragen</h2><details><summary>Welche Breite passt?</summary><p>Schmale Ringe um 3 mm wirken fein, Ringe ab 5 mm kräftig. Auf kurzen Fingern wirken schmale Ringe oft ruhiger. Breite Ringe sitzen enger: Miss die Grösse dafür am besten mit einem ähnlich breiten Ring.</p></details><details><summary>Müssen die beiden Ringe gleich sein?</summary><p>Nein. Wähle «Ring 1» oder «Ring 2» und ändere nur diesen Ring. Viele Paare behalten Metall und Oberfläche gleich und wechseln nur Breite und Steine.</p></details><details><summary>Welcher Goldgehalt ist der richtige?</summary><p>18K enthält am meisten Gold und kostet am meisten. 14K ist härter und günstiger, 9K am günstigsten. Mehr dazu in der <a href="../info/metalle.html">Metallkunde</a>.</p></details><details><summary>Bleiben matte Ringe matt?</summary><p>Nicht ganz. Beim Tragen wird eine matte Oberfläche mit der Zeit glänzender, eine polierte bekommt feine Kratzer. Beides gehört zu einem Ring, der jeden Tag getragen wird.</p></details><details><summary>Wie finden wir die Ringgrösse heraus?</summary><p>Druckt das <a href="../info/ringmass.html">Ringmass</a> aus oder lest die <a href="../info/ringgroesse.html">Anleitung</a>. Ihr könnt die Grösse auch offen lassen und nachreichen.</p></details></section>
+</main>
+<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Syntice</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='../verlobungsringe/'>Verlobungsringe</a></li><li><a href='../trauringe/'>Trauringe</a></li><li><a href='../ringe/'>Ringe</a></li><li><a href='../ohrschmuck/'>Ohrschmuck</a></li><li><a href='../ketten/'>Ketten und Anhänger</a></li><li><a href='../armbaender/'>Armbänder</a></li><li><a href='../shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='../shop/index.html'>Alle Stücke</a></li><li><a href='../konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='../info/steine.html'>Steinkunde</a></li><li><a href='../info/vergleich.html'>Steine vergleichen</a></li><li><a href='../info/moissanit.html'>Moissanit</a></li><li><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='../info/farbsteine.html'>Farbsteine</a></li><li><a href='../info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='../info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='../info/fragen.html'>Fragen und Antworten</a></li><li><a href='../info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='../info/pflege.html'>Pflege</a></li><li><a href='../info/geschenke.html'>Geschenkfinder</a></li><li><a href='../info/kontakt.html'>Kontakt</a></li><li><a href='../info/ueber.html'>Über Syntice</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='../recht/agb.html'>AGB</a></li><li><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='../recht/datenschutz.html'>Datenschutz</a></li><li><a href='../recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Syntice sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Syntice</p></div></div><!--/fuss-->
+<script src="daten.js"></script>
+<script src="formen.js"></script>
+<script src="../trauringe/preise.js"></script>
+<script src="../trauringe/seite.js"></script>
+<script type="module" src="drei.js"></script>
+<script src="../gemein/swice.js"></script>
+</body>
+</html>
