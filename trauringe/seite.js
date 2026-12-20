@@ -1,4 +1,4 @@
-/* Syntice – Trauring-Konfigurator für zwei Ringe. Metalle aus konfigurator/daten.js, 3D aus konfigurator/drei.js (trauring), Preise aus preise.js (erzeugt). */
+/* Brillaure – Trauring-Konfigurator für zwei Ringe. Metalle aus konfigurator/daten.js, 3D aus konfigurator/drei.js (trauring), Preise aus preise.js (erzeugt). */
 (function () {
   "use strict";
   var D = window.SWICE_KONFIG, F = window.SWICE_FORMEN, R = window.SWICE_TRAURINGPREISE;

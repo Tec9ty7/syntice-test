@@ -1,4 +1,4 @@
-/* Syntice – gemeinsamer Kopf und Fuss auf allen Seiten sowie der Warenkorb.
+/* Brillaure – gemeinsamer Kopf und Fuss auf allen Seiten sowie der Warenkorb.
    Einbinden am Ende von <body>: <script src="../gemein/swice.js"></script> (Pfad je nach Ordnertiefe).
    Menü und Fusslinks werden nur hier gepflegt; nach einer Änderung «node Recherche/produktseiten_bauen.js» ausführen.
    Warenkorb: liegt nur im Browser der Besucherin (localStorage «swice-korb-v1»), es wird nichts übertragen. */
@@ -6,7 +6,7 @@
   "use strict";
   var MENUE = [["verlobungsringe/", "Verlobungsringe"], ["trauringe/", "Trauringe"], ["shop/index.html", "Schmuck"], ["info/steine.html", "Steinkunde"]];
   var KOLL = [["verlobungsringe/", "Verlobungsringe"], ["trauringe/", "Trauringe"], ["ringe/", "Ringe"], ["ohrschmuck/", "Ohrschmuck"], ["ketten/", "Ketten und Anhänger"], ["armbaender/", "Armbänder"], ["shop/index.html#s=farbstein", "Schmuck mit Farbsteinen"], ["shop/index.html", "Alle Stücke"], ["konfigurator/index.html", "Eigenes Stück gestalten"]];   // Fuss: feste Kategorieseiten (Recherche/produktseiten_bauen.js)
-  var HILFE = [["info/fragen.html", "Fragen und Antworten"], ["info/ringgroesse.html", "Ringgrösse messen"], ["info/pflege.html", "Pflege"], ["info/geschenke.html", "Geschenkfinder"], ["info/kontakt.html", "Kontakt"], ["info/ueber.html", "Über Syntice"]];
+  var HILFE = [["info/fragen.html", "Fragen und Antworten"], ["info/ringgroesse.html", "Ringgrösse messen"], ["info/pflege.html", "Pflege"], ["info/geschenke.html", "Geschenkfinder"], ["info/kontakt.html", "Kontakt"], ["info/ueber.html", "Über Brillaure"]];
   var WISSEN = [["info/steine.html", "Steinkunde"], ["info/vergleich.html", "Steine vergleichen"], ["info/moissanit.html", "Moissanit"], ["info/labordiamant.html", "Laborgezüchteter Diamant"], ["info/farbsteine.html", "Farbsteine"], ["info/metalle.html", "Metalle und Vergoldung"], ["info/fassungen.html", "Fassungen"]];
   var RECHT = [["recht/agb.html", "AGB"], ["recht/versand-rueckgabe.html", "Versand und Rückgabe"], ["recht/datenschutz.html", "Datenschutz"], ["recht/impressum.html", "Impressum"]];
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -17,12 +17,12 @@
     return {
       gruppen: { Wissen: WISSEN, Hilfe: HILFE, Rechtliches: RECHT },   // Nachbarseiten auf den Info- und Rechtsseiten (rahmen_bauen.js)
       kopf: "<a class='sw-sprung' href='#inhalt'>Zum Inhalt</a>" + (hatNote ? "" : "<div class='prototyp' role='note'>Testfassung – es kann noch nichts bestellt werden.</div>") +
-        "<div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='" + basis + "index.html' aria-label='Syntice Startseite'>Syntice</a>" +
+        "<div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='" + basis + "index.html' aria-label='Brillaure Startseite'>Brillaure</a>" +
         "<nav class='sw-haupt' aria-label='Hauptmenü'>" + MENUE.map(link).join("") + "</nav>" +
         "<nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='" + basis + "shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='" + basis + "merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='" + basis + "warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div>",
-      fuss: "<div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Syntice</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div>" +
+      fuss: "<div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Brillaure</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div>" +
         "<div><h2>Kollektion</h2>" + liste(KOLL) + "</div><div><h2>Wissen</h2>" + liste(WISSEN) + "</div><div><h2>Hilfe</h2>" + liste(HILFE) + "</div><div><h2>Rechtliches</h2>" + liste(RECHT) + "</div>" +
-        "<p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Syntice sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Syntice</p></div></div>"
+        "<p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Brillaure</p></div></div>"
     };
   }
   if (typeof module === "object" && module.exports) { module.exports = rahmen; return; }   // Aufruf aus Node (rahmen_bauen.js)
@@ -59,8 +59,8 @@
   window.addEventListener("storage", function (e) { if (e.key === "swice-merk-v1") { zeigeMerkzahl(); if (window.SWICE_KARTE) window.SWICE_KARTE.zeigeMerk(); } });
   window.addEventListener("storage", function (e) { if (e.key === SCHLUESSEL) { zeigeZahl(); document.dispatchEvent(new CustomEvent("swice-korb")); } });
 
-  /* Testadressen (swice.ch, localhost) sollen nicht in Suchmaschinen erscheinen; auf syntice.ch entfällt das von selbst */
-  if (!/(^|\.)syntice\.ch$/.test(location.hostname) && !document.querySelector("meta[name=robots]")) { var mr = document.createElement("meta"); mr.name = "robots"; mr.content = "noindex"; document.head.appendChild(mr); }
+  /* Testadressen (swice.ch, localhost) sollen nicht in Suchmaschinen erscheinen; auf brillaure.ch entfällt das von selbst */
+  if (!/(^|\.)brillaure\.ch$/.test(location.hostname) && !document.querySelector("meta[name=robots]")) { var mr = document.createElement("meta"); mr.name = "robots"; mr.content = "noindex"; document.head.appendChild(mr); }
 
   /* ---------- Kopf und Fuss ----------
      Stehen fest im HTML jeder Seite (eingesetzt von Recherche/rahmen_bauen.js aus rahmen() unten), damit Menü und

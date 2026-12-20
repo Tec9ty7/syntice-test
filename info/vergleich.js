@@ -1,4 +1,4 @@
-/* Syntice – Seite «Steine vergleichen»: bis zu drei Steine nebeneinander in 3D, darunter die Werte.
+/* Brillaure – Seite «Steine vergleichen»: bis zu drei Steine nebeneinander in 3D, darunter die Werte.
    Ein Canvas für alle Fenster (ein WebGL-Kontext), je Fenster ein Ausschnitt. Computergrafik, kein Foto.
    Steinmaterial: gleicher Strahlengang wie in konfigurator/drei.js (dort in start() eingeschlossen, darum hier wiederholt), dazu «matt» für die Abnutzung. */
 import * as T from "../konfigurator/fremd/three-r187/three.module.js";
@@ -14,7 +14,7 @@ const STEINE = {
   saphir: { name: "Synthetischer Saphir", art: "Edelstein, im Labor gezüchtet", material: "Korund", haerte: "9", brechung: "ca. 1,77", feuer: "ca. 0,018 (die Farbe zählt)", alltag: "bleibt klar", preis: "tief", bei: "Ja", link: "farbsteine.html", ior: [1.77, 0.008], hex: 0x1f4fc4, matt: 0 },
   smaragd: { name: "Synthetischer Smaragd", art: "Edelstein, im Labor gezüchtet", material: "Beryll", haerte: "7½–8", brechung: "ca. 1,58", feuer: "ca. 0,014 (die Farbe zählt)", alltag: "kann feine Kratzer bekommen", preis: "mittel", bei: "Ja", link: "farbsteine.html", ior: [1.58, 0.007], hex: 0x0f9d58, matt: 0.3 }
 };
-const ZEILEN = [["art", "Was es ist"], ["material", "Material"], ["haerte", "Härte (Mohs)"], ["brechung", "Lichtbrechung"], ["feuer", "Farbzerlegung (Feuer)"], ["alltag", "Nach Jahren im Alltag"], ["preis", "Preisstufe"], ["bei", "Bei Syntice"]];
+const ZEILEN = [["art", "Was es ist"], ["material", "Material"], ["haerte", "Härte (Mohs)"], ["brechung", "Lichtbrechung"], ["feuer", "Farbzerlegung (Feuer)"], ["alltag", "Nach Jahren im Alltag"], ["preis", "Preisstufe"], ["bei", "Bei Brillaure"]];
 const START = ["moissanit", "diamant", "zirkonia"];
 
 const box = document.getElementById("vgl"), tab = document.getElementById("vgl-werte");

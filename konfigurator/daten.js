@@ -1,4 +1,4 @@
-/* Syntice-Konfigurator – Sortiment. Nur hier pflegen, nicht im Code.
+/* Brillaure-Konfigurator – Sortiment. Nur hier pflegen, nicht im Code.
    Regeln: Moissanit nie als Diamant; Diamant immer "laborgezüchtet"; Farbsteine "synthetisch".
    Preise: siehe preise.js.
    Als .js statt .json, damit die Seite auch per Doppelklick (file://) läuft. */

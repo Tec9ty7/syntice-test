@@ -1,4 +1,4 @@
-/* Syntice – Merkliste: gemerkte Stücke aus dem Browser (localStorage, siehe gemein/karte.js) */
+/* Brillaure – Merkliste: gemerkte Stücke aus dem Browser (localStorage, siehe gemein/karte.js) */
 (function () {
   "use strict";
   var K = window.SWICE_KARTE, ziel = document.getElementById("gemerkt"), stand = document.getElementById("stand");

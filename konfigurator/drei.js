@@ -1,4 +1,4 @@
-/* Syntice-Konfigurator – 3D-Ansicht. Baut das gewählte Stück aus Massen (mm) und zeigt es drehbar.
+/* Brillaure-Konfigurator – 3D-Ansicht. Baut das gewählte Stück aus Massen (mm) und zeigt es drehbar.
    Braucht window.SWICE aus index.html (Zustand, Sortiment, Steinformen) und Three.js (fremd/three-r187, MIT). */
 import * as T from "./fremd/three-r187/three.module.js";
 

@@ -1,4 +1,4 @@
-/* Syntice – Verlobungsring-Konfigurator. Sortiment aus konfigurator/daten.js, 3D aus konfigurator/drei.js, Preise aus preise.js (erzeugt). */
+/* Brillaure – Verlobungsring-Konfigurator. Sortiment aus konfigurator/daten.js, 3D aus konfigurator/drei.js, Preise aus preise.js (erzeugt). */
 (function () {
   "use strict";
   var D = window.SWICE_KONFIG, F = window.SWICE_FORMEN, R = window.SWICE_RINGPREISE;

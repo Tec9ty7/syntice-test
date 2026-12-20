@@ -1,5 +1,5 @@
-/* Syntice – Skript der Seite kasse/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
-/* Syntice – Kasse (Entwurf).
+/* Brillaure – Skript der Seite kasse/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
+/* Brillaure – Kasse (Entwurf).
    Es wird NICHTS übertragen und nichts gespeichert: Adresse und Auswahl bleiben nur im Formular dieser Seite.
    Alles, was noch zu entscheiden ist, steht in EINST. null bzw. offen:true = noch nicht entschieden. */
 (function () {
@@ -14,7 +14,7 @@
     ],
     zahlung: [                                                          // Livegang Nr. 38/51: Anbieter noch nicht eröffnet
       { id: "twint", name: "TWINT", text: "Du bestätigst die Zahlung in deiner TWINT-App." },
-      { id: "karte", name: "Kredit- oder Debitkarte", text: "Die Kartendaten gibst du beim Zahlungsanbieter ein, nicht bei Syntice." },
+      { id: "karte", name: "Kredit- oder Debitkarte", text: "Die Kartendaten gibst du beim Zahlungsanbieter ein, nicht bei Brillaure." },
       { id: "vorkasse", name: "Vorauskasse (Banküberweisung)", text: "Fertigung bzw. Versand nach Zahlungseingang." }
     ]
   };
@@ -59,7 +59,7 @@
       }).join("") + "<div class='kasten warn' id='zoll' hidden><p><b>Lieferung in die EU:</b> Versandkosten, Lieferzeit sowie Zoll und Einfuhrsteuer sind noch nicht festgelegt. Sie werden hier vor der Bestellung genannt, sobald sie feststehen.</p></div><p class='klein'>Lieferzeit: steht beim jeweiligen Stück. Stücke, die erst nach der Bestellung gefertigt werden, brauchen länger. Einzelheiten: <a href='../recht/versand-rueckgabe.html' target='_blank' rel='noopener'>Versand und Rückgabe</a>.</p></fieldset>" +
       "<fieldset><legend>4. Zahlung</legend>" + EINST.zahlung.map(function (z, i) {
         return "<label class='wahl'><input type='radio' name='zahlung' value='" + z.id + "'" + (i === 0 ? " checked" : "") + "><span><b>" + esc(z.name) + "</b><small>" + esc(z.text) + "</small></span></label>";
-      }).join("") + "<p class='klein'>Bezahlt wird erst nach dem Klick auf «Zahlungspflichtig bestellen». Syntice sieht und speichert keine Kartendaten.</p></fieldset>" +
+      }).join("") + "<p class='klein'>Bezahlt wird erst nach dem Klick auf «Zahlungspflichtig bestellen». Brillaure sieht und speichert keine Kartendaten.</p></fieldset>" +
       "<fieldset><legend>5. Bemerkung</legend><label class='f' for='bemerkung'>Nachricht zur Bestellung (freiwillig)<textarea id='bemerkung' name='bemerkung' maxlength='500'></textarea></label></fieldset>" +
       "</div><aside class='summe' aria-label='Bestellübersicht'><div id='sum'>" + summeHtml() + "</div>" +
       "<label class='haken'><input type='checkbox' id='agb' required aria-describedby='agb-f'> <span>Ich habe die <a href='../recht/agb.html' target='_blank' rel='noopener'>AGB</a> und die Regeln zu <a href='../recht/versand-rueckgabe.html' target='_blank' rel='noopener'>Versand und Rückgabe</a> gelesen und bin einverstanden. <span class='pflicht' style='color:var(--pink)' aria-hidden='true'>*</span></span></label><p class='fehler' role='alert' id='agb-f' hidden></p>" +

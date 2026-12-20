@@ -1,4 +1,4 @@
-/* Syntice – Steinformen und Helfer für Konfigurator (seite.js), 3D-Ansicht (drei.js) und verlobungsringe/seite.js */
+/* Brillaure – Steinformen und Helfer für Konfigurator (seite.js), 3D-Ansicht (drei.js) und verlobungsringe/seite.js */
 (function () {
   "use strict";
   /* ---------- Steinformen (Punkte im Einheitsquadrat, y nach unten) ---------- */

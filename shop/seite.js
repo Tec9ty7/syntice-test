@@ -1,4 +1,4 @@
-/* Syntice – Skript der Seite shop/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
+/* Brillaure – Skript der Seite shop/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
 /* Kollektion: Kategorie-Reiter, Filter, Sortierung und Suche. Der Zustand steht in der Adresse (z. B. #f=ring&g=herren&o=auf),
    damit «Zurück» und geteilte Links dieselbe Ansicht zeigen. Alte Links #f=damen|herren|cool gelten weiter. */
 (function () {

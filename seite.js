@@ -1,4 +1,4 @@
-/* Syntice – Skript der Seite index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
+/* Brillaure – Skript der Seite index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
 (function () {
   "use strict";
   var P = window.SWICE_PRODUKTE || [];

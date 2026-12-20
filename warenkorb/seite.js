@@ -1,4 +1,4 @@
-/* Syntice – Skript der Seite warenkorb/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
+/* Brillaure – Skript der Seite warenkorb/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
 (function () {
   "use strict";
   var K = window.SWICE_KORB, ziel = document.getElementById("liste");
@@ -6,7 +6,7 @@
   function chf(x) { return "CHF " + Math.round(x).toLocaleString("de-CH"); }
   function text() {
     var l = K.lies(), s = K.summe();
-    return "Syntice – mein Warenkorb\n\n" + l.map(function (x) {
+    return "Brillaure – mein Warenkorb\n\n" + l.map(function (x) {
       return x.menge + " × " + x.name + (x.preis ? " – " + (x.ab ? "ab " : "") + chf(x.preis) : " – Preis auf Anfrage") + "\n" + x.zeilen.map(function (z) { return "   " + z[0] + ": " + z[1]; }).join("\n");
     }).join("\n\n") + "\n\nZwischensumme: " + (s.ab ? "ab " : "") + chf(s.chf) + " (Richtpreise, unverbindlich)";
   }

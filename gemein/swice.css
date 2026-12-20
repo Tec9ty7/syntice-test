@@ -1,4 +1,4 @@
-/* Syntice – gemeinsamer Stil: Farben, Kopf, Fuss, Textseiten, Knöpfe. Seiten mit eigenem <style> laden diese Datei zuerst. */
+/* Brillaure – gemeinsamer Stil: Farben, Kopf, Fuss, Textseiten, Knöpfe. Seiten mit eigenem <style> laden diese Datei zuerst. */
 /* Titelschrift, unveränderte Originaldatei; Lizenz liegt daneben. shortcut: 218 KB, bei Bedarf auf lateinische Zeichen kürzen */
 @font-face { font-family: "TeX Gyre Pagella"; src: url("schrift/texgyrepagella-regular.otf") format("opentype"); font-weight: 400 500; font-display: swap; }
 :root { color-scheme: light; --ink: #1b1d22; --ink-2: #5d6068; --paper: #fff; --card: #fff; --soft: #f5f4f1; --line: #e5e3df; --gold: #8a6a24; --pink: #a8456a; --ok: #2a7354; --gold-t: #7d5f22; --pink-t: #a8456a; --rand: #8a8a8a; --schiefer: #12151b; --studio: #d8d2c8; --serif: "TeX Gyre Pagella", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
@@ -110,7 +110,7 @@ h1, h2, .text h1, .text h2 { font-family: var(--serif); font-weight: 400; letter
 .sw-korb b { background: var(--ink); color: #fff; font-size: 12px; letter-spacing: 0; min-width: 20px; height: 20px; }
 @media (min-width: 981px) { .sw-kopf { position: sticky; top: 0; z-index: 30; } html { scroll-padding-top: 90px; } }
 @media (max-width: 980px) {
-  .sw-kopf-in { grid-template-columns: 1fr auto; padding-top: 12px; padding-bottom: 0; }
+  .sw-kopf-in { grid-template-columns: 1fr auto; column-gap: 12px; padding-top: 12px; padding-bottom: 0; }
   .sw-logo { justify-self: start; grid-row: 1; grid-column: 1; }
   .sw-kopf nav.sw-neben { grid-row: 1; grid-column: 2; }
   .sw-kopf nav.sw-neben a:not(.sw-korb) { display: none; }

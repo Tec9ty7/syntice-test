@@ -1,4 +1,4 @@
-/* Syntice – Skript der Seite konfigurator/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
+/* Brillaure – Skript der Seite konfigurator/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
 (function () {
   "use strict";
   var D = window.SWICE_KONFIG;
@@ -241,7 +241,7 @@
   }
   function text() {
     var p = preis();
-    return "Syntice – meine Auswahl\n" + zeilen().map(function (z) { return z[0] + ": " + z[1]; }).join("\n") + "\n" + (p ? "Richtpreis: " + (PREIS_AB ? "ab " : "") + "CHF " + p + " (unverbindlich)" : "Preis: auf Anfrage");
+    return "Brillaure – meine Auswahl\n" + zeilen().map(function (z) { return z[0] + ": " + z[1]; }).join("\n") + "\n" + (p ? "Richtpreis: " + (PREIS_AB ? "ab " : "") + "CHF " + p + " (unverbindlich)" : "Preis: auf Anfrage");
   }
 
   /* ---------- Optionen ---------- */
@@ -393,7 +393,7 @@
   if (PR) {   // Produktseite: Titel, Text und Hinweise des Produkts
     document.getElementById("korb").hidden = false; document.getElementById("kopieren").classList.add("zweit");
     document.body.classList.add("produkt"); if (PR.modell === "fehlt") document.body.classList.add("produkt-fehlt");
-    if (!document.querySelector("meta[name=swice-nr]")) document.title = PR.name + " – Syntice";   // erzeugte Artikelseiten haben schon den genaueren Titel
+    if (!document.querySelector("meta[name=swice-nr]")) document.title = PR.name + " – Brillaure";   // erzeugte Artikelseiten haben schon den genaueren Titel
     document.querySelector("h1").textContent = PR.name;
     document.querySelector(".lead").textContent = PR.text;
     var hin = [];

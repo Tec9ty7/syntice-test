@@ -1,4 +1,4 @@
-/* Syntice – Geschenkfinder auf info/geschenke.html: vier Fragen, passende Stücke nach Preis */
+/* Brillaure – Geschenkfinder auf info/geschenke.html: vier Fragen, passende Stücke nach Preis */
 (function () {
   "use strict";
   var K = window.SWICE_KARTE, F = document.getElementById("finder"), knopf = document.getElementById("mehr"), zahl = 6;

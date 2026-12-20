@@ -1,4 +1,4 @@
-/* Syntice – Skript der Seite konfigurator/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
+/* Brillaure – Skript der Seite konfigurator/index.html (ausgelagert, damit der Server Inline-Skripte verbieten kann) */
 /* 3D-Ansicht: auf Produktseiten erst nach Klick laden (rund 6 MB), in der freien Zusammenstellung sofort */
 (function () {
   var box = document.getElementById("drei"), SW = window.SWICE;
