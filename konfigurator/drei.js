@@ -746,13 +746,24 @@ function start() {
         ztop = -1.19 * rs; zbot = Math.max(...zl.map(z => z[1])) * tl + 1.19 * rs; W = x1 - x0 + 2.4 * rs; boden = -0.95 * rs; ysteg = -0.45 * rs;
         if (!mu && S.fassung === "buchstabe") { stege.push(zylGeo([x0 - 0.5 * rs, ysteg, -1.32 * rs], [x1 + 0.5 * rs, ysteg, -1.32 * rs], 0.3 * rs, 10)); ztop = -1.6 * rs; }
         if (stege.length) g.add(netz(verbinde(stege), met));
-      } else if (S.bau === "scheibe") {   // runde Pavé-Scheibe, Buchstabe als glatte Aussparung
-        const sz = schriftzug(S.text, 8.6, 9.5), Rd = 7.5, zl = SW.raster(), cs = zl.map(z => z[0]), zs = zl.map(z => z[1]), c0 = Math.min(...cs), z0 = Math.min(...zs), nw = Math.max(...cs) - c0 + 1, nh = Math.max(...zs) - z0 + 1, c = 9.2 / Math.max(nw, nh), menge = new Set(zl.map(z => z[0] + "," + z[1])), so = [], rp = 0.42;
-        const sch = new T.CylinderGeometry(Rd, Rd, 1, 64); sch.translate(0, -0.5, 0); g.add(netz(sch, met));
-        for (let i = -9; i <= 9; i++) for (let j = -10; j <= 10; j++) { const px = (i + (j & 1) * 0.5) * 0.92, pz = j * 0.8; if (px * px + pz * pz > (Rd - 0.6) * (Rd - 0.6) || (sz ? sz.drin(px, sz.H / 2 - pz, -0.38) : menge.has((Math.floor(px / c + nw / 2) + c0) + "," + (Math.floor(pz / c + nh / 2) + z0)))) continue; so.push(new T.Matrix4().makeScale(rp, rp, rp).setPosition(px, 0.12, pz)); }
-        const ps = new T.InstancedMesh(steinGeo("rund"), mats, so.length); so.forEach((o, i) => ps.setMatrixAt(i, o)); ps.frustumCulled = false; g.add(ps);
-        if (sz) { const b = sz.netzGeo(0.3, -0.1, 0.28); b.translate(0, 0, sz.H / 2); g.add(netz(b, satin)); }
-        ztop = -Rd; zbot = Rd; W = 2 * Rd; boden = -1; ysteg = -0.5;
+      } else if (S.bau === "scheibe") {   // Nr. 44 nach Lieferantenbild: runde Pavé-Scheibe, Buchstabe ganz durchbrochen mit poliertem Rahmen, Rand aussen, Fassungslöcher hinten
+        const Rd = 7.5, dk = 1.1, sz = schriftzug(S.text, 8.6, 9.5), so = [], orte = [], rp = 0.42, rk = 0.3, rr = 0.26;
+        const kont = sz ? sz.teile.map(k => k.map(l => l.map(p => [p[0], p[1] - sz.H / 2]))) : [];   // Umrisse um die Mitte, v nach oben
+        const inPoly = (l, u, v) => { let c = false; for (let i = 0, j = l.length - 1; i < l.length; j = i++) { const a = l[i], b = l[j]; if ((a[1] > v) !== (b[1] > v) && u < (b[0] - a[0]) * (v - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+        const frei = (u, v, r) => u * u + v * v < (Rd - 0.62 - r) * (Rd - 0.62 - r) && !(sz && sz.drin(u, v + sz.H / 2, -(rr + r + 0.06))) && orte.every(o => Math.hypot(o[0] - u, o[1] - v) > o[2] + r + 0.05);
+        for (let j = -12; j <= 12; j++) for (let i = -12; i <= 12; i++) { const u = (i + (j & 1) * 0.5) * (2 * rp + 0.06), v = j * (2 * rp + 0.06) * 0.87; if (frei(u, v, rp)) orte.push([u, v, rp]); }
+        for (let v = -Rd; v < Rd; v += 0.12) for (let u = -Rd; u < Rd; u += 0.12) if (frei(u, v, rk)) orte.push([u, v, rk]);   // kleinere Steine in die Lücken
+        orte.forEach(o => so.push(new T.Matrix4().makeScale(o[2], o[2], o[2]).setPosition(o[0], 0.04, -o[1])));
+        // Platte: Kreis mit Buchstabe als Loch; Innenräume der Buchstaben (z. B. im A) als eigene Inseln; unter jedem Stein ein Loch wie beim echten Stück
+        const loch = (s, o) => s.holes.push(new T.Path().absarc(o[0], o[1], o[2] * 0.55, 0, 2 * Math.PI, true));
+        const kreis = new T.Shape().absarc(0, 0, Rd - 0.05, 0, 2 * Math.PI, false), inseln = [];
+        kont.forEach(k => { kreis.holes.push(new T.Path(k[0].map(p => new T.Vector2(p[0], p[1])))); k.slice(1).forEach(l => inseln.push([new T.Shape(l.map(p => new T.Vector2(p[0], p[1]))), l])); });
+        orte.forEach(o => { const ins = inseln.find(x => inPoly(x[1], o[0], o[1])); loch(ins ? ins[0] : kreis, o); });
+        const pg = new T.ExtrudeGeometry([kreis].concat(inseln.map(x => x[0])), { depth: dk, bevelEnabled: false, curveSegments: 48 }); pg.rotateX(-Math.PI / 2); pg.translate(0, -dk, 0); g.add(netz(pg, met));
+        const rand = new T.TorusGeometry(Rd - 0.3, 0.33, 12, 96); rand.rotateX(Math.PI / 2); rand.translate(0, 0.05, 0);
+        const rahmen = kont.flatMap(k => k.map(l => rohrGeo(l.map(p => [p[0], 0.0, -p[1]]), l.map(() => rr), 8, true)));   // polierter Rahmen um den Durchbruch
+        g.add(netz(verbinde([rand].concat(rahmen)), met), steinNetz(so, mats));
+        ztop = -Rd; zbot = Rd; W = 2 * Rd; boden = -dk; ysteg = -dk / 2;
       } else if (S.stil === "dreistein") {   // drei Steine untereinander, von klein nach gross
         const rr = [0.6 * r, 0.8 * r, r], verb = []; let zz = 0;
         rr.forEach((q, i) => { if (i) { verb.push(zylGeo([0, -0.3 * q, zz + rr[i - 1] * 0.8], [0, -0.3 * q, zz + rr[i - 1] * 1.12 + q * 0.3], 0.3, 8)); zz += rr[i - 1] * 1.12 + q * 1.12; } const k = kopf(S.form, q, "krappen4", mats, met); k.position.z = zz; g.add(k); });
@@ -781,7 +792,13 @@ function start() {
         const bs = new T.InstancedMesh(steinGeo("rund"), mats, so.length); so.forEach((o, i) => bs.setMatrixAt(i, o)); bs.frustumCulled = false; g.add(bs); W = 18;
       }
       if (fest) { const seite = s => new T.CatmullRomCurve3([[s * 70, yk, ze - 50], [s * 30, yk, ze - 17], [s * (xe + 7), ysteg, ze - 3.2], [s * xe, ysteg, ze]].map(p => new T.Vector3(...p))); g.add(kettenNetz(seite(-1), met), kettenNetz(seite(1), met)); }
-      else g.add(netz(verbinde([oeseS, zylGeo([0, ysteg, ztop + 0.6], [0, yc - 0.3, zc + ao], 0.44, 10)].concat(ohr ? [reif] : [])), met));
+      const sch = S.bau === "scheibe";
+      if (sch) {   // Röhrchen-Öse mit Kugel wie beim Lieferantenbild; kleiner glatter Buchstabe an der Kette
+        g.add(netz(verbinde([zylGeo([0, ysteg, ztop + 0.5], [0, ysteg, zc + 1.0], 0.62, 16), new T.SphereGeometry(0.78, 16, 12).translate(0, ysteg, zc + 0.6)]), met));
+        const kb = schriftzug(S.text, 5.2, 6);
+        if (kb) { const p = kette.getPointAt(0.4), kg = kb.netzGeo(0.55, 0.08, 0), ri = new T.TorusGeometry(0.55, 0.12, 8, 20); kg.translate(p.x, p.y + 0.3, p.z + 0.9 + kb.H); ri.rotateY(Math.PI / 2); ri.translate(p.x, p.y + 0.1, p.z + 0.5); g.add(netz(kg, met), netz(ri, met)); }
+      }
+      else if (!fest) g.add(netz(verbinde([oeseS, zylGeo([0, ysteg, ztop + 0.6], [0, yc - 0.3, zc + ao], 0.44, 10)].concat(ohr ? [reif] : [])), met));
       if (!fest && !ohr) g.add(kettenNetz(kette, met));
       const oben = fest ? ztop - 7 : ohr ? zc - 2 * Rh : zc - ao;
       g.rotation.x = Math.PI / 2; g.position.y = (zbot + oben) / 2; wurzel.add(g);
