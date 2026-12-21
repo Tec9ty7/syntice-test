@@ -107,7 +107,7 @@ legend small { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
 .punkt { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); flex: 0 0 auto; }
 .chip svg { width: 22px; height: 22px; flex: 0 0 auto; }
 .hinweis { color: var(--ink-2); font-size: 13px; margin: 8px 0 0; }
-input[type=text] { width: 100%; max-width: 320px; font: inherit; padding: 9px 12px; border: 1px solid var(--rand); border-radius: 10px; background: var(--card); color: var(--ink); }
+input[type=text], input[type=number] { width: 100%; max-width: 320px; font: inherit; padding: 9px 12px; border: 1px solid var(--rand); border-radius: 10px; background: var(--card); color: var(--ink); }
 .produkt-fehlt .drei-rahmen, .produkt-fehlt .foto, .produkt-fehlt .skizze { display: none !important; }
 /* ---------- Produktseite (body.produkt): Bilder links, Kaufbereich rechts ---------- */
 .produkt .links { gap: 12px; }
@@ -133,6 +133,12 @@ input[type=text] { width: 100%; max-width: 320px; font: inherit; padding: 9px 12
 .produkt details.mehr > div { padding: 0 0 14px; font-size: 14px; }
 .produkt details.mehr > div p { margin: 0 0 8px; } .produkt details.mehr > div ul { margin: 0 0 8px; padding-left: 18px; } .produkt details.mehr > div li { margin: 0 0 4px; }
 .dazu { margin: 88px 0 0; }
+.zufall { margin: 32px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); }
+.zufall h2 { font-size: 20px; margin: 0 0 4px; }
+.zufall .zeile { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin: 12px 0; }
+.zufall label { display: block; font-size: 13px; margin-bottom: 4px; }
+.zufall input { max-width: 160px; }
+.zufall .sw-karten { display: block; max-width: 260px; }
 .dazu + .dazu { margin-top: 48px; }
 .dazu h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; margin: 0 0 32px; }
 .dazu .sw-karten { padding-bottom: 16px; }
@@ -253,7 +259,7 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
         <div id="drei" role="group" aria-label="3D-Ansicht des gewählten Stücks"></div>
         <p class="bildnote"><strong>3D-Modell deiner Auswahl.</strong> Ziehen oder die Knöpfe zum Drehen; zoomen mit + und −, mit zwei Fingern oder mit Strg und Mausrad. Computergrafik, kein Foto.</p>
       </div>
-      <figure class="foto" id="foto"><img src="../shop/bilder/p13.webp" srcset="../shop/bilder/klein/p13.webp 448w, ../shop/bilder/p13.webp 896w" sizes="(max-width: 860px) 100vw, 50vw" alt="Labordiamant-Ring Smaragdschliff 14K (KI-erstelltes Bild)" width="896" height="1200" fetchpriority="high"></figure>
+      <figure class="foto" id="foto"><img src="../shop/bilder/p13.webp" srcset="../shop/bilder/klein/p13.webp 448w, ../shop/bilder/p13.webp 896w" sizes="(max-width: 860px) 100vw, 50vw" alt="Labordiamant-Ring Smaragdschliff 14K (3D-Rendering)" width="896" height="1200" fetchpriority="high"></figure>
       <div class="skizze">
         <div class="buehne" id="buehne" role="img" aria-label="Vorschau"></div>
         <p class="bildnote"><strong>Deine Auswahl, schematisch.</strong> Farben und Proportionen können abweichen.</p>
@@ -277,7 +283,7 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
 </div>
 <div class="seitennote"><div class="wrap">Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet, Rubin, Smaragd und Saphir synthetisch.</div></div>
 
-<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Brillaure</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='../verlobungsringe/'>Verlobungsringe</a></li><li><a href='../trauringe/'>Trauringe</a></li><li><a href='../ringe/'>Ringe</a></li><li><a href='../ohrschmuck/'>Ohrschmuck</a></li><li><a href='../ketten/'>Ketten und Anhänger</a></li><li><a href='../armbaender/'>Armbänder</a></li><li><a href='../shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='../shop/index.html'>Alle Stücke</a></li><li><a href='../konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='../info/steine.html'>Steinkunde</a></li><li><a href='../info/vergleich.html'>Steine vergleichen</a></li><li><a href='../info/moissanit.html'>Moissanit</a></li><li><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='../info/farbsteine.html'>Farbsteine</a></li><li><a href='../info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='../info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='../info/fragen.html'>Fragen und Antworten</a></li><li><a href='../info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='../info/pflege.html'>Pflege</a></li><li><a href='../info/geschenke.html'>Geschenkfinder</a></li><li><a href='../info/kontakt.html'>Kontakt</a></li><li><a href='../info/ueber.html'>Über Brillaure</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='../recht/agb.html'>AGB</a></li><li><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='../recht/datenschutz.html'>Datenschutz</a></li><li><a href='../recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Brillaure</p></div></div><!--/fuss-->
+<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Brillaure</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='../verlobungsringe/'>Verlobungsringe</a></li><li><a href='../trauringe/'>Trauringe</a></li><li><a href='../ringe/'>Ringe</a></li><li><a href='../ohrschmuck/'>Ohrschmuck</a></li><li><a href='../ketten/'>Ketten und Anhänger</a></li><li><a href='../armbaender/'>Armbänder</a></li><li><a href='../shop/index.html#s=moissanit'>Moissanit-Schmuck</a></li><li><a href='../shop/index.html#s=diamant'>Labordiamant-Schmuck</a></li><li><a href='../shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='../shop/index.html'>Alle Stücke</a></li><li><a href='../konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='../info/steine.html'>Steinkunde</a></li><li><a href='../info/vergleich.html'>Steine vergleichen</a></li><li><a href='../info/moissanit.html'>Moissanit</a></li><li><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='../info/farbsteine.html'>Farbsteine</a></li><li><a href='../info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='../info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='../info/fragen.html'>Fragen und Antworten</a></li><li><a href='../info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='../info/pflege.html'>Pflege</a></li><li><a href='../info/geschenke.html'>Geschenkfinder</a></li><li><a href='../info/kontakt.html'>Kontakt</a></li><li><a href='../info/ueber.html'>Über Brillaure</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='../recht/agb.html'>AGB</a></li><li><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='../recht/datenschutz.html'>Datenschutz</a></li><li><a href='../recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Brillaure</p></div></div><!--/fuss-->
 <script src="daten.js"></script>
 <script src="produkte.js"></script>
 <script src="preise.js"></script>

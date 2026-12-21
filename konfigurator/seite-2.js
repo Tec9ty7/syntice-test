@@ -46,3 +46,23 @@
   sec.innerHTML = "<h2 id='h-gesehen'>Zuletzt angesehen</h2><div class='sw-karten'>" + l.map(function (n) { return K.html(window.SWICE_PRODUKTE.filter(function (p) { return p.nr === n; })[0], "../", ""); }).join("") + "</div>";
   main.appendChild(sec);
 })();
+
+/* Budget und «Zufälliges Design»: schlägt ein zufälliges Stück aus dem Sortiment vor, das ins Budget passt (Idee aus der Instagram-Auswertung, 21.12.2026) */
+(function () {
+  var K = window.SWICE_KARTE, L = window.SWICE_PRODUKTE, form = document.getElementById("optionen");
+  if (!K || !L || !form) return;
+  var jetzt = window.SWICE && window.SWICE.PR ? window.SWICE.PR.nr : 0, gezeigt = [];
+  var box = document.createElement("section"); box.className = "zufall"; box.setAttribute("aria-labelledby", "h-zufall");
+  box.innerHTML = "<h2 id='h-zufall'>Noch unentschlossen?</h2><p class='hinweis'>Budget eingeben und ein Stück vorschlagen lassen.</p>" +
+    "<div class='zeile'><div><label for='budget'>Budget in CHF (freiwillig)</label><input id='budget' type='number' inputmode='numeric' min='0' step='50' placeholder='z. B. 300'></div>" +
+    "<button type='button' class='btn zweit' id='zufall'>Zufälliges Design</button></div><div id='zufall-ergebnis' aria-live='polite'></div>";
+  form.parentNode.appendChild(box);   // unten in der Spalte, damit es den Kauf nicht unterbricht
+  box.querySelector("#zufall").addEventListener("click", function () {
+    var b = Math.max(0, parseFloat(box.querySelector("#budget").value) || 0), aus = box.querySelector("#zufall-ergebnis");
+    var pool = L.filter(function (q) { K.bereite(q); return q.nr !== jetzt && (!b || q._ab <= b); });
+    if (!pool.length) { aus.innerHTML = "<p class='hinweis'>Für CHF " + b + " gibt es noch kein Stück. Das günstigste kostet ab CHF " + Math.min.apply(null, L.map(function (q) { return q._ab; })) + ".</p>"; return; }
+    var neu = pool.filter(function (q) { return gezeigt.indexOf(q.nr) < 0; }); if (!neu.length) { gezeigt = []; neu = pool; }   // nicht zweimal dasselbe, bis alle passenden gezeigt sind
+    var q = neu[Math.floor(Math.random() * neu.length)]; gezeigt.push(q.nr);
+    aus.innerHTML = "<div class='sw-karten'>" + K.html(q, "../", "") + "</div>";
+  });
+})();
