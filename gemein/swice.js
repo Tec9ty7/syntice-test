@@ -47,6 +47,8 @@
     entferne: function (i) { var l = lies(); l.splice(i, 1); schreibe(l); },
     anzahl: function () { return lies().reduce(function (s, x) { return s + (x.menge || 1); }, 0); },
     summe: function () { var l = lies(); return { chf: l.reduce(function (s, x) { return s + (x.preis || 0) * (x.menge || 1); }, 0), offen: l.some(function (x) { return !x.preis; }), ab: l.some(function (x) { return x.ab; }) }; },
+    // Entscheid Dillon 22.12.2026: Versand CHF 7.–, kostenlos ab CHF 100.– Zwischensumme
+    versand: function (chf) { return chf >= 100 ? 0 : 7; },
     pfad: function (adresse) { var u = new URL(adresse, document.baseURI).href; return u.indexOf(BASIS) === 0 ? u.slice(BASIS.length) : u; }
   };
   function zeigeZahl() { var b = document.getElementById("sw-korbzahl"); if (!b) return; var n = KORB.anzahl(); b.textContent = n; if (n) b.removeAttribute("data-leer"); else b.setAttribute("data-leer", ""); b.parentNode.setAttribute("aria-label", "Warenkorb, " + n + (n === 1 ? " Stück" : " Stücke")); }

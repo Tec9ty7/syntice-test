@@ -11,7 +11,7 @@
   box.appendChild(k);
   k.addEventListener("click", function () {
     k.disabled = true; k.firstChild.textContent = "3D-Ansicht lädt …";
-    import("./drei.js").then(function () { k.remove(); document.body.classList.remove("drei-wartet"); },
+    import("./drei.js").then(function () { k.remove(); document.body.classList.remove("drei-wartet"); box.scrollIntoView({ block: "center" }); },
       function () { k.firstChild.textContent = "3D-Ansicht nicht verfügbar"; });
   });
 })();

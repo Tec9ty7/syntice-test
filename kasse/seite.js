@@ -6,11 +6,10 @@
   "use strict";
   var EINST = {
     offen: false,                         // true erst, wenn Zahlung, Preise und Rechtstexte bereit sind (Livegang Nr. 37–43)
-    laender: [["CH", "Schweiz"], ["LI", "Liechtenstein"], ["BE", "Belgien"], ["BG", "Bulgarien"], ["DE", "Deutschland"], ["DK", "Dänemark"], ["EE", "Estland"], ["FI", "Finnland"], ["FR", "Frankreich"], ["GR", "Griechenland"], ["IE", "Irland"], ["IT", "Italien"], ["HR", "Kroatien"], ["LV", "Lettland"], ["LT", "Litauen"], ["LU", "Luxemburg"], ["MT", "Malta"], ["NL", "Niederlande"], ["AT", "Österreich"], ["PL", "Polen"], ["PT", "Portugal"], ["RO", "Rumänien"], ["SE", "Schweden"], ["SK", "Slowakei"], ["SI", "Slowenien"], ["ES", "Spanien"], ["CZ", "Tschechien"], ["HU", "Ungarn"], ["CY", "Zypern"]],   // Livegang Nr. 5: Schweiz, Liechtenstein und EU (Entscheid 11.12.2026)
+    laender: [["CH", "Schweiz"], ["LI", "Liechtenstein"]],   // EU später (Entscheid Dillon 26.11.)   // Livegang Nr. 5: Schweiz, Liechtenstein und EU (Entscheid 11.12.2026)
     inland: ["CH", "LI"],                 // hier vierstellige PLZ, kein Zoll
-    versand: [                                                          // Livegang Nr. 52: Preise noch offen (chf: null)
-      { id: "einschreiben", name: "Die Post, eingeschrieben", text: "mit Sendungsnummer und Unterschrift", chf: null },
-      { id: "wert", name: "Die Post, versichert (Wertsendung)", text: "für Stücke mit höherem Wert", chf: null }
+    versand: [                                                          // Entscheid Dillon 22.12.2026: CHF 7.–, kostenlos ab CHF 100.– (Preis rechnet K.versand in gemein/swice.js); Versandart: Livegang Nr. 52
+      { id: "post", name: "Versand mit der Post", text: "CHF 7.–, kostenlos ab CHF 100.– Zwischensumme" }
     ],
     zahlung: [                                                          // Livegang Nr. 38/51: Anbieter noch nicht eröffnet
       { id: "twint", name: "TWINT", text: "Du bestätigst die Zahlung in deiner TWINT-App." },
@@ -32,9 +31,9 @@
       feld(v + "plz", "PLZ", { auto: "postal-code", muster: "[0-9]{4}", modus: "numeric" }) + feld(v + "ort", "Ort", { auto: "address-level2" }) +
       "<label class='f breit' for='" + v + "land'>Land <span class='pflicht' aria-hidden='true'>*</span><select id='" + v + "land' name='" + v + "land' autocomplete='country' required>" + EINST.laender.map(function (l) { return "<option value='" + l[0] + "'>" + esc(l[1]) + "</option>"; }).join("") + "</select></label></div>";
   }
-  function versandGewaehlt() { var r = ziel.querySelector("input[name=versand]:checked"); return r ? EINST.versand.filter(function (v) { return v.id === r.value; })[0] : null; }
+  function versandGewaehlt() { var r = ziel.querySelector("input[name=versand]:checked"); return r ? EINST.versand.filter(function (v) { return v.id === r.value; })[0] : EINST.versand[0] || null; }  // vor dem ersten Zeichnen gibt es noch keine Auswahl: erste Versandart
   function summeHtml() {
-    var l = K.lies(), s = K.summe(), v = versandGewaehlt(), vk = v && v.chf != null ? v.chf : null, n = K.anzahl();
+    var l = K.lies(), s = K.summe(), v = versandGewaehlt(), vk = v ? K.versand(s.chf) : null, n = K.anzahl();
     return "<h2>Deine Bestellung</h2><ul>" + l.map(function (x) {
       return "<li><span>" + x.menge + " × " + esc(x.name) + "</span><span>" + (x.preis ? (x.ab ? "ab " : "") + chf(x.preis * x.menge) : "auf Anfrage") + "</span><small>" + x.zeilen.map(function (z) { return esc(z[0]) + ": " + esc(z[1]); }).join(" · ") + "</small></li>";
     }).join("") + "</ul><table>" +
@@ -55,8 +54,8 @@
       "<fieldset><legend>2. Lieferadresse</legend>" + adresse("l") +
       "<label class='haken'><input type='checkbox' id='andere'> <span>Rechnungsadresse weicht ab</span></label><div id='radr' hidden><h2 style='font-size:15px;margin:6px 0 10px'>Rechnungsadresse</h2>" + adresse("r") + "</div></fieldset>" +
       "<fieldset><legend>3. Versand</legend>" + EINST.versand.map(function (v, i) {
-        return "<label class='wahl'><input type='radio' name='versand' value='" + v.id + "'" + (i === 0 ? " checked" : "") + "><span><b>" + esc(v.name) + "</b><small>" + esc(v.text) + "</small></span><span class='pr'>" + (v.chf == null ? "Preis offen" : v.chf === 0 ? "kostenlos" : chf(v.chf)) + "</span></label>";
-      }).join("") + "<div class='kasten warn' id='zoll' hidden><p><b>Lieferung in die EU:</b> Versandkosten, Lieferzeit sowie Zoll und Einfuhrsteuer sind noch nicht festgelegt. Sie werden hier vor der Bestellung genannt, sobald sie feststehen.</p></div><p class='klein'>Lieferzeit: steht beim jeweiligen Stück. Stücke, die erst nach der Bestellung gefertigt werden, brauchen länger. Einzelheiten: <a href='../recht/versand-rueckgabe.html' target='_blank' rel='noopener'>Versand und Rückgabe</a>.</p></fieldset>" +
+        return "<label class='wahl'><input type='radio' name='versand' value='" + v.id + "'" + (i === 0 ? " checked" : "") + "><span><b>" + esc(v.name) + "</b><small>" + esc(v.text) + "</small></span><span class='pr'>" + (K.versand(K.summe().chf) === 0 ? "kostenlos" : chf(K.versand(K.summe().chf))) + "</span></label>";
+      }).join("") + "<div class='kasten warn' id='zoll' hidden><p><b>Lieferung in die EU:</b> Die CHF 7.– gelten für die Schweiz und Liechtenstein. Für die EU nennen wir Versandkosten, Lieferzeit, Zoll und Einfuhrsteuer vor der Bestellung, sobald sie feststehen.</p></div><p class='klein'>Lieferzeit: steht beim jeweiligen Stück. Stücke, die erst nach der Bestellung gefertigt werden, brauchen länger. Einzelheiten: <a href='../recht/versand-rueckgabe.html' target='_blank' rel='noopener'>Versand und Rückgabe</a>.</p></fieldset>" +
       "<fieldset><legend>4. Zahlung</legend>" + EINST.zahlung.map(function (z, i) {
         return "<label class='wahl'><input type='radio' name='zahlung' value='" + z.id + "'" + (i === 0 ? " checked" : "") + "><span><b>" + esc(z.name) + "</b><small>" + esc(z.text) + "</small></span></label>";
       }).join("") + "<p class='klein'>Bezahlt wird erst nach dem Klick auf «Zahlungspflichtig bestellen». Brillaure sieht und speichert keine Kartendaten.</p></fieldset>" +
@@ -97,7 +96,7 @@
     if (erste) { m.textContent = "Bitte die markierten Felder prüfen."; erste.focus(); return; }
     var l = K.lies(), s = K.summe(), v = versandGewaehlt(), z = EINST.zahlung.filter(function (x) { return x.id === f.zahlung.value; })[0], and = document.getElementById("andere").checked;
     var t = "BESTELLUNG (Entwurf – nicht gesendet)\n\n" + l.map(function (x) { return x.menge + " × " + x.name + " – " + (x.ab ? "ab " : "") + chf(x.preis * x.menge) + "\n" + x.zeilen.map(function (q) { return "   " + q[0] + ": " + q[1]; }).join("\n"); }).join("\n\n") +
-      "\n\nZwischensumme: " + (s.ab ? "ab " : "") + chf(s.chf) + "\nVersand: " + v.name + " – " + (v.chf == null ? "Preis offen" : chf(v.chf)) + "\nTotal: " + (s.ab ? "ab " : "") + chf(s.chf + (v.chf || 0)) +
+      "\n\nZwischensumme: " + (s.ab ? "ab " : "") + chf(s.chf) + "\nVersand: " + v.name + " – " + chf(K.versand(s.chf)) + "\nTotal: " + (s.ab ? "ab " : "") + chf(s.chf + K.versand(s.chf)) +
       "\n\nZahlung: " + z.name + "\nE-Mail: " + wert("email") + (wert("telefon") ? "\nTelefon: " + wert("telefon") : "") + "\n\nLieferadresse:\n" + adrText("l") + "\n\nRechnungsadresse:\n" + (and ? adrText("r") : "wie Lieferadresse") + (wert("bemerkung") ? "\n\nBemerkung:\n" + wert("bemerkung") : "");
     if (EINST.offen) { m.textContent = "Die Zahlung ist noch nicht angeschlossen."; return; }   // hier wird später an den Zahlungsanbieter übergeben
     ziel.innerHTML = "<div class='kasten vorschau'><h2 style='margin:0 0 8px;font-size:20px' tabindex='-1' id='vt'>So sähe deine Bestellung aus</h2><p>Es wurde <b>nichts gesendet, nichts gespeichert und nichts bestellt</b>. Sobald die Kasse offen ist, folgt hier die Zahlung und danach die Bestellbestätigung per E-Mail.</p><pre>" + esc(t) + "</pre><p><a class='sw-btn zweit' href='../warenkorb/index.html'>Zurück zum Warenkorb</a></p></div>";

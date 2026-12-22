@@ -13,7 +13,7 @@
   function zeige(fokus, ansage) {
     // nach jedem Neuaufbau: Fokus zurück an eine sinnvolle Stelle, Änderung für Vorlesegeräte ansagen
     function danach() { if (fokus) { var el = ziel.querySelector(fokus); if (el && !el.disabled) el.focus(); } var st = document.getElementById("korb-ansage"); if (st) st.textContent = ansage || ""; }
-    var l = K.lies(), s = K.summe();
+    var l = K.lies(), s = K.summe(), vk = K.versand(s.chf);
     if (!l.length) {
       ziel.innerHTML = "<div class='leer'><p>Dein Warenkorb ist leer.</p><a class='sw-btn' href='../shop/index.html'>Zur Kollektion</a></div>"; danach(); return;
     }
@@ -26,8 +26,9 @@
     }).join("") + "<p><a href='../shop/index.html'>← Weiter stöbern</a></p></div>" +
       "<aside class='summe' aria-label='Zusammenfassung'><h2>Zusammenfassung</h2><table>" +
       "<tr><td>Zwischensumme (" + K.anzahl() + (K.anzahl() === 1 ? " Stück" : " Stücke") + ")</td><td>" + (s.ab ? "ab " : "") + chf(s.chf) + "</td></tr>" +
-      "<tr><td>Versand</td><td>noch offen</td></tr>" +
-      "<tr class='tot'><td>Total</td><td>" + (s.ab ? "ab " : "") + chf(s.chf) + "</td></tr></table>" +
+      "<tr><td>Versand</td><td>" + (vk === 0 ? "kostenlos" : chf(vk)) + "</td></tr>" +
+      "<tr class='tot'><td>Total</td><td>" + (s.ab ? "ab " : "") + chf(s.chf + vk) + "</td></tr></table>" +
+      "<p class='klein'>Versand CHF 7.–, kostenlos ab CHF 100.– Zwischensumme (Schweiz und Liechtenstein).</p>" +
       (s.offen ? "<p class='klein'>Mindestens ein Stück hat noch keinen Preis und ist im Total nicht enthalten.</p>" : "") +
       (s.offen ? "<button class='sw-btn' type='button' disabled aria-describedby='kasse-hinweis'>Zur Kasse</button>" : "<a class='sw-btn' href='../kasse/index.html' aria-describedby='kasse-hinweis'>Zur Kasse</a>") +
       "<button class='sw-btn zweit' type='button' id='kopieren'>Auswahl als Text kopieren</button>" +

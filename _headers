@@ -1,0 +1,20 @@
+# Brillaure – Kopfzeilen für Cloudflare Pages (Gegenstück zu .htaccess). Vorbereitet 21.12.2026, noch nicht in Betrieb.
+# Weiterleitungen www / brillaure.com / swice.ch -> brillaure.ch (301) im Cloudflare-Dashboard unter «Redirect Rules», nicht hier.
+# Interne Dateien (.md, .csv, .py) gar nicht hochladen (robocopy-Ausschluss), Cloudflare kann sie nicht sperren.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Seiten und Skripte: Cloudflare-Standard (prüft bei jedem Aufruf, ob neu). Nur Bilder und 3D lange zwischenspeichern.
+/shop/bilder/*
+  Cache-Control: public, max-age=2592000
+
+/konfigurator/modelle/*
+  Cache-Control: public, max-age=2592000
+
+/konfigurator/vorlagen/*
+  Cache-Control: public, max-age=2592000

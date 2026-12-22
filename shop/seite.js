@@ -4,11 +4,11 @@
 (function () {
   "use strict";
   var P = window.SWICE_PRODUKTE;
-  var KAT = [["", "Alle"], ["ring", "Ringe"], ["ohr", "Ohrschmuck"], ["kette", "Ketten und Anhänger"], ["arm", "Armbänder"]];
+  var KAT = [["", "Alle Arten"], ["ring", "Ringe"], ["ohr", "Ohrschmuck"], ["kette", "Ketten und Anhänger"], ["arm", "Armbänder"]];
   var ARTEN = { ring: ["ring"], ohr: ["ohrstecker", "creole"], kette: ["tenniskette", "cubankette", "anhaenger"], arm: ["tennisarmband", "cubanarmband", "armreif"] };
   var FILTER = [["g", "Für", [["", "Alle"], ["damen", "Damen"], ["herren", "Herren"]]], ["p", "Preis", [["", "Alle"], ["0-100", "bis CHF 100"], ["100-200", "CHF 100 bis 200"], ["200-500", "CHF 200 bis 500"], ["500-", "ab CHF 500"]]], ["c", "Steinfarbe", [["", "Alle"], ["farblos", "Farblos"], ["rot", "Rot"], ["gruen", "Grün"], ["blau", "Blau"], ["rosa", "Rosa"], ["gelb", "Gelb"], ["schwarz", "Schwarz"]]], ["m", "Metallfarbe", [["", "Alle"], ["weiss", "Silber / Weissgold"], ["gelb", "Gelbgold"], ["rose", "Roségold"]]], ["a", "Machart", [["", "Alle"], ["solitär", "Solitär"], ["halo", "Halo"], ["tennis", "Tennis"], ["pavé", "Pavé"], ["zarge", "Zarge"]]], ["t", "Stil", [["", "Alle"], ["klassisch", "Klassisch"], ["cool", "Ausgefallen"]]]];
   // Stein-Bereiche: einzeln (eigene Adresse #s=…) oder alles zusammen; eigene Knopfreihe statt Filter, «Filter zurücksetzen» lässt den Bereich stehen
-  var WELT = [["", "Alle", "Moissanit, laborgezüchtete Diamanten und synthetische Farbsteine zusammen."], ["moissanit", "Moissanit", "Moissanit ist ein eigener Edelstein und kein Diamant."], ["diamant", "Labordiamant", "Echte Diamanten, im Labor gezüchtet."], ["farbstein", "Farbsteine", "Rubin, Smaragd und Saphir, synthetisch hergestellt."]];
+  var WELT = [["", "Alle Steine", "Moissanit, laborgezüchtete Diamanten und synthetische Farbsteine zusammen."], ["moissanit", "Moissanit", "Moissanit ist ein eigener Edelstein und kein Diamant."], ["diamant", "Labordiamant", "Echte Diamanten, im Labor gezüchtet."], ["farbstein", "Farbsteine", "Rubin, Smaragd und Saphir, synthetisch hergestellt."]];
   var Z = { f: "", g: "", s: "", c: "", m: "", a: "", t: "", o: "", q: "", p: "" };
   P.forEach(window.SWICE_KARTE.bereite);
   function passt(p, ohneKat, ohneWelt) {

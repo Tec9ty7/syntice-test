@@ -47,7 +47,7 @@ a { color: inherit; }
 .sw-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 @media (prefers-reduced-motion: reduce) { .sw-btn { transition: none; } }
 /* Textknopf für Nebensachen (kopieren, zurücksetzen) */
-.sw-link { font: inherit; font-size: 14px; background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sw-link { display: inline-block; font: inherit; font-size: 14px; background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .sw-link:hover { color: var(--ink); }
 .sw-link:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 
@@ -83,8 +83,8 @@ details p { margin: 8px 0 4px; }
 @media (hover: hover) { .sw-karte:hover .trag { opacity: 1; } .sw-karte:hover .bild > img:first-child { transform: scale(1.04); } }
 .sw-karte:focus-visible .trag { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .sw-karte .bild img, .sw-karte .bild .trag { transition: none; } .sw-karte:hover .bild > img:first-child { transform: none; } }
-.sw-karte .ki { position: absolute; left: 8px; bottom: 8px; padding: 1px 7px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; letter-spacing: 0; }
-.sw-karte .band { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 11px; font-weight: 600; }
+.sw-karte .ki { position: absolute; left: 8px; bottom: 8px; padding: 1px 7px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; letter-spacing: 0; }
+.sw-karte .band { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 600; }
 .sw-karte .inhalt { padding: 10px 2px 0; }
 .sw-karte .inhalt b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
 .sw-karte .art { display: block; color: var(--ink-2); font-size: 13px; margin-top: 1px; }
@@ -155,7 +155,7 @@ h1, h2, .text h1, .text h2 { font-family: var(--serif); font-weight: 400; letter
 .g-gold { fill: var(--gold); stroke: none; }
 .g-ring { fill: none; stroke: var(--gold); stroke-width: 10; }
 .g-t { font-size: 13px; fill: var(--ink); }
-.g-t2 { font-size: 11.5px; fill: var(--ink-2); }
+.g-t2 { font-size: 12px; fill: var(--ink-2); }
 .balken { display: grid; gap: 9px; }
 .bz { display: grid; grid-template-columns: minmax(96px, 190px) 1fr 74px; gap: 12px; align-items: center; font-size: 14px; }
 .bb { height: 12px; background: var(--paper); border: 1px solid var(--line); }
@@ -233,7 +233,7 @@ h1, h2, .text h1, .text h2 { font-family: var(--serif); font-weight: 400; letter
 .merk.wort { position: static; display: inline-flex; gap: 8px; width: auto; height: auto; min-height: 44px; font: inherit; font-size: 14px; color: var(--ink-2); }
 .merk.wort::before { display: none; }
 .sw-kopf nav a.sw-ik { position: relative; min-width: 44px; justify-content: center; }
-.sw-ik b { position: absolute; right: 1px; top: 4px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; border-radius: 9px; background: var(--ink); color: #fff; font-size: 11px; letter-spacing: 0; }
+.sw-ik b { position: absolute; right: 1px; top: 4px; min-width: 18px; height: 18px; padding: 0 4px; display: grid; place-items: center; border-radius: 9px; background: var(--ink); color: #fff; font-size: 12px; letter-spacing: 0; }
 .sw-kopf nav.sw-neben { gap: 4px 14px; }
 @media (max-width: 980px) { .sw-kopf nav.sw-neben a.sw-ik { display: inline-flex; } .sw-kopf nav.sw-neben { gap: 0 4px; flex-wrap: nowrap; } }
 @media (max-width: 980px) { .sw-korb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .sw-korb::before { content: ""; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3'/%3E%3C/svg%3E"); } }
@@ -313,3 +313,61 @@ h1, h2, .text h1, .text h2 { font-family: var(--serif); font-weight: 400; letter
 @media (max-width: 640px) { .nachbar { margin: 0 -16px 24px; } .nachbar div { padding: 0 16px; } }
 @media (max-width: 380px) { .text h1 { font-size: 28px; } }   /* «Geschäftsbedingungen» passt sonst nicht in 320 px */
 @media print { .nachbar { display: none; } }
+/* Handy-Feinschliff 22.12.2026: Tippflächen mind. 44 px, Schrift mind. 12 px */
+.sw-slogan { font-size: 12px; }
+.sw-fuss li a { padding: 12px 0; min-width: 44px; }
+a.tl, .steine a.tl { display: inline-flex; align-items: center; min-height: 44px; }
+.filterknopf { min-height: 44px; }
+div.drei-knoepfe button { width: 44px; height: 44px; }
+.zeile input:not([type=checkbox]):not([type=radio]) { min-height: 44px; }
+@media (max-width: 980px) { .nachbar a { min-width: 44px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; } }
+/* Handy-Kopf 22.12.2026 (Runde 2): kompakt, Menue bleibt sichtbar; Warenkorb-Tippflaeche 44 px ragt ueber die Zeile */
+@media (max-width: 640px) {
+  .sw-kopf-in { padding-top: 7px; row-gap: 0; }
+  .sw-logo img { height: 28px; width: auto; }
+  .sw-slogan { display: none; }
+  .sw-kopf-in .sw-logo { align-self: center; }
+  .sw-kopf nav.sw-neben { align-self: center; }
+  .sw-kopf nav.sw-neben a { margin: -8px 0; }
+  .sw-kopf nav.sw-haupt { border-top: 0; }
+}
+/* Tippflächen 22.12.2026: allein stehende Textlinks mindestens 44 px hoch (unsichtbare Fläche, Layout unverändert); Links mitten im Fliesstext bleiben (WCAG 2.5.8) */
+#pinfo a, .produkt .liefer a, .produkt li > span > a, .text p > a:only-child, .text li > a:last-child, .kasse label a, .kasse p > a { position: relative; }
+#pinfo a::after, .produkt .liefer a::after, .produkt li > span > a::after, .text p > a:only-child::after, .text li > a:last-child::after, .kasse label a::after, .kasse p > a::after { content: ""; position: absolute; inset: -14px -6px; }
+/* Kasse 22.12.2026: «AGB» und «Versand und Rückgabe» stehen auf Handys in zwei Zeilen übereinander – eigene 44-px-Zeilen statt überlappender Tippflächen */
+@media (max-width: 600px) { .kasse .haken a { display: inline-block; padding: 12px 0; line-height: 20px; } .kasse .haken a::after { inset: 0 -6px; } }
+/* Produktseite 22.12.2026: «Grösse finden» am Ringgrössen-Feld (Link, 44-px-Tippfläche), «Daten zum Stück» */
+.groesse-finden { margin-left: 10px; font-size: 13px; font-weight: 400; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; position: relative; }
+.groesse-finden::after { content: ""; position: absolute; inset: -12px -6px; }
+#daten dl { font-size: 14px; }
+#daten .klein { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
+/* Ehrlichkeitsbox (22.12.2026) */
+.ehrlich { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--line, #d9d9d9); border-radius: 8px; font-size: 14px; }
+.ehrlich h2 { margin: 0 0 8px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.ehrlich-k { margin: 8px 0 2px; font-weight: 600; font-size: 13px; color: var(--ink-2); }
+.ehrlich ul { margin: 0; padding-left: 18px; }
+.ehrlich li { margin: 2px 0; }
+/* Produktseite «Begriffe kurz erklärt» (Vorschlag 6, 22.12.2026): Begriff über der Erklärung, auch auf dem Handy gut lesbar */
+.begriffe dl { display: block; font-size: 14px; margin: 0 0 8px; }
+.begriffe dt { font-weight: 600; margin: 8px 0 0; }
+.begriffe dt:first-child { margin-top: 0; }
+.begriffe dd { margin: 0; color: var(--ink-2); }
+/* Kategorieseiten «Ratgeber» (Vorschlag 7, 22.12.2026) */
+.ratgeber { margin: 40px 0 8px; padding: 24px 0 0; border-top: 1px solid var(--line); }
+.ratgeber h2 { margin: 0 0 14px; font-size: 20px; }
+.ratgeber ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 24px; }
+.ratgeber li a { display: inline-block; font-weight: 600; padding: 10px 0; }
+.ratgeber li p { margin: -6px 0 0; font-size: 14px; color: var(--ink-2); }
+/* Qualität 22.12.2026: weitere allein stehende Links der Produktseite (Aufklapper «Zum Stein», «Begriffe», Versand) – gleiche unsichtbare 44-px-Tippfläche */
+.produkt details p > a:only-child, .begriffe p > a, .produkt details li > a:only-child { position: relative; }
+.produkt details p > a:only-child::after, .begriffe p > a::after, .produkt details li > a:only-child::after { content: ""; position: absolute; inset: -14px -6px; }
+/* Einzelanfertigung (Testseite) 22.12.2026 */
+.anfrage fieldset { border: 1px solid var(--line); background: var(--card); padding: 16px; margin: 0 0 14px; min-width: 0; }
+.anfrage legend { font-weight: 700; padding: 0 6px; }
+.anfrage label { display: block; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.anfrage select, .anfrage input[type=text], .anfrage input[type=file], .anfrage textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rand); border-radius: 0; padding: 10px 12px; min-height: 44px; }
+.anfrage textarea { min-height: 110px; resize: vertical; }
+.anfrage button[disabled] { opacity: .5; cursor: not-allowed; }
+.schritte { list-style: none; padding: 0; counter-reset: s; }
+.schritte li { counter-increment: s; border-left: 2px solid var(--ink); background: var(--soft); padding: 12px 16px; margin: 0 0 10px; }
+.schritte li::before { content: counter(s) ". "; font-weight: 700; }

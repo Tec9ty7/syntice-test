@@ -27,10 +27,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .wahl input:f
 .fehler { color: var(--pink-t); font-size: 13px; margin: 4px 0 0; }
 .wahl { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0; margin-bottom: 8px; cursor: pointer; }
 .wahl:has(input:checked) { border-color: var(--gold); }
+.wahl { min-height: 44px; box-sizing: border-box; }
 .wahl input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--gold); flex: none; }
 .wahl b { display: block; } .wahl small { color: var(--ink-2); font-size: 13px; }
 .wahl .pr { margin-left: auto; white-space: nowrap; font-weight: 600; }
 .haken { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: 15px; }
+.haken { min-height: 44px; padding: 10px 0; box-sizing: border-box; }
 .haken input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--gold); flex: none; }
 .summe { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 16px; position: sticky; top: 96px; }
 .summe h2 { font-size: 16px; margin: 0 0 10px; }

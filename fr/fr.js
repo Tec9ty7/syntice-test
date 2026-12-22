@@ -1,0 +1,239 @@
+/* Französische Vorschau (erzeugt von Recherche/produktseiten_fr_bauen.js, nicht von Hand ändern).
+   seite.js schreibt Titel und Kurztext deutsch; hier wieder französisch (Texte stehen in den meta-Tags der Seite). Alles, was die deutschen Skripte
+   später in die Seite schreiben (Auswahl, Preise, Hinweise, Karten, Warenkorb-Zahl), übersetzt der Übersetzer unten: erst einmal alles, danach bei jeder Änderung. */
+
+/* Übersetzer Deutsch -> Französisch (vous) für die französische Vorschau der Produktseiten.
+   Quelle für zwei Verwendungen: produktseiten_fr_bauen.js (feste Teile der Seite beim Bauen) und Website/fr/fr.js (Texte, die seite.js, seite-2.js,
+   karte.js und swice.js erst im Browser schreiben). Die deutschen Skripte werden nicht verändert.
+   Aufbau: 1. genaue Sätze (EXAKT), 2. Muster (MUSTER), 3. Ausdrücke und Wörter in Texten (PHRASEN, nach Länge). Produktnamen kommen aus dem Bau (FRX.produkte).
+   Regeln: Moissanit nie «diamant» (ausser «taille équivalente diamant»); Labordiamant = «diamant de laboratoire»; Farbsteine «synthétique». */
+var FRX = (function () {
+  "use strict";
+  var EXAKT = {
+    // Kopf, Menü, Fuss
+    "Zum Inhalt": "Aller au contenu",
+    "Testfassung – es kann noch nichts bestellt werden.": "Version de test – aucune commande n'est encore possible.",
+    "Verlobungsringe": "Bagues de fiançailles", "Trauringe": "Alliances", "Schmuck": "Bijoux", "Steinkunde": "Guide des pierres",
+    "Warenkorb": "Panier", "Brillaure Startseite": "Brillaure, page d'accueil", "Hauptmenü": "Menu principal",
+    "Suchen, Merkliste, Warenkorb": "Recherche, favoris, panier", "Suchen": "Rechercher", "Merkliste": "Favoris",
+    "Kollektion": "Collection", "Ringe": "Bagues", "Ohrschmuck": "Boucles d'oreilles", "Ketten und Anhänger": "Colliers et pendentifs", "Armbänder": "Bracelets",
+    "Moissanit-Schmuck": "Bijoux en moissanite", "Labordiamant-Schmuck": "Bijoux en diamant de laboratoire", "Schmuck mit Farbsteinen": "Bijoux avec pierres de couleur",
+    "Alle Stücke": "Toutes les pièces", "Eigenes Stück gestalten": "Créer votre propre pièce",
+    "Wissen": "Savoir", "Steine vergleichen": "Comparer les pierres", "Moissanit": "Moissanite", "Laborgezüchteter Diamant": "Diamant de laboratoire",
+    "Farbsteine": "Pierres de couleur", "Metalle und Vergoldung": "Métaux et plaquage or", "Fassungen": "Sertissages",
+    "Hilfe": "Aide", "Fragen und Antworten": "Questions et réponses", "Ringgrösse messen": "Mesurer la taille de bague", "Pflege": "Entretien",
+    "Geschenkfinder": "Idées cadeaux", "Kontakt": "Contact", "Über Brillaure": "À propos de Brillaure", "Rechtliches": "Informations légales",
+    "AGB": "CGV", "Versand und Rückgabe": "Livraison et retour", "Datenschutz": "Protection des données", "Impressum": "Mentions légales",
+    "Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.": "Bijoux avec des pierres cultivées en laboratoire. Chaque pierre est nommée pour ce qu'elle est.",
+    "Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet, Rubin, Smaragd und Saphir synthetisch.": "La moissanite est une pierre précieuse à part entière et non un diamant. Chez Brillaure, les diamants sont cultivés en laboratoire ; le rubis, l'émeraude et le saphir sont synthétiques.",
+    "Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Brillaure": "La moissanite est une pierre précieuse à part entière et non un diamant. Chez Brillaure, les diamants sont cultivés en laboratoire ; le rubis, l'émeraude et le saphir sont synthétiques. Les images des produits et des bijoux portés sont créées avec l'IA ou en rendu 3D et signalées comme telles. © Brillaure",
+    // Bild, 3D
+    "In 3D ansehen": "Voir en 3D", "Drehbares Modell, lädt 2 bis 6 MB": "Modèle rotatif, charge 2 à 6 Mo", "3D-Ansicht lädt …": "Chargement de la vue 3D …", "3D-Ansicht nicht verfügbar": "Vue 3D indisponible",
+    "3D-Ansicht des gewählten Stücks": "Vue 3D de la pièce choisie",
+    "3D-Modell deiner Auswahl.": "Modèle 3D de votre sélection.",
+    "Ziehen oder die Knöpfe zum Drehen; zoomen mit + und −, mit zwei Fingern oder mit Strg und Mausrad. Computergrafik, kein Foto.": "Faites glisser ou utilisez les boutons pour faire pivoter ; zoomez avec + et −, avec deux doigts ou avec Ctrl et la molette. Image de synthèse, pas une photo.",
+    "KI-Bild": "Image IA", "3D-Bild": "Image 3D", "Labordiamant": "Diamant de labo.",
+    "Deine Auswahl, schematisch.": "Votre sélection, schématique.", "Farben und Proportionen können abweichen.": "Les couleurs et les proportions peuvent différer.",
+    "Vorschau": "Aperçu", "Produktbild": "Image du produit", "Zweite Ansicht": "Deuxième vue", "Getragen (Frau)": "Portée (femme)", "Getragen (Mann)": "Porté (homme)",
+    "Bild gross": "Image agrandie", "Schliessen": "Fermer", "Varianten": "Variantes",
+    "Die 3D-Ansicht ist mit KI aus einem Bild erzeugt und kann vom gelieferten Stück abweichen.": "La vue 3D est générée par IA à partir d'une image et peut différer de la pièce livrée.",
+    "Das 3D-Modell zeigt Form und Grösse vereinfacht; Details des Stücks weichen ab.": "Le modèle 3D montre la forme et la taille de façon simplifiée ; les détails de la pièce diffèrent.",
+    "Für dieses Stück gibt es noch kein 3D-Modell.": "Il n'existe pas encore de modèle 3D pour cette pièce.",
+    // Auswahl und Preis
+    "Deine Auswahl": "Votre sélection", "Deine Auswahl im Überblick": "Aperçu de votre sélection", "ab": "dès",
+    "Lieferzeit: steht in der Auftragsbestätigung. Viele Stücke werden erst nach der Bestellung gefertigt.": "Délai de livraison : indiqué dans la confirmation de commande. De nombreuses pièces ne sont fabriquées qu'après la commande.",
+    "Richtpreis in CHF, zuzüglich Versand (CHF 7.–, ab CHF 100.– kostenlos), noch nicht verbindlich. Der verbindliche Preis steht in der Auftragsbestätigung.": "Prix indicatif en CHF, frais de livraison en sus (CHF 7.–, offerts dès CHF 100.–), pas encore contraignant. Le prix définitif figure dans la confirmation de commande.",
+    "Preis auf Anfrage": "Prix sur demande", "Du erhältst nach der Beratung einen Kostenvoranschlag.": "Après le conseil, vous recevez un devis.",
+    "In den Warenkorb": "Ajouter au panier", "Merken": "Ajouter aux favoris", "Zusammenfassung kopieren": "Copier le résumé", "Link kopieren": "Copier le lien",
+    "Zur Kontaktseite": "Page de contact", "Auswahl als Text kopieren": "Copier la sélection sous forme de texte", "Link zu dieser Auswahl kopieren": "Copier le lien vers cette sélection",
+    "Zusammenfassung kopiert.": "Résumé copié.", "Link kopiert.": "Lien copié.", "Kopieren nicht möglich.": "Copie impossible.",
+    "Im Warenkorb.": "Dans le panier.", "Warenkorb ansehen": "Voir le panier", "Der Warenkorb lässt sich in diesem Browser nicht speichern.": "Le panier ne peut pas être enregistré dans ce navigateur.",
+    "Kopiere die Zusammenfassung und schick sie uns über die Kontaktseite. Du bekommst danach einen Kostenvoranschlag.": "Copiez le résumé et envoyez-le-nous via la page de contact. Vous recevrez ensuite un devis.",
+    "In dieser Ausführung nur in dieser Farbe.": "Dans cette version, uniquement dans cette couleur.",
+    // Gruppen und Zeilen
+    "Metall": "Métal", "Stein": "Pierre", "Stein 1": "Pierre 1", "Stein 2 (abwechselnd)": "Pierre 2 (en alternance)", "Farbe": "Couleur", "Form": "Forme", "Fassung": "Sertissage", "Steinbesatz": "Sertissage",
+    "Steine": "Pierres", "Steingrösse": "Taille de la pierre", "Steinbreite": "Largeur de la pierre", "Ringgrösse": "Taille de bague", "Grösse": "Taille", "Länge": "Longueur",
+    "Gliedbreite": "Largeur des maillons", "Glieder": "Maillons", "Innendurchmesser": "Diamètre intérieur", "Gravur": "Gravure", "Produkt": "Produit", "Schmuckart": "Type de bijou",
+    "Zweiter Stein": "Deuxième pierre", "Farbe zweiter Stein": "Couleur de la deuxième pierre", "Keiner (einfarbig)": "Aucune (une seule couleur)", "abwechselnd gesetzt": "serties en alternance",
+    "pro Stein": "par pierre", "Innenumfang in mm": "Circonférence intérieure en mm", "Moissanit: so gross wie ein Diamant dieses Gewichts": "Moissanite : même taille qu'un diamant de ce poids",
+    "Zufälliges Design": "Design aléatoire", "Passt dazu": "À assortir", "Zuletzt angesehen": "Récemment consultées", "Noch unentschlossen?": "Encore indécis ?",
+    "Budget eingeben und ein Stück vorschlagen lassen.": "Indiquez un budget et laissez-nous vous proposer une pièce.", "Budget in CHF (freiwillig)": "Budget en CHF (facultatif)", "z. B. 300": "p. ex. 300",
+    "Text": "Texte", "Keine": "Aucune",
+    "Das sichern wir zu": "Nos engagements", "Gilt für die gelistete Ausführung.": "Valable pour la version indiquée.", "Mit IGI-Bericht; die Berichtsnummer liegt vor dem Versand vor": "Avec rapport IGI ; le numéro du rapport est disponible avant l'expédition",
+    // Vertrauen, Material, Pflege, Versand
+    "Moissanit, kein Diamant.": "Moissanite, pas un diamant.", "Laborgezüchteter Diamant.": "Diamant de laboratoire.", "Synthetischer Rubin.": "Rubis synthétique.", "Synthetischer Smaragd.": "Émeraude synthétique.", "Synthetischer Saphir.": "Saphir synthétique.",
+    "Mehr zum Stein": "En savoir plus sur la pierre", "925er Silber.": "Argent 925.", "Metalle erklärt.": "Les métaux expliqués.",
+    "Lieferung in die Schweiz und nach Liechtenstein.": "Livraison en Suisse et au Liechtenstein.", "Mehr": "En savoir plus", "Mehr dazu": "En savoir plus", "Mehr zu farbigem Moissanit": "En savoir plus sur la moissanite colorée",
+    "Unsicher bei der Grösse?": "Un doute sur la taille ?", "Fragen zum Stück?": "Une question sur la pièce ?", "Fragen": "Questions",
+    "Material und Stein": "Matériau et pierre", "So läuft die Bestellung": "Déroulement de la commande",
+    // Produktseite 22.12.2026: Daten zum Stück, Metall und Pflege, Grössenhilfe
+    "Metall:": "Métal :",
+    "Was wir belegen können – und was nicht": "Ce que nous pouvons prouver – et ce que nous ne pouvons pas", "Angaben des Lieferanten (noch nicht von uns geprüft)": "Indications du fournisseur (pas encore vérifiées par nous)", "Noch nicht belegt": "Pas encore prouvé",
+    "Steinart: Moissanit.": "Type de pierre : moissanite.", "Steinart: Laborgezüchteter Diamant.": "Type de pierre : diamant de laboratoire.", "Steinart: Synthetischer Rubin.": "Type de pierre : rubis synthétique.", "Steinart: Synthetischer Saphir.": "Type de pierre : saphir synthétique.", "Steinart: Synthetischer Smaragd.": "Type de pierre : émeraude synthétique.", "Steinart: Synthetischer Stein.": "Type de pierre : pierre synthétique.",
+    "Das Bild ist ein KI-Bild, kein Foto des echten Stücks.": "L'image est générée par IA, ce n'est pas une photo de la vraie pièce.", "Das Bild ist ein 3D-Bild, kein Foto des echten Stücks.": "L'image est un rendu 3D, ce n'est pas une photo de la vraie pièce.",
+    "Edelmetall-Stempel prüfen wir vor dem Verkauf.": "Nous vérifions le poinçon du métal précieux avant la vente.", "Edelmetall-Stempel und Schichtdicke der Vergoldung prüfen wir vor dem Verkauf.": "Nous vérifions le poinçon du métal précieux et l'épaisseur de la dorure avant la vente.",
+    "Kein Zertifikat (z. B. GIA oder IGI).": "Pas de certificat (p. ex. GIA ou IGI).", "Zertifikat: Der Lieferant nennt einen IGI-Bericht; wir haben ihn noch nicht geprüft.": "Certificat : le fournisseur indique un rapport IGI ; nous ne l'avons pas encore vérifié.",
+    // Produktseite 22.12.2026: Begriffe kurz erklärt (Vorschlag 6)
+    "Begriffe kurz erklärt": "Les termes en bref", "Solitär": "Solitaire", "Krappen": "Griffes", "Pavé": "Pavé", "Tennis": "Tennis", "Cuban": "Cuban", "Creole": "Créole",
+    "Laborgezüchtet": "Cultivé en laboratoire", "Synthetisch": "Synthétique", "ct (Karat beim Stein)": "ct (carat de la pierre)", "Vergoldet": "Plaqué or", "Platiniert": "Plaqué platine", "9K, 10K, 14K, 18K": "9K, 10K, 14K, 18K",
+    "Ein einzelner Hauptstein.": "Une seule pierre principale.", "Ein Kranz kleiner Steine umgibt den Hauptstein.": "Une couronne de petites pierres entoure la pierre principale.",
+    "Kleine Metallkrallen halten den Stein.": "De petites griffes en métal tiennent la pierre.", "Ein geschlossener Metallrand umfasst den Stein rundum.": "Un bord de métal fermé entoure entièrement la pierre.",
+    "Kleine Steine sitzen dicht an dicht auf der Schiene oder einer Fläche.": "De petites pierres serrées les unes contre les autres sur l'anneau ou sur une surface.",
+    "Ein Hauptstein mit zwei kleineren Steinen links und rechts.": "Une pierre principale avec deux pierres plus petites à gauche et à droite.",
+    "Eine durchgehende Reihe einzeln gefasster Steine.": "Une rangée continue de pierres serties une à une.", "Kette aus flachen, eng ineinandergreifenden Gliedern.": "Chaîne à maillons plats étroitement imbriqués.",
+    "Ohrring in Form eines Rings.": "Boucle d'oreille en forme d'anneau.",
+    "Ein eigener Edelstein aus Siliziumkarbid, im Labor gezüchtet, kein Diamant.": "Une pierre précieuse à part entière en carbure de silicium, cultivée en laboratoire, pas un diamant.",
+    "Der Diamant ist im Labor gewachsen, nicht in einer Mine abgebaut.": "Le diamant a été cultivé en laboratoire, il n'a pas été extrait d'une mine.",
+    "Der Stein ist im Labor gezüchtet, nicht in der Natur gewachsen.": "La pierre a été cultivée en laboratoire, elle ne s'est pas formée dans la nature.",
+    "Gewicht eines Steins, 1 ct = 0,2 g.": "Poids d'une pierre, 1 ct = 0,2 g.",
+    "Gewicht eines Steins, 1 ct = 0,2 g. Bei Moissanit nennt es die Grösse eines Diamanten dieses Gewichts.": "Poids d'une pierre, 1 ct = 0,2 g. Pour la moissanite, il indique la taille d'un diamant de ce poids.",
+    "Sterlingsilber: 925 von 1000 Teilen sind Silber.": "Argent sterling : 925 parties sur 1000 sont de l'argent.", "925er Silber mit einer Goldschicht.": "Argent 925 recouvert d'une couche d'or.",
+    "925er Silber mit einer Platinschicht.": "Argent 925 recouvert d'une couche de platine.", "Goldanteil des Metalls: 375, 417, 585 bzw. 750 von 1000 Teilen.": "Teneur en or du métal : 375, 417, 585 ou 750 parties sur 1000.",
+    "Daten zum Stück": "Caractéristiques de la pièce", "Kettenlänge": "Longueur de la chaîne", "Zum Stein": "La pierre", "Metall und Pflege": "Métal et entretien", "Grösse finden": "Trouver votre taille",
+    "Bei Moissanit nennt «ct» die Grösse eines Diamanten dieses Gewichts, nicht das Gewicht des Steins.": "Pour la moissanite, « ct » indique la taille d'un diamant de ce poids, et non le poids de la pierre.",
+    "Vergoldetes Silber:": "Argent 925 plaqué or :", "925er Silber mit einer Goldschicht. Die Schichtdicke klären wir mit dem Lieferanten und nennen sie vor der Bestellung; die Schicht nutzt sich je nach Tragen ab.": "Argent 925 recouvert d'une couche d'or. Nous clarifions l'épaisseur de la couche avec le fournisseur et l'indiquons avant la commande ; la couche s'use selon la façon de porter le bijou.",
+    "Platiniertes Silber:": "Argent 925 plaqué platine :", "925er Silber mit einer Platinschicht. Die Schichtdicke klären wir mit dem Lieferanten und nennen sie vor der Bestellung.": "Argent 925 recouvert d'une couche de platine. Nous clarifions l'épaisseur de la couche avec le fournisseur et l'indiquons avant la commande.",
+    "Laborgezüchteter Diamant:": "Diamant de laboratoire :", "Synthetischer Rubin:": "Rubis synthétique :", "Synthetischer Saphir:": "Saphir synthétique :", "Synthetischer Smaragd:": "Émeraude synthétique :", "Moissanit:": "Moissanite :",
+    "Kohlenstoff wie ein Diamant aus der Mine, im Labor gewachsen. Härte 10.": "Du carbone, comme un diamant de mine, cultivé en laboratoire. Dureté 10.",
+    "roter Korund, im Labor gezüchtet. Härte 9, robust für jeden Tag.": "corindon rouge cultivé en laboratoire. Dureté 9, robuste au quotidien.",
+    "blauer Korund, im Labor gezüchtet. Härte 9, robust für jeden Tag.": "corindon bleu cultivé en laboratoire. Dureté 9, robuste au quotidien.",
+    "grüner Beryll, im Labor gezüchtet. Härte 7½–8, etwas empfindlicher: vor Schlägen, Hitze und Ultraschallbad schützen.": "béryl vert cultivé en laboratoire. Dureté 7½–8, un peu plus sensible : à protéger des chocs, de la chaleur et du bain à ultrasons.",
+    "ein eigener Edelstein aus Siliziumkarbid, im Labor gezüchtet, kein Diamant. Härte 9¼, viel farbiges Feuer.": "une pierre précieuse à part entière en carbure de silicium, cultivée en laboratoire, pas un diamant. Dureté 9¼, beaucoup de feu coloré.",
+    "925er Silber:": "Argent 925 :", "Sterlingsilber. Kann mit der Zeit dunkel anlaufen; ein Silberputztuch entfernt das.": "Argent sterling. Peut ternir avec le temps ; un chiffon à polir l'enlève.",
+    "Vergoldet oder platiniert:": "Plaqué or ou plaqué platine :", "925er Silber mit einer dünnen Edelmetallschicht. Die Schicht nutzt sich je nach Tragen ab.": "Argent 925 avec une fine couche de métal précieux. La couche s'use selon la façon de le porter.",
+    "Massives Gold:": "Or massif :", "Die Karat-Zahl nennt den Goldanteil (9K = 375, 10K = 417, 14K = 585, 18K = 750 von 1000). Läuft kaum an; bei Weissgold kann die Rhodinierung mit der Zeit nachlassen.": "Le nombre de carats indique la teneur en or (9 K = 375, 10 K = 417, 14 K = 585, 18 K = 750 sur 1000). Ne ternit guère ; sur l'or blanc, le rhodiage peut s'estomper avec le temps.",
+    "Platin:": "Platine :", "weiss, schwer und sehr beständig.": "blanc, lourd et très résistant.", "Fassungen erklärt": "Sertissages expliqués",
+    "Mit einem feuchten, weichen Tuch abwischen. Perlen nicht einweichen und von Parfüm fernhalten.": "Essuyer avec un chiffon doux et humide. Ne pas faire tremper les perles et les tenir à l'écart du parfum.",
+    "Mit lauwarmem Wasser und einem weichen Tuch reinigen. Bei farbigen Steinen ist noch nicht belegt, ob die Farbe durchgefärbt oder beschichtet ist; darum nicht schrubben.": "Nettoyer à l'eau tiède avec un chiffon doux. Pour les pierres colorées, il n'est pas encore prouvé que la couleur soit dans la masse ou un revêtement ; ne pas frotter.",
+    "Mit lauwarmem Wasser und einem weichen Tuch reinigen. Smaragd nicht erhitzen und nicht ins Ultraschallbad geben.": "Nettoyer à l'eau tiède avec un chiffon doux. Ne pas chauffer l'émeraude et ne pas la mettre au bain à ultrasons.",
+    "Mit lauwarmem Wasser, etwas mildem Spülmittel und einer weichen Bürste reinigen.": "Nettoyer à l'eau tiède avec un peu de produit vaisselle doux et une brosse souple.",
+    "Vor Sport, Putzen, Baden und Schlafen ablegen.": "Retirer avant le sport, le ménage, le bain et la nuit.", "Einzeln und trocken aufbewahren, damit nichts verkratzt.": "Ranger séparément et au sec pour éviter les rayures.",
+    "Vergoldete Stücke nicht polieren und von Parfüm und Creme fernhalten.": "Ne pas polir les pièces plaquées or et les tenir à l'écart du parfum et des crèmes.", "Alle Pflegehinweise": "Tous les conseils d'entretien",
+        "Viele Stücke werden erst nach der Bestellung gefertigt. Die Lieferzeit steht in der Auftragsbestätigung.": "De nombreuses pièces ne sont fabriquées qu'après la commande. Le délai de livraison figure dans la confirmation de commande.",
+    "Versand CHF 7.–, kostenlos ab CHF 100.–.": "Livraison CHF 7.–, offerte dès CHF 100.–.", "Rückgaberecht von 14 Tagen ab Zustellung.": "Droit de retour de 14 jours à compter de la livraison.", "Versand und Rückgabe im Einzelnen": "Livraison et retour en détail",
+    "Ablauf: In den Warenkorb legen → Bestellung absenden → Auftragsbestätigung per E-Mail → Zahlung → Fertigung und Versand. Die Lieferzeit steht in der Auftragsbestätigung.": "Déroulement : mettre au panier → envoyer la commande → confirmation de commande par e-mail → paiement → fabrication et expédition. Le délai de livraison figure dans la confirmation de commande.",
+    "In dieser Ausführung nur in dieser Farbe": "Dans cette version, uniquement dans cette couleur",
+    // Hinweise aus produkte.js
+    "Weitere Grössen auf Anfrage.": "Autres tailles sur demande.", "Weitere Längen auf Anfrage.": "Autres longueurs sur demande.",
+    "Farbe: Ob sie durchgefärbt oder beschichtet ist, ist noch nicht belegt.": "Couleur : il n'est pas encore établi si elle est teintée dans la masse ou revêtue.",
+    "Der Lieferant zeigt die Breiten 3, 4, 5 und 6 mm mit den Längen 18, 20, 22 und 24 Zoll. Andere Längen und Breiten auf Anfrage.": "Le fournisseur présente les largeurs 3, 4, 5 et 6 mm avec les longueurs 18, 20, 22 et 24 pouces. Autres longueurs et largeurs sur demande.",
+    "Weitere Steingrössen (0,3 bis 5 ct) und Goldfarben auf Anfrage.": "Autres tailles de pierre (0,3 à 5 ct) et couleurs d'or sur demande.",
+    "Dieses Stück gibt es mit 3 ct. Ringgrösse auf Anfrage.": "Cette pièce existe en 3 ct. Taille de bague sur demande.",
+    "Gesamtgewicht laut Werkstatt 1 bis 3 ct. Länge und Goldgehalt (14K oder 18K) stimmen wir bei der Bestellung mit der Werkstatt ab.": "Poids total selon l'atelier : 1 à 3 ct. La longueur et la teneur en or (14 K ou 18 K) sont convenues avec l'atelier lors de la commande.",
+    "Nicht jede Breite gibt es in jeder Farbe: 8 mm nur Silber, 10 mm nur platiniert, 16 mm nicht in Silber.": "Toutes les largeurs n'existent pas dans toutes les couleurs : 8 mm uniquement en argent, 10 mm uniquement platiné, 16 mm pas en argent.",
+    "Vier Breiten; die genauen Masse nennen wir auf Anfrage.": "Quatre largeurs ; les dimensions exactes sont communiquées sur demande.", "Ringgrösse auf Anfrage.": "Taille de bague sur demande.",
+    "Vergoldete Ausführung auf Anfrage.": "Version plaquée or sur demande.", "Art der Perlen auf Anfrage.": "Type de perles sur demande.",
+    "Steingrösse 1 ct oder 2 ct; sie steht in der Auftragsbestätigung.": "Taille de pierre 1 ct ou 2 ct ; elle figure dans la confirmation de commande.",
+    "Einzeln oder als Paar und die Steinart der farbigen Steine: auf Anfrage.": "À l'unité ou par paire, et type des pierres colorées : sur demande.",
+    "Grösse laut Werkstatt anpassbar.": "Taille ajustable selon l'atelier.", "Die Werkstatt bietet nur diese Grösse an.": "L'atelier ne propose que cette taille.", "Zwei weitere Grössen auf Anfrage.": "Deux autres tailles sur demande.",
+    "Entwurf: Steinart, Grösse und Preis bestätigt die Werkstatt noch.": "Projet : l'atelier doit encore confirmer le type de pierre, la taille et le prix.",
+    "Entwurf: Die Werkstatt bestätigt noch, ob der Stein durchgefärbt oder farbig beschichtet ist.": "Projet : l'atelier doit encore confirmer si la pierre est teintée dans la masse ou revêtue.",
+    "Steingewicht": "Poids de la pierre", "Ausführung": "Version", "Reinheit": "Pureté", "gesamt je Stück laut Werkstatt": "total par pièce selon l'atelier", "gesamt laut Werkstatt": "total selon l'atelier",
+    "laut Werkstatt": "selon l'atelier", "Innenumfang = Schweizer Grösse; klein: Werkstattmass Hongkong (HK), Umrechnung ungefähr": "Circonférence intérieure = taille suisse ; en petit : mesure de l'atelier à Hong Kong (HK), conversion approximative", "Innenumfang = Schweizer Grösse; klein: US-Grösse der Werkstatt": "Circonférence intérieure = taille suisse ; en petit : taille US de l'atelier", "Innenumfang = Schweizer Grösse; klein: Innendurchmesser (Ø)": "Circonférence intérieure = taille suisse ; en petit : diamètre intérieur (Ø)", "US-Grösse wie bei der Werkstatt, Innenumfang in mm": "Taille US comme chez l'atelier, circonférence intérieure en mm", "HK-Grösse wie bei der Werkstatt": "Taille HK comme chez l'atelier",
+    "Innendurchmesser wie bei der Werkstatt": "Diamètre intérieur comme chez l'atelier",
+    // Farben und Bauteile
+    "farblos": "incolore", "blau": "bleu", "violett": "violet", "rosa": "rose", "pink": "rose vif", "gelb": "jaune", "grün": "vert", "rot": "rouge", "schwarz": "noir",
+    "Rund": "Rond", "Oval": "Ovale", "Prinzess": "Princesse", "Kissen": "Coussin", "Smaragdschliff": "Taille émeraude", "Achteck": "Octogonale", "Radiant": "Radiant", "Tropfen": "Poire", "Marquise": "Marquise", "Herz": "Cœur", "Trillion": "Trillion"
+  };
+  // Muster mit Gruppen; Reihenfolge zählt (erstes passendes gilt)
+  var GESCHL = { Moissanit: "f", Smaragd: "f", Diamant: "m", Rubin: "m", Saphir: "m" };
+  var FARBE_M = { farblos: "incolore", blau: "bleu", violett: "violet", rosa: "rose", pink: "rose vif", gelb: "jaune", "grün": "vert", rot: "rouge", schwarz: "noir" };
+  var FARBE_F = { farblos: "incolore", blau: "bleue", violett: "violette", rosa: "rose", pink: "rose vif", gelb: "jaune", "grün": "verte", rot: "rouge", schwarz: "noire" };
+  var STEIN = { Moissanit: "moissanite", Diamant: "diamant de laboratoire", Rubin: "rubis synthétique", Smaragd: "émeraude synthétique", Saphir: "saphir synthétique" };
+  var METALL = { "925er Silber": "argent 925", "925er Silber, vergoldet": "argent 925 plaqué or", "925er Silber, rosévergoldet": "argent 925 plaqué or rose", "925er Silber, weissvergoldet": "argent 925 plaqué or blanc", "925er Silber, platiniert": "argent 925 plaqué platine", "Platin": "platine" };
+  ["18", "14", "10", "9"].forEach(function (k) { METALL[k + "K Gelbgold"] = "or jaune " + k + " K"; METALL[k + "K Weissgold"] = "or blanc " + k + " K"; METALL[k + "K Roségold"] = "or rose " + k + " K"; });
+  var FASSUNG = { "4 Krappen": "4 griffes", "6 Krappen": "6 griffes", "Zarge": "Serti clos", "Halo": "Halo", "Trilogie": "Trilogie", "Pavé-Schiene": "Anneau pavé", "Eternity": "Eternity", "Pavé-Band, 3 Reihen": "Anneau pavé, 3 rangs",
+    "Siegelring": "Chevalière", "Breites Band": "Anneau large", "Kreuz": "Croix", "Buchstabe / Name": "Lettre / prénom", "Cluster (Blume)": "Cluster (fleur)", "Rivière (Verlauf)": "Rivière (dégradé)", "Halb ausgefasst": "Serti sur la moitié",
+    "Rundum ausgefasst": "Serti sur tout le tour", "Voll ausgefasst": "Entièrement serti", "Jedes zweite Glied": "Un maillon sur deux", "Nur Verschluss": "Fermoir seul" };
+  var FORMEN = { "Rund": "Rond", "Oval": "Ovale", "Prinzess": "Princesse", "Kissen": "Coussin", "Smaragdschliff": "Taille émeraude", "Achteck": "Octogonale", "Tropfen": "Poire", "Herz": "Cœur" };
+  var ART = { "Ohrstecker": "Puces d'oreilles", "Ring": "Bague", "Tennisarmband": "Bracelet tennis", "Tenniskette": "Collier tennis", "Anhänger": "Pendentif", "Creolen / Huggies": "Créoles / huggies", "Armreif": "Jonc", "Cuban-Kette": "Chaîne maille cubaine", "Cuban-Armband": "Bracelet maille cubaine" };
+  // Ausdrücke in laufenden Texten (grosse Teile zuerst); Wortgrenzen werden beachtet
+  var PHRASEN = [
+    [", kein Foto eines echten Stücks und keiner echten Person. Form, Grösse und Steinart können abweichen.", ", pas la photo d'une pièce réelle ni d'une personne réelle. La forme, la taille et le type de pierre peuvent différer."],
+    [", kein Foto eines echten Stücks. Form, Grösse und Steinart können abweichen.", ", pas la photo d'une pièce réelle. La forme, la taille et le type de pierre peuvent différer."],
+    [" – kein Foto eines echten Stücks.", " – pas la photo d'une pièce réelle."], [" – Computer-Rendering, kein Foto eines echten Stücks.", " – rendu informatique, pas la photo d'une pièce réelle."],
+    ["Produktbild in Gelbgold-Farbe", "Image du produit en or jaune"], ["Produktbild in Silber-/Weissgold-Farbe", "Image du produit en argent ou or blanc"], ["Produktbild in Roségold-Farbe", "Image du produit en or rose"],
+    ["Produktbild (andere Metallfarbe)", "Image du produit (autre couleur de métal)"], ["Produktbild (andere Steinfarbe)", "Image du produit (autre couleur de pierre)"], ["Produktbild, Stein", "Image du produit, pierre"],
+    [" – Produktbild", " – image du produit"], ["Produktbild", "Image du produit"], [" in dieser Grösse", " dans cette taille"], ["(KI-erstelltes Bild)", "(image générée par IA)"], ["(3D-Rendering)", "(rendu 3D)"], [". Gross ansehen", ". Agrandir"],
+    ["Merken: ", "Ajouter aux favoris : "], ["Vorschau: Produkt ", "Aperçu : produit "], [", Metall ", ", métal "], [", Stein ", ", pierre "], [", Stein 1 ", ", pierre 1 "], [", Stein 2 (abwechselnd) ", ", pierre 2 (en alternance) "],
+    [", Form ", ", forme "], [", Fassung ", ", sertissage "], [", Steinbesatz ", ", sertissage "], [", Grösse ", ", taille "], [", Ringgrösse ", ", taille de bague "], [", Steinbreite ", ", largeur de la pierre "], [", Länge ", ", longueur "],
+    [", Gliedbreite ", ", largeur des maillons "], [", Innendurchmesser ", ", diamètre intérieur "], [", Gravur ", ", gravure "], [", Steingewicht ", ", poids de la pierre "], [", Ausführung ", ", version "], [", Reinheit ", ", pureté "], [" Metallfarben", " couleurs de métal"], ["Gliedbreite", "Largeur des maillons"],
+    ["runde Steine", "pierres rondes"], ["je ca.", "chacune d'env."], ["rund, je env.", "rondes, env."], ["drei Reihen rundum", "trois rangs sur tout le tour"], ["rundum", "sur tout le tour"], ["(Verlauf)", "(dégradé)"], ["ct gesamt", "ct au total"],
+    ["Diamantgrösse", "taille équivalente diamant"], ["Zeichen", "caractères"], ["freiwillig, max.", "facultatif, max."], ["und", "et"], ["bis", "à"], ["ca.", "env."], ["Zoll", "pouces"],
+    ["Stücke", "articles"], ["Stück", "article"], ["Moissanit", "moissanite"], ["Edelstein", "pierre précieuse"], ["Kollektion", "Collection"]
+  ];
+  var PROD = {};   // deutscher Produktname -> französischer Name (aus dem Bau)
+  function mk() {   // Tabelle der Ausdrücke aus Daten: Steine mit Farben, Metalle, Formen, Fassungen, Arten, Produktnamen
+    var t = [], k, f, g, c;
+    for (k in PROD) t.push([k, PROD[k]]);
+    for (k in METALL) t.push([k, METALL[k]]);
+    for (k in FASSUNG) t.push([k, FASSUNG[k]]);
+    for (k in ART) t.push([k, ART[k]]);
+    for (k in STEIN) {
+      g = GESCHL[k] === "f" ? FARBE_F : FARBE_M;
+      var anz = k === "Diamant" ? "Diamant, laborgezüchtet" : (k === "Moissanit" ? "Moissanit" : k + ", synthetisch");
+      for (c in g) t.push([anz + ", " + c, STEIN[k] + ", " + g[c]]);
+      t.push([anz, STEIN[k]]);
+    }
+    for (k in FORMEN) t.push([k, FORMEN[k]]);
+    t.push(["Diamant", "diamant"], ["Rubin", "rubis"], ["Saphir", "saphir"], ["Smaragd", "émeraude"], ["synthetisch", "synthétique"], ["laborgezüchtet", "de laboratoire"]);
+    t.sort(function (a, b) { return b[0].length - a[0].length; });
+    return t;
+  }
+  var TAB = null;
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  var CH = "A-Za-zÄÖÜäöüß0-9";
+  function ersetze(s, liste) {   // nur ganze Wörter: kein Buchstabe oder Bindestrich-Wort davor oder danach
+    var i, a, re, W = "[" + CH + "]";
+    for (i = 0; i < liste.length; i++) {
+      a = liste[i][0]; if (s.indexOf(a) < 0) continue;
+      if (!liste[i][2]) liste[i][2] = new RegExp((new RegExp("^" + W).test(a) ? "(^|[^" + CH + "-])" : "()") + esc(a) + (new RegExp(W + "$").test(a) ? "(?!" + W + "|-" + W + ")" : ""), "g");
+      s = s.replace(liste[i][2], (function (b) { return function (m, v) { return v + b; }; })(liste[i][1]));
+    }
+    return s;
+  }
+  function gross(s, vorlage) { return /^[A-ZÄÖÜ0-9]/.test(vorlage) && /^[a-zà-ÿ]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  var MUSTER = [
+    [/^je ([\d,.]+) ct \(Paar(?:, zusammen ([\d,.]+) ct)?\)$/, function (m) { return m[1] + " ct chacune (paire" + (m[2] ? ", " + m[2] + " ct au total" : "") + ")"; }],
+    [/^(Merkliste|Warenkorb), (\d+) Stücke?$/, function (m) { var n = +m[2]; return (m[1] === "Merkliste" ? "Favoris" : "Panier") + ", " + n + (n === 1 ? " article" : " articles"); }],
+    [/^(A–Z und 0–9, max\. )(\d+)$/, function (m) { return "A–Z et 0–9, max. " + m[2] + " caractères"; }],
+    [/^für CHF (\d+) gibt es noch kein Stück\. Das günstigste kostet ab CHF (\d+)\.$/i, function (m) { return "Pour CHF " + m[1] + ", il n'y a pas encore de pièce. La moins chère coûte dès CHF " + m[2] + "."; }]
+  ];
+  function tr1(s, teil) {   // ein Text ohne Rand-Leerraum; null = unverändert; teil: Stück hinter « · », nicht gross schreiben
+    if (!s) return null;
+    if (Object.prototype.hasOwnProperty.call(EXAKT, s)) return EXAKT[s];
+    var i, m, r;
+    for (i = 0; i < MUSTER.length; i++) if ((m = MUSTER[i][0].exec(s))) return MUSTER[i][1](m);
+    if (/ · /.test(s)) { var teile = s.split(" · "), neu = teile.map(function (x, k) { var y = tr1(x, k > 0); return y === null ? x : y; }); r = neu.join(" · "); return r === s ? null : r; }
+    if (!TAB) TAB = mk();
+    if (!/[A-Za-zäöüÄÖÜß]{2}/.test(s)) return null;
+    r = ersetze(ersetze(s, TAB), PHRASEN);
+    if (r === s) return null;
+    r = r.replace(/, forme ([A-ZÀ-Ý])/g, function (m, c) { return ", forme " + c.toLowerCase(); });
+    return teil ? r : gross(r, s);
+  }
+  function tr(s) { var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), t = m[2], r = tr1(t); return r === null ? s : m[1] + r + m[3]; }
+  return { tr: tr, tr1: tr1, setProdukte: function (p) { PROD = p; TAB = null; } };
+})();
+
+FRX.setProdukte({"Solitär-Ohrstecker":"Puces d'oreilles solitaire","Halo-Ohrstecker":"Puces d'oreilles halo","Solitär-Ohrhänger":"Pendants d'oreilles solitaire","Halo-Ring":"Bague halo","Solitärring Oval":"Bague solitaire ovale","Memoire-Ring":"Bague demi-alliance","Herrenring Pavé":"Bague homme pavée","Solitär-Anhänger":"Pendentif solitaire","Tennisarmband":"Bracelet tennis","Tenniskette":"Collier tennis","Labordiamant-Solitär-Ohrstecker 14K":"Puces d'oreilles solitaire diamant de laboratoire 14K","Labordiamant-Solitär-Ohrstecker 9K":"Puces d'oreilles solitaire diamant de laboratoire 9K","Labordiamant-Ring Smaragdschliff 14K":"Bague diamant de laboratoire taille émeraude 14K","Labordiamant-Anhänger Zarge 45 cm":"Pendentif diamant de laboratoire serti clos 45 cm","Labordiamant-Anhänger Bogen 1 ct":"Pendentif diamant de laboratoire arc 1 ct","Labordiamant-Tennisarmband":"Bracelet tennis diamant de laboratoire","Labordiamant-Anhänger Zarge":"Pendentif diamant de laboratoire serti clos","Cuban-Kette Pavé":"Chaîne cubaine pavée","Cuban-Armband Pavé vergoldet":"Bracelet cubain pavé plaqué or","Cuban-Kette Pavé 12 mm vergoldet":"Chaîne cubaine pavée 12 mm plaqué or","Cuban-Armband Pavé 12 mm":"Bracelet cubain pavé 12 mm","Tenniskette Herren":"Collier tennis homme","Tennisarmband Herren":"Bracelet tennis homme","Herrenring Carré":"Bague homme Carré","Herrenring 3 ct vergoldet":"Bague homme 3 ct plaqué or","Herrenring 2 ct vergoldet":"Bague homme 2 ct plaqué or","Herrenring mit Steinreihen":"Bague homme à rangées de pierres","Memoire-Ring Noir":"Alliance Noir","Tennisarmband Noir":"Bracelet tennis Noir","Hamsa-Anhänger":"Pendentif Hamsa","Namens-Anhänger":"Pendentif prénom","Tennisarmband Herz":"Bracelet tennis cœur","Halo-Ohrstecker Prinzessschliff":"Puces d'oreilles halo taille princesse","Halo-Ring Kissenschliff":"Bague halo taille coussin","Blüten-Anhänger":"Pendentif fleur","Sonnenblumen-Anhänger":"Pendentif tournesol","Sonnenblumen-Ohrstecker":"Puces d'oreilles tournesol","Halo-Ohrstecker Kissenschliff":"Puces d'oreilles halo taille coussin","Zargen-Ohrstecker":"Puces d'oreilles serti clos","Vintage-Ohrhänger":"Pendants d'oreilles vintage","Klappcreolen Halo":"Créoles à charnière halo","Trilogie-Anhänger":"Pendentif trilogie","Buchstaben-Anhänger":"Pendentif lettre","Knoten-Ohrhänger":"Pendants d'oreilles nœud","Lotus-Ring":"Bague lotus","Stapelring-Set Krone und Herz":"Set de bagues superposables Couronne et Cœur","Tennisarmband Tropfen":"Bracelet tennis goutte","Halo-Ring Azur":"Bague halo Azur","Creolen Pavé gross":"Grandes créoles pavées","Tennisarmband vergoldet":"Bracelet tennis plaqué or","Solitär-Ohrstecker mit synthetischem Rubin":"Puces d'oreilles solitaire avec rubis synthétique","Halo-Ohrstecker Oval mit synthetischem Smaragd":"Puces d'oreilles halo ovales avec émeraude synthétique","Halo-Ohrstecker Oval mit synthetischem Rubin":"Puces d'oreilles halo ovales avec rubis synthétique","Halo-Ohrstecker Oval mit synthetischem Saphir":"Puces d'oreilles halo ovales avec saphir synthétique","Solitär-Ohrstecker Moissanit farbig":"Puces d'oreilles solitaire moissanite colorée","Anhänger Prinzess mit synthetischem Smaragd":"Pendentif taille princesse avec émeraude synthétique"});
+(function () {
+  function m(n) { var e = document.querySelector("meta[name=" + n + "]"); return e ? e.content : ""; }
+  var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/, ATTR = ["aria-label", "placeholder", "title", "alt"];
+  function fest(el) { return el.closest && el.closest("h1, .lead, .lang, .prototyp, head"); }
+  function text(n) { var p = n.parentNode; if (!p || SKIP.test(p.nodeName) || fest(p)) return; var v = FRX.tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  function attr(el) { if (!el.getAttribute || fest(el)) return; for (var i = 0; i < ATTR.length; i++) { var a = el.getAttribute(ATTR[i]); if (a) { var v = FRX.tr(a); if (v !== a) el.setAttribute(ATTR[i], v); } } }
+  function alles(w) {
+    if (w.nodeType === 3) { text(w); return; } if (w.nodeType !== 1 || SKIP.test(w.nodeName)) return;
+    attr(w); for (var c = w.firstChild; c; c = c.nextSibling) alles(c);
+  }
+  function titel() { var h = document.querySelector("h1"), l = document.querySelector(".lead"); if (h && m("swice-fr-name") && h.textContent !== m("swice-fr-name")) h.textContent = m("swice-fr-name"); if (l && m("swice-fr-text") && l.textContent !== m("swice-fr-text")) l.textContent = m("swice-fr-text"); }
+  function los() {
+    titel(); alles(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (r) { if (r.type === "childList") for (var i = 0; i < r.addedNodes.length; i++) alles(r.addedNodes[i]); else if (r.type === "characterData") text(r.target); else attr(r.target); });
+      titel();
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", los); else los();
+})();

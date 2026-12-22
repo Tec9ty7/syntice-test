@@ -44,7 +44,7 @@
   function imPreis(p, bereich) { var g = bereich.split("-"); return p._ab >= +g[0] && (!g[1] || p._ab < +g[1]); }   // "100-200" oder "500-" (ab 500), nach dem «ab»-Preis
   // basis: Weg zur Website-Wurzel ("" oder "../"); ton: gewünschte Metallfarbe (weiss / gelb / rose) oder leer
   // eigene Seite je Stück: produkt/4-solitaerring/ (erzeugt von Recherche/produktseiten_bauen.js)
-  function adresse(p) { return "produkt/" + p.nr + "-" + p.name.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/é/g, "e").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "/"; }
+  function adresse(p) { return "produkt/" + p.nr + "-" + (p.slug || p.name.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/é/g, "e").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) + "/"; }
   // Steinzeile: Zeichnung des Schliffs vor dem Steinnamen (gemein/schliffe.svg)
   function schliff(form, basis) { return "<svg class='schliff' aria-hidden='true'><use href='" + basis + "gemein/schliffe.svg#" + form + "'/></svg>"; }
   function html(p, basis, ton, gross) {
