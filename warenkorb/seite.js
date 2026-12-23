@@ -29,7 +29,7 @@
       "<tr><td>Zwischensumme (" + K.anzahl() + (K.anzahl() === 1 ? " Stück" : " Stücke") + ")</td><td>" + (s.ab ? "ab " : "") + chf(s.chf) + "</td></tr>" +
       "<tr><td>Versand</td><td>" + (vk === 0 ? "kostenlos" : chf(vk)) + "</td></tr>" +
       "<tr class='tot'><td>Total</td><td>" + (s.ab ? "ab " : "") + chf(s.chf + vk) + "</td></tr></table>" +
-      "<p class='klein'>Versand CHF 7.–, kostenlos ab CHF 100.– Zwischensumme (Schweiz und Liechtenstein).</p>" +
+      "<p class='klein'>Versand CHF 9.–, kostenlos ab CHF 100.– Zwischensumme, als Paket mit Unterschrift (nur Schweiz und Liechtenstein).</p>" +
       (s.offen ? "<p class='klein'>Mindestens ein Stück hat noch keinen Preis und ist im Total nicht enthalten.</p>" : "") +
       (s.offen ? "<button class='sw-btn' type='button' disabled aria-describedby='kasse-hinweis'>Zur Kasse</button>" : "<a class='sw-btn' href='../kasse/index.html' aria-describedby='kasse-hinweis'>Zur Kasse</a>") +
       "<button class='sw-btn zweit' type='button' id='kopieren'>Auswahl als Text kopieren</button>" +

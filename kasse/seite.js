@@ -6,10 +6,10 @@
   "use strict";
   var EINST = {
     offen: false,                         // true erst, wenn Zahlung, Preise und Rechtstexte bereit sind (Livegang Nr. 37–43)
-    laender: [["CH", "Schweiz"], ["LI", "Liechtenstein"]],   // EU später (Entscheid Dillon 26.11.)   // Livegang Nr. 5: Schweiz, Liechtenstein und EU (Entscheid 11.12.2026)
+    laender: [["CH", "Schweiz"], ["LI", "Liechtenstein"]],   // Entscheid Dillon 23.12.2026 (F21): zum Start nur Schweiz und Liechtenstein
     inland: ["CH", "LI"],                 // hier vierstellige PLZ, kein Zoll
-    versand: [                                                          // Entscheid Dillon 22.12.2026: CHF 7.–, kostenlos ab CHF 100.– (Preis rechnet K.versand in gemein/swice.js); Versandart: Livegang Nr. 52
-      { id: "post", name: "Versand mit der Post", text: "CHF 7.–, kostenlos ab CHF 100.– Zwischensumme" }
+    versand: [                                                          // Entscheid Dillon 23.12.2026 (B14): CHF 9.–, kostenlos ab CHF 100.–, Post «Signature», ab CHF 1500 «Assurance» (Preis rechnet K.versand in gemein/swice.js)
+      { id: "post", name: "Versand mit der Post", text: "CHF 9.–, kostenlos ab CHF 100.– Zwischensumme. Paket mit Unterschrift, ab CHF 1’500.– zusätzlich versichert." }
     ],
     zahlung: [                                                          // Livegang Nr. 38/51: Anbieter noch nicht eröffnet
       { id: "twint", name: "TWINT", text: "Du bestätigst die Zahlung in deiner TWINT-App." },
@@ -63,7 +63,7 @@
       "<label class='haken'><input type='checkbox' id='andere'> <span>Rechnungsadresse weicht ab</span></label><div id='radr' hidden><h2 style='font-size:15px;margin:6px 0 10px'>Rechnungsadresse</h2>" + adresse("r") + "</div></fieldset>" +
       "<fieldset><legend>3. Versand</legend>" + EINST.versand.map(function (v, i) {
         return "<label class='wahl'><input type='radio' name='versand' value='" + v.id + "'" + (i === 0 ? " checked" : "") + "><span><b>" + esc(v.name) + "</b><small>" + esc(v.text) + "</small></span><span class='pr'>" + (K.versand(K.summe().chf) === 0 ? "kostenlos" : chf(K.versand(K.summe().chf))) + "</span></label>";
-      }).join("") + "<div class='kasten warn' id='zoll' hidden><p><b>Lieferung in die EU:</b> Die CHF 7.– gelten für die Schweiz und Liechtenstein. Für die EU nennen wir Versandkosten, Lieferzeit, Zoll und Einfuhrsteuer vor der Bestellung, sobald sie feststehen.</p></div><p class='klein'>Viele Stücke werden erst nach der Bestellung gefertigt. Die Lieferzeit hängt vom Stück ab. Brauchst du es zu einem bestimmten Datum, frag uns vor der Bestellung. Einzelheiten: <a href='../recht/versand-rueckgabe.html' target='_blank' rel='noopener'>Versand und Rückgabe</a>.</p></fieldset>" +
+      }).join("") + "<p class='klein'>Viele Stücke werden erst nach der Bestellung gefertigt. Die Lieferzeit hängt vom Stück ab. Brauchst du es zu einem bestimmten Datum, frag uns vor der Bestellung. Einzelheiten: <a href='../recht/versand-rueckgabe.html' target='_blank' rel='noopener'>Versand und Rückgabe</a>.</p></fieldset>" +
       "<fieldset><legend>4. Zahlung</legend>" + EINST.zahlung.map(function (z, i) {
         return "<label class='wahl'><input type='radio' name='zahlung' value='" + z.id + "'" + (i === 0 ? " checked" : "") + "><span><b>" + esc(z.name) + "</b><small>" + esc(z.text) + "</small></span></label>";
       }).join("") + "<p class='klein'>Bezahlt wird erst nach dem Klick auf «Zahlungspflichtig bestellen». Brillaure sieht und speichert keine Kartendaten.</p></fieldset>" +
@@ -78,7 +78,7 @@
     var v = sel.id.slice(0, 1), in_ = EINST.inland.indexOf(sel.value) >= 0, p = document.getElementById(v + "plz");
     if (in_) p.setAttribute("inputmode", "numeric"); else p.removeAttribute("inputmode");
     if (p.value) pruefe(p);
-    if (v === "l") document.getElementById("zoll").hidden = in_;
+    
   }
   function meldungZu(el) {   // "" = in Ordnung; Leerzeichen am Rand zählen nicht
     if (el.id === "agb") return el.checked ? "" : "Bitte bestätigen, sonst kann nicht bestellt werden.";

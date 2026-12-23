@@ -23,7 +23,10 @@
         var c = window.SWICE_PREIS.produkt(p, T, O, D).chf; if (c < lo) lo = c; if (c > hi) hi = c;
       });
     }
-    lauf(0, S0); return [lo, hi];
+    lauf(0, S0);
+    // Entscheid Dillon 23.12.2026 (F17): freier Name (Nr. 31) – Preis wächst mit der Länge, «ab» gilt für den kürzesten (ein Zeichen)
+    if (p.auswahl.fassung === "buchstabe" && !p.textMax) "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").forEach(function (ch) { var T = {}, x; for (x in S0) T[x] = S0[x]; T.text = ch; var c = window.SWICE_PREIS.produkt(p, T, [], D).chf; if (c != null && c < lo) lo = c; });
+    return [lo, hi];
   }
   // einmal je Stück vorrechnen: Preis, Metalltöne, Suchtext
   function glatt(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }   // Pavé = pave, Solitär = solitar
