@@ -56,9 +56,9 @@
     return "<div class='sw-platz'><a class='sw-karte' href='" + basis + adresse(p) + "'><div class='bild'>" +
       "<img loading='lazy' width='896' height='1200' src='" + b + haupt + ".webp' srcset='" + kl + haupt + ".webp 448w, " + b + haupt + ".webp 896w' sizes='" + (gross ? "(max-width: 760px) 100vw, 660px" : "(max-width: 640px) 148px, (max-width: 1000px) 33vw, 270px") + "' alt='" + esc(p.name + ", " + p._metall + ", " + p._stein) + (p.render ? " (3D-Rendering)" : " (KI-erstelltes Bild)") + "'>" +
       (p.render ? "" : "<img class='trag' width='896' height='1200' data-src='" + kl + (p.gruppe === "herren" ? "_m" : "_f") + ".webp' alt=''>") +
-      "<span class='ki'>" + (p.render ? "3D-Bild" : "KI-Bild") + "</span>" + (a.stein === "diamant" ? "<span class='band'>Labordiamant</span>" : "") + "</div>" +
+      "<span class='ki'>" + (p.render ? "3D-Bild" : "KI-Bild") + "</span>" + (a.stein === "diamant" ? "<span class='band'>Labordiamant" + (/gold/.test(a.metall) ? "<small>" + esc(p._metall) + "</small>" : "") + "</span>" : "") + "</div>" +
       "<div class='inhalt'><b>" + esc(p.name) + "</b><span class='art'>" + schliff(a.form, basis) + esc(p._stein + " · " + p._metall) + "</span>" +
-      "<div class='unten'><span class='pr'>" + (p._fix ? "" : "<small>ab</small> ") + "CHF " + p._ab.toLocaleString("de-CH") + "</span>" +
+      "<div class='unten'><span class='pr'>" + (p._fix ? "" : "<small>ab</small> ") + "CHF " + String(Math.round(p._ab)).replace(/\B(?=(\d{3})+$)/g, "’") + "</span>" +
       (p._toene.length > 1 ? "<span class='toene' role='img' aria-label='" + p._toene.length + " Metallfarben'>" + p._toene.map(function (t) { return "<i style='background:" + p._hex[t] + "'></i>"; }).join("") + "</span>" : "") +
       "</div></div></a>" + merkknopf(p) + "</div>";
   }

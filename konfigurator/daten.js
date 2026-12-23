@@ -44,7 +44,7 @@ window.SWICE_KONFIG = {
 
   metalle: [
     { id: "silber925", ton: "weiss", name: "925er Silber", hell: "#f4f6f8", farbe: "#cdd2d8", dunkel: "#8e959e" },
-    { id: "vergoldet925", ton: "gelb", name: "925er Silber, vergoldet", hell: "#f6e3a6", farbe: "#d9b25a", dunkel: "#9a7630" },
+    { id: "vergoldet925", ton: "gelb", name: "925er Silber, vergoldet (Vermeil)", hell: "#f6e3a6", farbe: "#d9b25a", dunkel: "#9a7630" },
     { id: "gelbgold18", ton: "gelb", name: "18K Gelbgold", hell: "#f8e6a8", farbe: "#dcb556", dunkel: "#9c772c" },
     { id: "weissgold18", ton: "weiss", name: "18K Weissgold", hell: "#f7f8fa", farbe: "#d6dae0", dunkel: "#969ca6" },
     { id: "rosegold18", ton: "rose", name: "18K Roségold", hell: "#f9d6c6", farbe: "#e0a58c", dunkel: "#a86f58" },
@@ -54,10 +54,7 @@ window.SWICE_KONFIG = {
     { id: "gelbgold9", ton: "gelb", name: "9K Gelbgold", hell: "#f5e0a0", farbe: "#d4aa50", dunkel: "#947028" },
     { id: "weissgold9", ton: "weiss", name: "9K Weissgold", hell: "#f5f6f8", farbe: "#d2d6dc", dunkel: "#9298a2" },
     { id: "rosegold9", ton: "rose", name: "9K Roségold", hell: "#f7d2c2", farbe: "#dc9f88", dunkel: "#a46b54", nurProdukt: true },
-    { id: "gelbgold10", ton: "gelb", name: "10K Gelbgold", hell: "#f5e1a1", farbe: "#d5ab51", dunkel: "#957129", nurProdukt: true },
-    { id: "weissgold10", ton: "weiss", name: "10K Weissgold", hell: "#f5f6f8", farbe: "#d3d7dd", dunkel: "#9399a3", nurProdukt: true },
-    { id: "rosegold10", ton: "rose", name: "10K Roségold", hell: "#f7d3c3", farbe: "#dda089", dunkel: "#a56c55", nurProdukt: true },
-    { id: "rosevergoldet925", ton: "rose", name: "925er Silber, rosévergoldet", hell: "#f8d4c4", farbe: "#dea28a", dunkel: "#a66d56", nurProdukt: true },
+    { id: "rosevergoldet925", ton: "rose", name: "925er Silber, rosévergoldet (Vermeil)", hell: "#f8d4c4", farbe: "#dea28a", dunkel: "#a66d56", nurProdukt: true },
     { id: "weissvergoldet925", ton: "weiss", name: "925er Silber, weissvergoldet", hell: "#f6f7f9", farbe: "#d4d8de", dunkel: "#949aa4", nurProdukt: true },
     { id: "platiniert925", ton: "weiss", name: "925er Silber, platiniert", hell: "#eef1f4", farbe: "#c4cad2", dunkel: "#838a94", nurProdukt: true },
     { id: "platin", ton: "weiss", name: "Platin", hell: "#eef1f4", farbe: "#c4cad2", dunkel: "#838a94" }
@@ -107,5 +104,5 @@ window.SWICE_KONFIG = {
 
   // Preise: nicht hier, sondern in preise.js.
 
-  ablauf: "In den Warenkorb legen → Bestellung absenden → Auftragsbestätigung per E-Mail → Zahlung → Fertigung und Versand. Die Lieferzeit steht in der Auftragsbestätigung."
+  ablauf: "In den Warenkorb legen → an der Kasse «Zahlungspflichtig bestellen» → Zahlung → Bestellbestätigung per E-Mail → Fertigung und Versand."
 };

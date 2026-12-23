@@ -7,15 +7,16 @@
 <link rel="icon" href="../../../gemein/logo/symbol-32.png">
 <link rel="apple-touch-icon" href="../../../gemein/logo/symbol-180.png">
 <title>Bague demi-alliance – Brillaure</title>
-<meta name="description" content="Bague demi-alliance en argent 925 avec une rangée de petites moissanites sur la moitié supérieure, dessous lisse. CHF 69.– (prix indicatif).">
+<meta name="description" content="Bague demi-alliance en argent 925 avec une rangée de petites moissanites sur la moitié supérieure, dessous lisse. CHF 69 (prix indicatif).">
 <link rel="canonical" href="https://brillaure.ch/fr/produkt/6-memoire-ring/">
 <link rel="alternate" hreflang="de-CH" href="https://brillaure.ch/produkt/6-memoire-ring/">
 <link rel="alternate" hreflang="fr" href="https://brillaure.ch/fr/produkt/6-memoire-ring/">
+<link rel="alternate" hreflang="en" href="https://brillaure.ch/en/produkt/6-memoire-ring/">
 <link rel="alternate" hreflang="x-default" href="https://brillaure.ch/produkt/6-memoire-ring/">
-<meta property="og:type" content="product"><meta property="og:title" content="Bague demi-alliance – Brillaure"><meta property="og:description" content="Bague demi-alliance en argent 925 avec une rangée de petites moissanites sur la moitié supérieure, dessous lisse. CHF 69.– (prix indicatif)."><meta property="og:url" content="https://brillaure.ch/fr/produkt/6-memoire-ring/"><meta property="og:image" content="https://brillaure.ch/shop/bilder/p6.webp"><meta property="og:locale" content="fr_CH">
+<meta property="og:type" content="product"><meta property="og:title" content="Bague demi-alliance – Brillaure"><meta property="og:description" content="Bague demi-alliance en argent 925 avec une rangée de petites moissanites sur la moitié supérieure, dessous lisse. CHF 69 (prix indicatif)."><meta property="og:url" content="https://brillaure.ch/fr/produkt/6-memoire-ring/"><meta property="og:image" content="https://brillaure.ch/shop/bilder/p6.webp"><meta property="og:locale" content="fr_CH">
 <link rel="preload" as="image" href="../../../shop/bilder/p6.webp">
 <base href="../../../konfigurator/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Bague demi-alliance","description":"Une rangée de petites moissanites court sur la moitié supérieure de la bague fine, le dessous reste lisse. Le métal est de l'argent 925. La bague se porte ainsi facilement au quotidien, seule ou avec d'autres bagues fines.","image":"https://brillaure.ch/shop/bilder/p6.webp","sku":"BR-6","brand":{"@type":"Brand","name":"Brillaure"},"material":"Argent 925","offers":{"@type":"AggregateOffer","url":"https://brillaure.ch/fr/produkt/6-memoire-ring/","priceCurrency":"CHF","lowPrice":69,"highPrice":69},"inLanguage":"fr"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Bague demi-alliance","description":"Tailles de bague de 46,8 à 59,5 mm de circonférence intérieure (US 4 à 9).","image":"https://brillaure.ch/shop/bilder/p6.webp","sku":"BR-6","brand":{"@type":"Brand","name":"Brillaure"},"material":"Argent 925","offers":{"@type":"AggregateOffer","url":"https://brillaure.ch/fr/produkt/6-memoire-ring/","priceCurrency":"CHF","lowPrice":69,"highPrice":69},"inLanguage":"fr"}</script>
 <meta name="swice-nr" content="6"><meta name="swice-fr-name" content="Bague demi-alliance"><meta name="swice-fr-text" content="Bague fine avec une rangée de petites moissanites sur la moitié supérieure ; le dessous est lisse.">
 <link rel="stylesheet" href="../gemein/swice.css">
 <style>
@@ -110,6 +111,7 @@ legend small { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
 .punkt { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); flex: 0 0 auto; }
 .chip svg { width: 22px; height: 22px; flex: 0 0 auto; }
 .hinweis { color: var(--ink-2); font-size: 13px; margin: 8px 0 0; }
+.text-hinweis { font-size: 13px; margin: 6px 0 0; overflow-wrap: anywhere; } .text-hinweis.fehl { color: var(--pink-t); } #text[aria-invalid=true] { border-color: var(--pink); }
 input[type=text], input[type=number] { width: 100%; max-width: 320px; font: inherit; padding: 9px 12px; border: 1px solid var(--rand); border-radius: 10px; background: var(--card); color: var(--ink); }
 .produkt-fehlt .drei-rahmen, .produkt-fehlt .foto, .produkt-fehlt .skizze { display: none !important; }
 /* ---------- Produktseite (body.produkt): Bilder links, Kaufbereich rechts ---------- */
@@ -209,6 +211,12 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
 .produkt .kopfteil h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; }
 .produkt .kopfteil .lead { font-size: 17px; }
 .produkt .preis .zeile { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 15px; }
+.produkt .preis strong { display: inline-block; margin-right: 12px; vertical-align: baseline; }
+.produkt .preis .richt { display: inline-block; font-size: 13px; color: var(--ink-2); }
+.produkt .preis .zeile { flex-wrap: wrap; }
+.produkt section.karte, .produkt .skizze, .produkt .gitter > #optionen { display: none; }   /* Gerüst vor seite.js: «Deine Auswahl» und Schema gehören nicht zur Produktseite */
+.produkt .preis .zeile .zuversand { flex-basis: 100%; font-size: 13px; color: var(--ink-2); }   /* eigene Zeile: gleich hoch vor und nach dem Skript */
+.produkt .preis .zeile > span { flex: 1 1 0; min-width: 0; }   /* langer Steintext bricht neben dem Schliff-Symbol um, nicht darunter (Prüfung 2, Befund 4) */
 .produkt .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
 .produkt .chips:has(.punkt) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .produkt .chips:has(.punkt):has(:nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* Gelb, Weiss, Rosé je Goldgehalt */
@@ -251,24 +259,20 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
 </style>
 <!--test--><meta name="robots" content="noindex, nofollow"><!--/test-->
 </head>
-<body>
+<body class="produkt drei-wartet">
 <!--kopf--><a class='sw-sprung' href='#inhalt'>Aller au contenu</a><!--/kopf-->
-<div class="prototyp" role="note" lang="fr" style="background:#fff7d6;color:#3a3200;text-align:center;font-size:13px;padding:4px 8px">Version d'essai – textes traduits automatiquement (IA), en cours de relecture. Les autres pages du site sont pour l'instant en allemand.</div>
-<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Brillaure, page d&#39;accueil'><img src='../gemein/logo/schriftzug-hell.png' alt='Brillaure' width='170' height='36'><span class='sw-slogan'>Diamonds &amp; Co.</span></a><nav class='sw-haupt' aria-label='Menu principal'><a href='../verlobungsringe/'>Bagues de fiançailles</a><a href='../trauringe/'>Alliances</a><a href='../shop/index.html'>Bijoux</a><a href='../info/steine.html'>Guide des pierres</a></nav><nav class='sw-neben' aria-label='Recherche, favoris, panier'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Rechercher' title='Rechercher'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Favoris' title='Favoris'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Panier</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
+<div class="prototyp" role="note" lang="fr" style="background:#fff7d6;color:#3a3200;text-align:center;font-size:13px;padding:4px 8px">Version d'essai – textes traduits automatiquement (IA), en cours de relecture. La boutique et les pages juridiques sont pour l'instant en allemand.</div>
+<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Brillaure, page d&#39;accueil'><img src='../gemein/logo/schriftzug-hell.png' alt='Brillaure' width='170' height='36'><span class='sw-slogan'>Diamonds &amp; Co.</span></a><nav class='sw-haupt' aria-label='Menu principal'><a href='../verlobungsringe/'>Bagues de fiançailles</a><a href='../trauringe/'>Alliances</a><a href='../shop/index.html'>Bijoux</a><a href='../fr/info/steine.html'>Guide des pierres</a></nav><!--sprache--><nav class='sw-sprache' aria-label='Sprache / Langue / Language'><a href="../produkt/6-memoire-ring/" hreflang="de" lang="de" title="Deutsch" data-gleich>DE</a><a href="../fr/produkt/6-memoire-ring/" hreflang="fr" lang="fr" title="Français" data-gleich aria-current="true">FR</a><a href="../en/produkt/6-memoire-ring/" hreflang="en" lang="en" title="English" data-gleich>EN</a></nav><!--/sprache--><nav class='sw-neben' aria-label='Recherche, favoris, panier'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Rechercher' title='Rechercher'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Favoris' title='Favoris'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Panier</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
 <div class="wrap" role="main" id="inhalt">
-  <h1>Bague demi-alliance</h1>
-  <p class="lead">Bague fine avec une rangée de petites moissanites sur la moitié supérieure ; le dessous est lisse.</p>
-  <p class="lang">Une rangée de petites moissanites court sur la moitié supérieure de la bague fine, le dessous reste lisse. Le métal est de l'argent 925. La bague se porte ainsi facilement au quotidien, seule ou avec d'autres bagues fines.</p>
-  <noscript><p>CHF 69.– (prix indicatif). Cette page nécessite JavaScript pour les variantes, la vue 3D et le panier.</p></noscript>
-  <p class="hinweis" id="pinfo" style="margin:-8px 0 16px"></p>
+  <noscript><p>CHF 69 (prix indicatif). Les variantes, la vue 3D et le panier ne peuvent pas être affichés dans ce navigateur.</p></noscript>
 
   <div class="gitter">
     <div class="links">
       <div class="drei-rahmen">
-        <div id="drei" role="group" aria-label="Vue 3D de la pièce choisie"></div>
+        <div id="drei" role="group" aria-label="Vue 3D de la pièce choisie"><button type="button" class="drei-start"><strong>Voir en 3D</strong><small>Modèle rotatif, charge 2 à 6 Mo</small></button></div>
         <p class="bildnote"><strong>Modèle 3D de votre sélection.</strong> Faites glisser ou utilisez les boutons pour faire pivoter ; zoomez avec + et −, avec deux doigts ou avec Ctrl et la molette. Image de synthèse, pas une photo.</p>
       </div>
-      <figure class="foto" id="foto"><img src="../shop/bilder/p6.webp" srcset="../shop/bilder/klein/p6.webp 448w, ../shop/bilder/p6.webp 896w" sizes="(max-width: 860px) 100vw, 50vw" alt="Bague demi-alliance (image générée par IA)" width="896" height="1200" fetchpriority="high"></figure>
+      <figure class="foto" id="foto"><div class='galerie'><button type='button' class='gross'><img src='../shop/bilder/p6.webp' srcset='../shop/bilder/klein/p6.webp 448w, ../shop/bilder/p6.webp 896w' sizes='(max-width: 860px) 100vw, 50vw' width='896' height='1200' alt='Bague demi-alliance (image générée par IA)' fetchpriority='high'></button><div class='daumen'><button type='button' data-bild='0' aria-pressed='true' aria-label='Image du produit'><img loading='lazy' src='../shop/bilder/klein/p6.webp' width='448' height='600' alt=''></button><button type='button' data-bild='1' aria-pressed='false' aria-label='Deuxième vue'><img loading='lazy' src='../shop/bilder/klein/p6_2.webp' width='448' height='600' alt=''></button><button type='button' data-bild='2' aria-pressed='false' aria-label='Portée (femme)'><img loading='lazy' src='../shop/bilder/klein/p6_f.webp' width='448' height='600' alt=''></button></div><p><b>Image IA</b>, pas la photo d'une pièce réelle. La forme, la taille et le type de pierre peuvent différer.</p></div></figure>
       <div class="skizze">
         <div class="buehne" id="buehne" role="img" aria-label="Aperçu"></div>
         <p class="bildnote"><strong>Votre sélection, schématique.</strong> Les couleurs et les proportions peuvent différer.</p>
@@ -276,23 +280,25 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
       <section class="karte" aria-labelledby="h-zus">
         <h2 id="h-zus">Votre sélection</h2>
         <dl id="zusammenfassung"></dl>
-        <div class="preis" id="preis" aria-live="polite"></div>
         <div class="knoepfe">
           <button class="btn" type="button" id="korb" hidden>Ajouter au panier</button>
           <button class="btn" type="button" id="kopieren">Copier le résumé</button>
           <button class="btn zweit" type="button" id="link">Copier le lien</button>
-          <a class="btn zweit" href="../info/kontakt.html">Page de contact</a>
+          <a class="btn zweit" href="../fr/info/kontakt.html">Page de contact</a>
         </div>
         <div class="meldung" id="meldung" role="status" aria-live="polite"></div>
         <p class="klein" id="ablauf"></p>
       </section>
     </div>
+    <div class="rechts"><div class="kopfteil"><p class="hinweis" id="pinfo"><a href='../shop/index.html'>Collection</a> / <a href='../ringe/'>Bagues</a></p>
+  <h1>Bague demi-alliance</h1>
+  <p class="lead">Bague fine avec une rangée de petites moissanites sur la moitié supérieure ; le dessous est lisse.</p>
+  <p class="lang">Tailles de bague de 46,8 à 59,5 mm de circonférence intérieure (US 4 à 9).</p></div><div class="preis" id="preis" aria-live="polite"><strong>CHF 69</strong> <span class='richt'>Prix indicatif, pas encore contraignant, frais de livraison en sus</span><p class='zeile'><svg class='schliff' aria-hidden='true'><use href='../gemein/schliffe.svg#rund'/></svg><span>Moissanite, incolore · argent 925</span> <a class='zuversand' href='../recht/versand-rueckgabe.html'>Livraison et retour</a></p></div></div>
     <form id="optionen" data-ohne-senden aria-label="Optionen"></form>
   </div>
 </div>
-<div class="seitennote"><div class="wrap">La moissanite est une pierre précieuse à part entière et non un diamant. Chez Brillaure, les diamants sont cultivés en laboratoire ; le rubis, l'émeraude et le saphir sont synthétiques.</div></div>
 
-<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Brillaure</h2><p>Bijoux avec des pierres cultivées en laboratoire. Chaque pierre est nommée pour ce qu'elle est.</p></div><div><h2>Collection</h2><ul><li><a href='../verlobungsringe/'>Bagues de fiançailles</a></li><li><a href='../trauringe/'>Alliances</a></li><li><a href='../ringe/'>Bagues</a></li><li><a href='../ohrschmuck/'>Boucles d'oreilles</a></li><li><a href='../ketten/'>Colliers et pendentifs</a></li><li><a href='../armbaender/'>Bracelets</a></li><li><a href='../shop/index.html#s=moissanit'>Bijoux en moissanite</a></li><li><a href='../shop/index.html#s=diamant'>Bijoux en diamant de laboratoire</a></li><li><a href='../shop/index.html#s=farbstein'>Bijoux avec pierres de couleur</a></li><li><a href='../shop/index.html'>Toutes les pièces</a></li><li><a href='../konfigurator/index.html'>Créer votre propre pièce</a></li></ul></div><div><h2>Savoir</h2><ul><li><a href='../info/steine.html'>Guide des pierres</a></li><li><a href='../info/vergleich.html'>Comparer les pierres</a></li><li><a href='../info/moissanit.html'>Moissanite</a></li><li><a href='../info/labordiamant.html'>Diamant de laboratoire</a></li><li><a href='../info/farbsteine.html'>Pierres de couleur</a></li><li><a href='../info/metalle.html'>Métaux et plaquage or</a></li><li><a href='../info/fassungen.html'>Sertissages</a></li></ul></div><div><h2>Aide</h2><ul><li><a href='../info/fragen.html'>Questions et réponses</a></li><li><a href='../info/ringgroesse.html'>Mesurer la taille de bague</a></li><li><a href='../info/pflege.html'>Entretien</a></li><li><a href='../info/geschenke.html'>Idées cadeaux</a></li><li><a href='../info/kontakt.html'>Contact</a></li><li><a href='../info/ueber.html'>À propos de Brillaure</a></li></ul></div><div><h2>Informations légales</h2><ul><li><a href='../recht/agb.html'>CGV</a></li><li><a href='../recht/versand-rueckgabe.html'>Livraison et retour</a></li><li><a href='../recht/datenschutz.html'>Protection des données</a></li><li><a href='../recht/impressum.html'>Mentions légales</a></li></ul></div><p class='sw-klein'>La moissanite est une pierre précieuse à part entière et non un diamant. Chez Brillaure, les diamants sont cultivés en laboratoire ; le rubis, l'émeraude et le saphir sont synthétiques. Les images des produits et des bijoux portés sont créées avec l'IA ou en rendu 3D et signalées comme telles. © Brillaure</p></div></div><!--/fuss-->
+<!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Brillaure</h2><p>Bijoux avec des pierres cultivées en laboratoire. Chaque pierre est nommée pour ce qu'elle est.</p></div><div><h2>Collection</h2><ul><li><a href='../verlobungsringe/'>Bagues de fiançailles</a></li><li><a href='../trauringe/'>Alliances</a></li><li><a href='../ringe/'>Bagues</a></li><li><a href='../ohrschmuck/'>Boucles d'oreilles</a></li><li><a href='../ketten/'>Colliers et pendentifs</a></li><li><a href='../armbaender/'>Bracelets</a></li><li><a href='../shop/index.html#s=moissanit'>Bijoux en moissanite</a></li><li><a href='../shop/index.html#s=diamant'>Bijoux en diamant de laboratoire</a></li><li><a href='../shop/index.html#s=farbstein'>Bijoux avec pierres de couleur</a></li><li><a href='../shop/index.html'>Toutes les pièces</a></li><li><a href='../konfigurator/index.html'>Créer votre propre pièce</a></li></ul></div><div><h2>Savoir</h2><ul><li><a href='../fr/info/steine.html'>Guide des pierres</a></li><li><a href='../fr/info/vergleich.html'>Comparer les pierres</a></li><li><a href='../fr/info/moissanit.html'>Moissanite</a></li><li><a href='../fr/info/labordiamant.html'>Diamant de laboratoire</a></li><li><a href='../fr/info/farbsteine.html'>Pierres de couleur</a></li><li><a href='../fr/info/metalle.html'>Métaux et plaquage or</a></li><li><a href='../fr/info/fassungen.html'>Sertissages</a></li></ul></div><div><h2>Aide</h2><ul><li><a href='../fr/info/fragen.html'>Questions et réponses</a></li><li><a href='../fr/info/ringgroesse.html'>Mesurer la taille de bague</a></li><li><a href='../fr/info/pflege.html'>Entretien</a></li><li><a href='../fr/info/geschenke.html'>Idées cadeaux</a></li><li><a href='../fr/info/kontakt.html'>Contact</a></li><li><a href='../fr/info/ueber.html'>À propos de Brillaure</a></li></ul></div><div><h2>Informations légales</h2><ul><li><a href='../recht/agb.html'>CGV</a></li><li><a href='../recht/versand-rueckgabe.html'>Livraison et retour</a></li><li><a href='../recht/datenschutz.html'>Protection des données</a></li><li><a href='../recht/impressum.html'>Mentions légales</a></li></ul></div><p class='sw-klein'>La moissanite est une pierre précieuse à part entière et non un diamant. Chez Brillaure, les diamants sont cultivés en laboratoire ; le rubis, l'émeraude et le saphir sont synthétiques. Les images des produits et des bijoux portés sont créées avec l'IA ou en rendu 3D et signalées comme telles. © Brillaure</p></div></div><!--/fuss-->
 <script src="daten.js"></script>
 <script src="produkte.js"></script>
 <script src="preise.js"></script>

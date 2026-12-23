@@ -16,9 +16,9 @@
   function tx(n) { if (n.nodeType === 3) { tn(n); return; } if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.nodeName)) return; ta(n); for (var c = n.firstChild; c; c = c.nextSibling) tx(c); }
   new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === "characterData") tn(m.target); else if (m.type === "attributes") ta(m.target); else for (var i = 0; i < m.addedNodes.length; i++) tx(m.addedNodes[i]); }); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
   document.addEventListener("DOMContentLoaded", function () { tx(document.body); });
-  var A = { IMG: ["src", "srcset"], SOURCE: ["srcset"], A: ["href"], use: ["href"], USE: ["href"] };
+  var A = { IMG: ["src", "srcset", "data-src"], SOURCE: ["srcset"], A: ["href"], use: ["href"], USE: ["href"] };
   function fix(v) { return v.replace(/(^|,\s*)\.\.\/(?!\.\.\/|fr)/g, "$1../../"); }
-  function el(e) { var l = A[e.nodeName]; if (!l) return; l.forEach(function (n) { var v = e.getAttribute(n); if (v && v.indexOf("../") === 0 || v && /,\s*\.\.\//.test(v)) { var w = fix(v); if (w !== v) e.setAttribute(n, w); } }); }
+  function el(e) { var l = A[e.nodeName]; if (!l) return; l.forEach(function (n) { var v = e.getAttribute(n); if (e.nodeName === "A" && v && /^\.\.\/(produkt|info)\//.test(v)) return; if (v && v.indexOf("../") === 0 || v && /,\s*\.\.\//.test(v)) { var w = fix(v); if (w !== v) e.setAttribute(n, w); } }); }
   function alle(n) { if (n.nodeType !== 1) return; el(n); var k = n.querySelectorAll ? n.querySelectorAll("img, source, a, use") : []; for (var i = 0; i < k.length; i++) el(k[i]); }
   new MutationObserver(function (ms) { ms.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) alle(m.addedNodes[i]); }); }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", function () { alle(document.documentElement); });

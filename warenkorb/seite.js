@@ -3,7 +3,8 @@
   "use strict";
   var K = window.SWICE_KORB, ziel = document.getElementById("liste");
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function chf(x) { return "CHF " + Math.round(x).toLocaleString("de-CH"); }
+  function chf(x) { return "CHF " + String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "’"); }
+  function uebersetze(t) { return window.SWICE_T ? t.split("\n").map(window.SWICE_T).join("\n") : t; }
   function text() {
     var l = K.lies(), s = K.summe();
     return "Brillaure – mein Warenkorb\n\n" + l.map(function (x) {
@@ -19,7 +20,7 @@
     }
     ziel.innerHTML = "<div class='korb'><div>" + l.map(function (x, i) {
       var adr = K.basis + x.link;
-      return "<article class='posten'><a class='b' href='" + esc(adr) + "' tabindex='-1' aria-hidden='true'>" + (x.bild ? "<img src='" + esc(K.basis + x.bild) + "' alt=''><span class='ki'>KI- oder 3D-Bild</span>" : "") + "</a><div>" +
+      return "<article class='posten'><a class='b' href='" + esc(adr) + "' tabindex='-1' aria-hidden='true'>" + (x.bild ? "<img src='" + esc(K.basis + x.bild) + "' alt=''><span class='ki'>" + (x.bildart === "3D-Bild" || x.bildart === "KI-Bild" ? x.bildart : "KI- oder 3D-Bild") + "</span>" : "") + "</a><div>" +
         "<h2><a href='" + esc(adr) + "'>" + esc(x.name) + "</a></h2><dl>" + x.zeilen.map(function (z) { return "<dt>" + esc(z[0]) + "</dt><dd>" + esc(z[1]) + "</dd>"; }).join("") + "</dl>" +
         "<div class='zeile'><span class='menge' role='group' aria-label='Menge: " + esc(x.name) + "'><button type='button' data-i='" + i + "' data-d='-1' aria-label='Eins weniger: " + esc(x.name) + "'" + (x.menge <= 1 ? " disabled" : "") + ">−</button><output aria-live='polite'>" + x.menge + "</output><button type='button' data-i='" + i + "' data-d='1' aria-label='Eins mehr: " + esc(x.name) + "'" + (x.menge >= 9 ? " disabled" : "") + ">+</button></span>" +
         "<button type='button' class='weg' data-weg='" + i + "' aria-label='Entfernen: " + esc(x.name) + "'>Entfernen</button><span class='pr'>" + (x.preis ? (x.ab ? "ab " : "") + chf(x.preis * x.menge) : "Preis auf Anfrage") + "</span></div></div></article>";
@@ -43,7 +44,7 @@
     else if (b.hasAttribute("data-weg")) { var w = +b.getAttribute("data-weg"), nm = K.lies()[w].name; K.entferne(w); var rest = K.lies().length; zeige(rest ? "[data-weg='" + Math.min(w, rest - 1) + "']" : ".leer a", nm + " entfernt." + (rest ? "" : " Dein Warenkorb ist leer.")); }
     else if (b.id === "kopieren") {
       var m = function (t) { document.getElementById("meldung").textContent = t; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text()).then(function () { m("Kopiert."); }, function () { m("Kopieren nicht möglich."); }); else m("Kopieren nicht möglich.");
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(uebersetze(text())).then(function () { m("Kopiert."); }, function () { m("Kopieren nicht möglich."); }); else m("Kopieren nicht möglich.");
     }
   });
   window.addEventListener("storage", function () { zeige(); });   // in einem anderen Tab geändert: immer neu zeichnen, sonst zeigen die Knöpfe auf falsche Stücke

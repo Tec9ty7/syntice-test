@@ -5,8 +5,32 @@
   var S = { art: "ohrstecker", metall: "silber925", stein: "moissanit", farbe: "farblos", form: "rund", fassung: "krappen4",
             karat: 1, mm: 3, laenge: 17, stein2: "", farbe2: "", ring: 54, gravur: "", text: "S" };
 
+  var EIGEN = false;   // Name/Buchstabe selbst eingegeben? Sonst gilt der Text aus produkte.js nur als Preisbeispiel und kommt nicht in den Warenkorb
   var PR = null;   // Produkt-Modus (#p=Nr): feste Auswahl aus produkte.js, nur die erlaubten Varianten sind wählbar
   function finde(liste, id) { for (var i = 0; i < liste.length; i++) if (String(liste[i].id) === String(id)) return liste[i]; return null; }
+  /* Name/Buchstabe: gefertigt werden nur A–Z und 0–9 (ein Buchstabe: nur A–Z). Nichts fällt still weg: Akzente werden sichtbar ohne Akzent gezeigt, alles andere sperrt mit Meldung. */
+  var ROH = "";   // genau das, was eingegeben wurde
+  var LG = (/^(en|fr)/.exec(document.documentElement.lang) || ["de"])[0];
+  var HINWEIS = {
+    de: { akzent: "Akzente werden ohne Akzent gefertigt: «{roh}» wird als «{x}» gefertigt.", fremd: "Nicht möglich: {z}. Erlaubt sind nur die Buchstaben A–Z und die Ziffern 0–9.", fremd1: "Nicht möglich: {z}. Erlaubt sind nur die Buchstaben A–Z.", lang: "Zu lang: höchstens {n} Zeichen.", lang1: "Nur ein Buchstabe (A–Z) ist möglich.", leer: "Leerzeichen" },
+    en: { akzent: "Only A–Z and 0–9 are possible, accents are not made: “{roh}” will be made as “{x}”.", fremd: "Not possible: {z}. Only the letters A–Z and the digits 0–9 are allowed.", fremd1: "Not possible: {z}. Only the letters A–Z are allowed.", lang: "Too long: {n} characters at most.", lang1: "Only one letter (A–Z) is possible.", leer: "space" },
+    fr: { akzent: "Seuls les caractères A–Z et 0–9 sont possibles, sans accents : « {roh} » sera réalisé « {x} ».", fremd: "Impossible : {z}. Seules les lettres A–Z et les chiffres 0–9 sont admis.", fremd1: "Impossible : {z}. Seules les lettres A–Z sont admises.", lang: "Trop long : {n} caractères au maximum.", lang1: "Une seule lettre (A–Z) est possible.", leer: "espace" }
+  };
+  function pruefText(eingabe) {
+    var max = textMax(), W = HINWEIS[LG], roh = String(eingabe).normalize("NFC").trim(), erlaubt = max === 1 ? /^[A-Z]+$/ : /^[A-Z0-9]+$/, x = "", fremd = [], geaendert = false;
+    Array.from(roh).forEach(function (z) {
+      var g = z.toUpperCase(), b = g.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (erlaubt.test(b)) { x += b; if (b !== g || z === "ß") geaendert = true; return; }
+      var n = /\s/.test(z) ? W.leer : "«" + z + "»"; if (fremd.indexOf(n) < 0) fremd.push(n);
+    });
+    var fehler = fremd.length ? (max === 1 ? W.fremd1 : W.fremd).replace("{z}", function () { return fremd.join(", "); }) : x.length > max ? (max === 1 ? W.lang1 : W.lang.replace("{n}", max)) : "";
+    return { text: x, fehler: fehler, hinweis: fehler || (geaendert ? W.akzent.replace("{roh}", function () { return roh; }).replace("{x}", x) : "") };
+  }
+  function textHinweis(t, fehl) {   // direkt unter dem Feld; Fehler rot
+    var h = document.getElementById("text-hinweis"), f = document.getElementById("text"); if (!h) return;
+    h.textContent = t; h.hidden = !t; h.className = "text-hinweis" + (fehl ? " fehl" : "");
+    if (fehl) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function zahl(n) { return String(n).replace(".", ","); }
 
@@ -95,7 +119,7 @@
   // Richtpreis für jede Auswahl aus preise.js: auf Produktseiten aus der Preistabelle, sonst auf Anfrage
   function preis() {
     PREIS_AB = false;
-    if (PR) { var r = window.SWICE_PREIS.produkt(PR, S, OPT, D); PREIS_LISTE = r.gelistet; return r.chf; }
+    if (PR) { var r = window.SWICE_PREIS.produkt(PR, S, OPT, D); PREIS_LISTE = r.gelistet; PREIS_AB = !!PR.preisAb; return r.chf; }   // preisAb: Preis hängt an etwas, das nicht wählbar ist (Gesamtgewicht)
     PREIS_LISTE = false;
     return window.SWICE_PREIS.rund(window.SWICE_PREIS.modell(S, D));
   }
@@ -164,7 +188,7 @@
     } else if (a.masse === "reif") {
       z.push(["Innendurchmesser", zahl(S.mm) + " mm"], ["Steine", (S.art === "creole" ? "2 × " : "") + "ca. " + anzahlSteine() + " runde Steine, je ca. " + zahl(2 * a.reif.stein) + " mm"]);
     } else if (istRaster()) {
-      if (S.fassung === "buchstabe") z.push(["Text", S.text]);
+      if (S.fassung === "buchstabe") z.push(["Text", PR && !EIGEN ? "z. B. " + S.text : S.text]);
       z.push(["Steine", rasterZellen().length + " runde Steine, je ca. 3,8 mm"]);
     } else if (S.art === "ring" && (S.fassung === "eternity" || S.fassung === "pave3")) {
       z.push(["Steine", S.fassung === "pave3" ? "rund, je ca. 1,7 mm, drei Reihen rundum" : "je ca. " + zahl((mmAusKarat(S.karat) / 2).toFixed(1)) + " mm, rundum"], ["Ringgrösse", String(S.ring)]);
@@ -184,7 +208,7 @@
       var nm = PR.namen || {};
       z.forEach(function (x) {
         if (x[0] === "Länge" && nm.laenge && nm.laenge[S.laenge]) x[1] = nm.laenge[S.laenge];
-        if (x[0] === "Grösse" && nm.karat && nm.karat[S.karat]) x[1] = (S.art === "ohrstecker" ? "2 × " : "") + nm.karat[S.karat];
+        if (x[0] === "Grösse" && nm.karat && nm.karat[S.karat]) x[1] = (S.art === "ohrstecker" ? "2 × " : "") + (S.stein === "moissanit" ? nm.karat[S.karat].replace(/ ct\b/, " ct Diamantgrösse") : nm.karat[S.karat]);
       });
     }
     if (PR && PR.optionen) {
@@ -195,7 +219,7 @@
   }
   // Produktseite «Daten zum Stück»: nur Zeilen aus zeilen() (also nur Angaben aus produkte.js, ohne «unbekannt»); Steinnamen wie in daten.js (anzeige).
   // Farbe/Reinheit erscheinen nur, wenn das Stück sie führt (Steinfarbe, Option «Reinheit»); nichts wird ergänzt oder geschätzt.
-  var DATEN = ["Stein", "Stein 1", "Stein 2 (abwechselnd)", "Form", "Grösse", "Steingewicht", "Steinbreite", "Gliedbreite", "Innendurchmesser", "Metall", "Länge", "Reinheit"];
+  var DATEN = ["Stein", "Stein 1", "Stein 2 (abwechselnd)", "Form", "Grösse", "Steingrösse", "Steingewicht", "Steinbreite", "Gliedbreite", "Innendurchmesser", "Metall", "Länge", "Reinheit"];
   function zeigeDaten() {
     var el = document.getElementById("daten"); if (!el || !PR) return;
     var z = zeilen().filter(function (x) { return DATEN.indexOf(x[0]) >= 0; }).sort(function (a, b) { return DATEN.indexOf(a[0]) - DATEN.indexOf(b[0]); }), ct = false;
@@ -207,7 +231,7 @@
     });
     if (PR.auswahl.art === "anhaenger" && !z.some(function (x) { return x[0] === "Länge"; })) { var km = /(\d+(?:,\d+)?(?: \+ \d+)? cm)/.exec(PR.text); if (km) z.push(["Kettenlänge", km[1]]); }
     el.innerHTML = "<dl>" + z.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl>" +
-      (ct ? "<p class='klein'>Bei Moissanit nennt «ct» die Grösse eines Diamanten dieses Gewichts, nicht das Gewicht des Steins.</p>" : "");
+      (ct ? "<p class='klein'>Bei Moissanit nennt «ct» die Grösse eines Diamanten gleichen Durchmessers, nicht das Gewicht des Steins.</p>" : "");
   }
   function zeigeZusammenfassung() {
     document.getElementById("zusammenfassung").innerHTML = zeilen().map(function (z) { return "<dt>" + esc(z[0]) + "</dt><dd>" + esc(z[1]) + "</dd>"; }).join("");
@@ -218,10 +242,15 @@
       document.getElementById("preis").innerHTML = "<strong>Preis auf Anfrage – Anfertigung nach Bestellung</strong><p class='zeile'>" + window.SWICE_KARTE.schliff(S.form, "../") + esc(steinName(S.stein, S.farbe) + " · " + finde(D.metalle, S.metall).name) + "</p><p class='klein'>Preis und Lieferzeit stehen im Angebot. <a href='../info/einzelanfertigung.html'>So läuft eine Einzelanfertigung</a></p>";
       return;
     }
-    var kl = document.getElementById("klebe-preis"); if (kl) kl.textContent = p ? (PREIS_AB ? "ab " : "") + "CHF " + p.toLocaleString("de-CH") : "Preis auf Anfrage";
+    var kl = document.getElementById("klebe-preis"); if (kl) kl.textContent = p ? (PREIS_AB ? "ab " : "") + "CHF " + String(Math.round(p)).replace(/\B(?=(\d{3})+$)/g, "’") : "Preis auf Anfrage";
     document.getElementById("preis").innerHTML = p && PR
-      ? "<strong>" + (PREIS_AB ? "<small>ab</small> " : "") + "CHF " + p.toLocaleString("de-CH") + "</strong><p class='liefer'>Lieferzeit: steht in der Auftragsbestätigung. Viele Stücke werden erst nach der Bestellung gefertigt. <a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></p><p class='zeile'>" + window.SWICE_KARTE.schliff(S.form, "../") + esc(steinName(S.stein, S.farbe) + (S.stein2 ? " und " + steinName(S.stein2, S.farbe2) : "") + " · " + finde(D.metalle, S.metall).name) + "</p><p class='klein'>Richtpreis in CHF, zuzüglich Versand (CHF 7.–, ab CHF 100.– kostenlos), noch nicht verbindlich. Der verbindliche Preis steht in der Auftragsbestätigung.</p>"
+      ? "<strong>" + (PREIS_AB ? "<small>ab</small> " : "") + "CHF " + String(Math.round(p)).replace(/\B(?=(\d{3})+$)/g, "’") + "</strong> <span class='richt'>Richtpreis, noch nicht verbindlich, zuzüglich Versand</span>" + abHinweis(p) + "<p class='zeile'>" + window.SWICE_KARTE.schliff(S.form, "../") + "<span>" + esc(steinName(S.stein, S.farbe) + (S.stein2 ? " und " + steinName(S.stein2, S.farbe2) : "") + " · " + finde(D.metalle, S.metall).name) + "</span> <a class='zuversand' href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></p>"
       : "<strong>Preis auf Anfrage</strong>" + (PR ? "<p class='klein'>Du erhältst nach der Beratung einen Kostenvoranschlag.</p>" : "") + "";
+  }
+  // Karte zeigt «ab» über alle Ausführungen; kostet die gewählte mehr, steht der tiefste Preis auch auf der Produktseite (gleich wie produktseiten_bauen.js)
+  function abHinweis(p) {
+    window.SWICE_KARTE.bereite(PR);
+    return !PR.preisAb && PR._ab < p ? "<p class='klein'>Je nach Auswahl ab CHF " + String(Math.round(PR._ab)).replace(/\B(?=(\d{3})+$)/g, "’") + ".</p>" : "";
   }
   var FOTO = 0;   // Produktseite: gewähltes Bild der Galerie
   function klein(b) { return b.replace("/bilder/", "/bilder/klein/"); }   // 448 px breit, aus Recherche/kartenbilder_bauen.py
@@ -262,8 +291,8 @@
     }
   }
   function text() {
-    var p = preis();
-    return "Brillaure – meine Auswahl\n" + zeilen().map(function (z) { return z[0] + ": " + z[1]; }).join("\n") + "\n" + (p ? "Richtpreis: " + (PREIS_AB ? "ab " : "") + "CHF " + p + " (unverbindlich)" : "Preis: auf Anfrage");
+    var p = preis(), T = window.SWICE_T || function (x) { return x; };   // EN/FR-Vorschau: en.js / fr.js setzen den Übersetzer
+    return T("Brillaure – meine Auswahl") + "\n" + zeilen().map(function (z) { return T(z[0]) + ": " + T(z[1]); }).join("\n") + "\n" + (p ? T("Richtpreis") + ": " + (PREIS_AB ? T("ab") + " " : "") + "CHF " + String(Math.round(p)).replace(/\B(?=(\d{3})+$)/g, "’") + " (" + T("unverbindlich") + ")" : T("Preis: auf Anfrage"));
   }
 
   /* ---------- Optionen ---------- */
@@ -272,7 +301,7 @@
   function optWert(i) { var o = PR.optionen[i]; return o.werte[Math.min(o.werte.length - 1, Math.max(0, OPT[i] || 0))]; }
   var GROESSE_FINDEN = "<a class='groesse-finden' href='../info/ringgroesse.html'>Grösse finden</a>";   // Produktseite: Hilfe direkt am Ringgrössen-Feld
   function gruppe(titel, key, eintraege, zusatz, hinweis) {
-    if (PR && key === "ring" && eigen("ring")) return "";
+    if (PR && key === "ring" && (eigen("ring") || (PR.unbekannt || []).indexOf("Ringgrösse") >= 0)) return "";
     if (PR && (key === "art" || key === "fassung")) {   // Schmuckart und Fassung machen das Stück aus: nur, was der Hersteller dafür listet
       var erl = (PR.varianten || {})[key]; if (!erl || !erl.filter) return "";
       eintraege = eintraege.filter(function (e) { return erl.indexOf(e.id) >= 0; }); if (eintraege.length < 2) return "";
@@ -303,9 +332,9 @@
     if (!a.ohneForm && !istRaster()) h += gruppe("Form", "form", D.formen.map(function (f) { return { id: f.id, name: f.name, symbol: "<svg viewBox='-12 -12 24 24' aria-hidden='true'>" + stein(f.id, farbe(S.stein, S.farbe).hex, 10, true) + "</svg>" }; }));
     h += gruppe(a.masse === "glied" || a.masse === "reif" ? "Steinbesatz" : "Fassung", "fassung", a.fassungen.map(function (id) { return { id: id, name: D.fassungen[id].name }; }), "", D.fassungen[S.fassung].text);
     if (istRaster()) {
-      if (S.fassung === "buchstabe") h += "<fieldset><legend><label for='text'>" + (textMax() === 1 ? "Buchstabe" : "Buchstabe oder Name") + "</label><small>" + (textMax() === 1 ? "A–Z" : "A–Z und 0–9, max. " + textMax() + " Zeichen") + "</small></legend><input id='text' type='text' maxlength='" + textMax() + "' value=\"" + esc(S.text) + "\" autocomplete='off' autocapitalize='characters'></fieldset>";
+      if (S.fassung === "buchstabe") h += "<fieldset><legend><label for='text'>" + (textMax() === 1 ? "Buchstabe" : "Buchstabe oder Name") + "</label><small>" + (textMax() === 1 ? "A–Z" : "A–Z und 0–9, max. " + textMax() + " Zeichen") + "</small></legend><input id='text' type='text' value=\"" + esc(ROH || (PR ? "" : S.text)) + "\" placeholder=\"" + esc(PR ? "z. B. " + PR.auswahl.text : "") + "\" autocomplete='off' autocapitalize='characters'><p id='text-hinweis' role='status' hidden></p></fieldset>";
     } else if (a.masse === "karat") {
-      h += gruppe("Steingrösse", "karat", D.karat.map(function (k) { return { id: k, name: zahl(k) + " ct" }; }), (S.art === "ohrstecker" ? "pro Stein" : "") + (S.stein === "moissanit" ? (S.art === "ohrstecker" ? " · " : "") + "Moissanit: so gross wie ein Diamant dieses Gewichts" : ""));
+      h += gruppe("Steingrösse", "karat", D.karat.map(function (k) { return { id: k, name: zahl(k) + " ct" }; }), (S.art === "ohrstecker" ? "pro Stein" : "") + (S.stein === "moissanit" && !PR ? (S.art === "ohrstecker" ? " · " : "") + "Moissanit: so gross wie ein Diamant dieses Gewichts" : ""));
       if (S.art === "ring") {
         h += gruppe("Ringgrösse", "ring", D.ringgroessen.map(function (k) { return { id: k, name: String(k) }; }), "Innenumfang in mm");
         if (!PR || (PR.varianten || {}).gravur) h += "<fieldset><legend><label for='gravur'>Gravur</label><small>freiwillig, max. " + D.gravurMax + " Zeichen</small></legend><input id='gravur' type='text' maxlength='" + D.gravurMax + "' value=\"" + esc(S.gravur) + "\" autocomplete='off'></fieldset>";
@@ -324,12 +353,13 @@
     if (PR) {
       (PR.optionen || []).forEach(function (o, i) {
         h += "<fieldset><legend>" + esc(o.titel) + (o.zusatz ? "<small>" + esc(o.zusatz) + "</small>" : "") + (o.art === "ring" ? GROESSE_FINDEN : "") + "</legend><div class='chips'>";
-        o.werte.forEach(function (w, j) { h += "<button type='button' class='chip' data-o='" + i + "' data-w='" + j + "' aria-pressed='" + ((OPT[i] || 0) === j) + "'>" + esc(w.n).replace(/ \(((?:US|HK|Ø) [^()]*)\)$/, " <small>$1</small>") + "</button>"; });
+        o.werte.forEach(function (w, j) { h += "<button type='button' class='chip' data-o='" + i + "' data-w='" + j + "' aria-pressed='" + ((OPT[i] || 0) === j) + "'>" + esc(w.n).replace(/ \(((?:US|HK|Ø) [^()]*)\)$/, " <small>($1)</small>") + "</button>"; });
         h += "</div></fieldset>";
       });
       if (PR.hinweis) h += "<p class='hinweis'>" + esc(PR.hinweis) + "</p>";
     }
     document.getElementById("optionen").innerHTML = h;
+    if (ROH && S.fassung === "buchstabe") { var pt = pruefText(ROH); textHinweis(pt.hinweis, !!pt.fehler); }
   }
 
   window.addEventListener("hashchange", function () { if (/[#&]p=\d/.test(location.hash)) location.reload(); });   // kopierter Link in derselben Seite geöffnet
@@ -342,7 +372,7 @@
     var om = location.hash.match(/[#&]o=([\d.]+)/); if (PR && om) OPT = om[1].split(".").map(Number);
     if (PR) (PR.optionen || []).forEach(function (o, i) { var w = optWert(i); if (w.setzt) Object.keys(w.setzt).forEach(function (k) { S[k] = w.setzt[k]; }); });
     location.hash.replace(/^#/, "").split("&").forEach(function (teil) {
-      var i = teil.indexOf("="); if (i < 1) return; if (teil.slice(0, i) === "n") { S.text = teil.slice(2).toUpperCase(); return; }   // Buchstabe/Name: nur im Warenkorb-Link, nie in kopierten Links
+      var i = teil.indexOf("="); if (i < 1) return; if (teil.slice(0, i) === "n") { S.text = teil.slice(2).toUpperCase(); EIGEN = !!S.text; ROH = S.text; return; }   // Buchstabe/Name: nur im Warenkorb-Link, nie in kopierten Links
       var k = KURZ[teil.slice(0, i)]; if (!k) return;
       var v; try { v = decodeURIComponent(teil.slice(i + 1)); } catch (x) { return; } S[k] = typeof S[k] === "number" ? parseFloat(v) : v;
     });
@@ -375,7 +405,9 @@
   });
   document.getElementById("optionen").addEventListener("input", function (e) {
     if (e.target.id === "text") {   // Anhänger-Text: 3D-Modell neu bauen, Eingabefeld behält den Fokus
-      S.text = e.target.value.toUpperCase().replace(textMax() === 1 ? /[^A-Z]/g : /[^A-Z0-9]/g, "").slice(0, textMax()) || "S"; zeichne(); zeigeZusammenfassung();
+      ROH = e.target.value; var pt = pruefText(ROH);
+      EIGEN = !pt.fehler && !!pt.text; S.text = EIGEN ? pt.text : (PR ? PR.auswahl.text : "S"); textHinweis(pt.hinweis, !!pt.fehler); document.getElementById("meldung").textContent = "";
+      zeichne(); zeigeZusammenfassung();
       document.dispatchEvent(new CustomEvent("swice")); return;
     }
     if (e.target.id !== "gravur") return;
@@ -397,8 +429,14 @@
   // Warenkorb (gemein/swice.js): Stück mit der gewählten Variante ablegen; der Link führt zurück zu genau dieser Auswahl
   document.getElementById("korb").addEventListener("click", function () {
     var K = window.SWICE_KORB, m = document.getElementById("meldung"); if (!K || !PR || PR.aufBestellung) return;
+    if (S.fassung === "buchstabe" && !EIGEN) {   // ohne eigene Eingabe nichts in den Warenkorb
+      var feld = document.getElementById("text"), pt = pruefText(ROH); m.textContent = "";
+      textHinweis(pt.fehler || (textMax() === 1 ? "Bitte gib zuerst einen Buchstaben ein." : "Bitte gib zuerst einen Namen ein."), true);
+      if (feld) feld.focus();
+      return;
+    }
     var p = preis(), gb = produktBilder();
-    var ok = K.lege({ nr: PR.nr, name: PR.name, link: K.pfad(location.pathname) + "#" + hash() + (S.fassung === "buchstabe" ? "&n=" + S.text : ""), zeilen: zeilen().slice(1), preis: p, ab: PREIS_AB, bild: gb.length ? K.pfad(gb[0][0]) : "" });
+    var ok = K.lege({ nr: PR.nr, name: PR.name, link: K.pfad(location.pathname) + "#" + hash() + (S.fassung === "buchstabe" ? "&n=" + S.text : ""), zeilen: zeilen().slice(1), preis: p, ab: PREIS_AB, bild: gb.length ? K.pfad(gb[0][0]) : "", bildart: PR.render ? "3D-Bild" : "KI-Bild" });
     m.innerHTML = ok ? "Im Warenkorb. <a href='../warenkorb/index.html'>Warenkorb ansehen</a>" : "Der Warenkorb lässt sich in diesem Browser nicht speichern.";
   });
   document.getElementById("ablauf").textContent = "Ablauf: " + D.ablauf;
@@ -421,17 +459,18 @@
     document.querySelector(".lead").textContent = PR.text;
     var hin = [];
     if (PR.ki) hin.push("Die 3D-Ansicht ist mit KI aus einem Bild erzeugt und kann vom gelieferten Stück abweichen.");
-    else if (PR.modell === "aehnlich") hin.push("Das 3D-Modell zeigt Form und Grösse vereinfacht; Details des Stücks weichen ab.");
-    if (PR.modell === "fehlt") hin.push("Für dieses Stück gibt es noch kein 3D-Modell.");
+    else if (PR.modell === "aehnlich") hin.push("Die 3D-Ansicht zeigt Form und Grösse vereinfacht; Einzelheiten des Stücks weichen ab.");
+    if (PR.modell === "fehlt") hin.push("Für dieses Stück gibt es noch keine 3D-Ansicht.");
     var kat = { ring: ["ringe", "Ringe"], ohrstecker: ["ohrschmuck", "Ohrschmuck"], creole: ["ohrschmuck", "Ohrschmuck"], tenniskette: ["ketten", "Ketten und Anhänger"], cubankette: ["ketten", "Ketten und Anhänger"], anhaenger: ["ketten", "Ketten und Anhänger"] }[PR.auswahl.art] || ["armbaender", "Armbänder"];
     document.getElementById("pinfo").innerHTML = "<a href='../shop/index.html'>Kollektion</a> / <a href='../" + kat[0] + "/'>" + kat[1] + "</a>";
     if (PR.zert) document.querySelector(".lead").textContent += " " + PR.zert + ".";
     if (hin.length) { var mn = document.createElement("p"); mn.className = "bildnote modellnote"; mn.textContent = hin.join(" "); document.querySelector(".drei-rahmen").appendChild(mn); }   // erscheint mit dem Modell, nicht zwischen Titel und Preis
     document.getElementById("optionen").setAttribute("aria-label", "Varianten");
     // Kaufbereich: Preis – Varianten – Warenkorb – Vertrauen – aufklappbare Einzelheiten (alles in der rechten Spalte)
-    var form = document.getElementById("optionen"), karte = document.querySelector("section.karte"), rechts = document.createElement("div"); rechts.className = "rechts";
-    form.parentNode.insertBefore(rechts, form);
-    var kt = document.createElement("div"); kt.className = "kopfteil"; ["#pinfo", "h1", ".lead", ".lang"].forEach(function (s) { var x = document.querySelector("[role=main] > " + s); if (x) kt.appendChild(x); }); rechts.appendChild(kt);   // Titel in den Kaufbereich, wie in grossen Shops
+    // erzeugte Produktseiten bringen .rechts mit .kopfteil und #preis schon fest mit (Gerüst aus produktseiten_bauen.js, kein Layoutsprung); sonst hier anlegen
+    var form = document.getElementById("optionen"), karte = document.querySelector("section.karte"), rechts = form.parentNode.querySelector(".rechts");
+    if (!rechts) { rechts = document.createElement("div"); rechts.className = "rechts"; form.parentNode.insertBefore(rechts, form); }
+    var kt = rechts.querySelector(".kopfteil") || document.createElement("div"); kt.className = "kopfteil"; ["#pinfo", "h1", ".lead", ".lang"].forEach(function (s) { var x = document.querySelector("[role=main] > " + s); if (x) kt.appendChild(x); }); rechts.appendChild(kt);   // Titel in den Kaufbereich, wie in grossen Shops
     var kn = karte.querySelector(".knoepfe"), neben = document.createElement("div"); neben.className = "neben";
     [["kopieren", "Auswahl als Text kopieren"], ["link", "Link zu dieser Auswahl kopieren"]].forEach(function (e) { var b = document.getElementById(e[0]); b.className = "sw-link"; b.textContent = e[1]; neben.appendChild(b); });
     var mk = document.createElement("button"); mk.type = "button"; mk.className = "merk wort"; mk.setAttribute("data-merk", PR.nr); mk.innerHTML = "<svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg> Merken"; neben.insertBefore(mk, neben.firstChild);
@@ -440,7 +479,7 @@
     var st0 = PR.auswahl.stein, stLink = { diamant: "labordiamant.html", rubin: "farbsteine.html", smaragd: "farbsteine.html", saphir: "farbsteine.html" }[st0] || "moissanit.html";
     var silber = [PR.auswahl.metall].concat((PR.varianten || {}).metall || []).some(function (m) { return /^silber925$/.test(m); });
     vt.innerHTML = "<li><span>" + ({ diamant: "Laborgezüchteter Diamant", rubin: "Synthetischer Rubin", smaragd: "Synthetischer Smaragd", saphir: "Synthetischer Saphir" }[st0] || "Moissanit, kein Diamant") + ". <a href='../info/" + stLink + "'>Mehr zum Stein</a></span></li>" +
-      "<li><span>" + (silber ? "925er Silber. " : "Metalle erklärt. ") + "<a href='../info/metalle.html'>Metalle und Vergoldung</a></span></li>" +
+      "<li><span>" + "<b>" + esc((silber ? "925er Silber" : finde(D.metalle, PR.auswahl.metall).name)) + ".</b> " + "<a href='../info/metalle.html'>Metalle und Vergoldung</a></span></li>" +
       "<li><span>Lieferung in die Schweiz und nach Liechtenstein. <a href='../recht/versand-rueckgabe.html'>Mehr</a></span></li>" +
       (PR.auswahl.art === "ring" ? "<li><span>Unsicher bei der Grösse? <a href='../info/ringgroesse.html'>Ringgrösse messen</a></span></li>" : "<li><span>Fragen zum Stück? <a href='../info/pflege.html'>Pflege</a> · <a href='../info/fragen.html'>Fragen</a></span></li>");
     function klapp(titel, inhalt, offen) { var d = document.createElement("details"); d.className = "mehr"; if (offen) d.open = true; var s = document.createElement("summary"); s.textContent = titel; var w = document.createElement("div"); w.appendChild(inhalt); d.appendChild(s); d.appendChild(w); return d; }
@@ -453,14 +492,13 @@
     var ehStein = { moissanit: "Moissanit", diamant: "Laborgezüchteter Diamant", rubin: "Synthetischer Rubin", saphir: "Synthetischer Saphir", smaragd: "Synthetischer Smaragd" }[PR.auswahl.stein] || "Synthetischer Stein";
     var ehFarbig = [PR.auswahl.farbe].concat((PR.varianten || {}).farbe || []).some(function (f) { return f && f !== "farblos"; }), ehGold = ehM.some(function (m) { return /vergoldet/.test(m); });
     eh.innerHTML = "<h2>Was wir belegen können – und was nicht</h2>" +
-      "<p class='ehrlich-k'>Angaben des Lieferanten (noch nicht von uns geprüft)</p><ul>" +
+      "<p class='ehrlich-k'>Vom Lieferanten angegeben, von uns noch nicht geprüft</p><ul>" +
       "<li><b>Steinart:</b> " + esc(ehStein) + ".</li>" +
       (ehN.length ? "<li><b>Metall:</b> " + esc(ehN.join("; ")) + ".</li>" : "") + "</ul>" +
-      "<p class='ehrlich-k'>Noch nicht belegt</p><ul>" +
-      "<li>Das Bild ist ein " + (PR.render ? "3D-Bild" : "KI-Bild") + ", kein Foto des echten Stücks.</li>" +
+      "<p class='ehrlich-k'>Noch nicht belegt</p><ul>" +   // keine Zusage zur Prüfung vor dem Verkauf, solange sie nicht abgedeckt ist (Recht/Notiz_Nickel_Kennzeichnung_2026-12-22.docx: Stempel ist Einfuhrpflicht, Ablauf noch offen)
+      "<li>Edelmetall-Stempel (Feingehalt und eigene Verantwortlichkeitsmarke, noch nicht eingetragen)" + (ehGold ? " und Schichtdicke der Vergoldung" : "") + ".</li>" +
       (ehFarbig && PR.auswahl.stein === "moissanit" ? "<li>Farbe: Ob sie durchgefärbt oder beschichtet ist, ist noch nicht belegt.</li>" : "") +
-      "<li>Edelmetall-Stempel" + (ehGold ? " und Schichtdicke der Vergoldung" : "") + " prüfen wir vor dem Verkauf.</li>" +
-      "<li>" + (PR.zert ? "Zertifikat: Der Lieferant nennt einen IGI-Bericht; wir haben ihn noch nicht geprüft." : "Kein Zertifikat (z. B. GIA oder IGI).") + "</li></ul>";
+      (PR.zert ? "<li>Zertifikat: Der Lieferant nennt einen IGI-Bericht; wir haben ihn noch nicht geprüft.</li></ul>" : "</ul><p>Zertifikat: keines.</p>");   // Bildhinweis steht unter dem Bild (Prüfung 2, Befund 6)
     if (PR.aufBestellung) eh.innerHTML = "<h2>Was wir belegen können – und was nicht</h2><p class='ehrlich-k'>Entwurf für eine Anfertigung nach Bestellung</p><ul>" +   // Einzelanfertigung: noch kein Lieferant und kein Stein gewählt
       "<li><b>Steinart:</b> " + esc(ehStein) + ", nie Moissanit.</li><li>Das Bild ist ein 3D-Bild, kein Foto. Stein, Farbintensität, Masse und Metall legt das Angebot fest.</li>" +
       "<li>Zum Mittelstein gibt es vor der Lieferung einen IGI-Bericht; die Farbangabe steht dort.</li><li>Edelmetall-Stempel prüfen wir vor der Lieferung.</li></ul>";
@@ -487,7 +525,7 @@
       [/tennis/i.test(bgT), "Tennis", "Eine durchgehende Reihe einzeln gefasster Steine."],
       [/cuban/i.test(bgT), "Cuban", "Kette aus flachen, eng ineinandergreifenden Gliedern."],
       [/creole/i.test(bgT), "Creole", "Ohrring in Form eines Rings."],
-      [(function () { try { return zeilen().some(function (x) { return x[0] === "Grösse" && / ct/.test(x[1]); }); } catch (e) { return !!bgK; } })(), "ct (Karat beim Stein)", bgS === "moissanit" ? "Gewicht eines Steins, 1 ct = 0,2 g. Bei Moissanit nennt es die Grösse eines Diamanten dieses Gewichts." : "Gewicht eines Steins, 1 ct = 0,2 g."]
+      [bgS !== "moissanit" && (function () { try { return zeilen().some(function (x) { return x[0] === "Grösse" && / ct/.test(x[1]); }); } catch (e) { return !!bgK; } })(), "ct (Karat beim Stein)", "Gewicht eines Steins, 1 ct = 0,2 g."]
     ].filter(function (b) { return b[0]; });
     mat.innerHTML = "<p>" + (STEINTEXT[PR.auswahl.stein] || STEINTEXT.moissanit) + "</p>" +
       (BEGRIFFE.length ? "<div class='begriffe'><dl>" + BEGRIFFE.map(function (b) { return "<dt>" + esc(b[1]) + "</dt><dd>" + esc(b[2]) + "</dd>"; }).join("") + "</dl></div>" : "") +
@@ -496,28 +534,31 @@
     // Metall und Pflege: nur die angebotenen Metalle; keine Schichtdicke (nicht belegt), keine Aussagen zu Nickel oder Allergie
     var pfl = document.createElement("div");
     pfl.innerHTML = (hat(/^silber925$/) ? "<p><b>925er Silber:</b> Sterlingsilber. Kann mit der Zeit dunkel anlaufen; ein Silberputztuch entfernt das.</p>" : "") +
-      (hat(/vergoldet/) ? "<p><b>Vergoldetes Silber:</b> 925er Silber mit einer Goldschicht. Die Schichtdicke klären wir mit dem Lieferanten und nennen sie vor der Bestellung; die Schicht nutzt sich je nach Tragen ab.</p>" : "") +
-      (hat(/platiniert/) ? "<p><b>Platiniertes Silber:</b> 925er Silber mit einer Platinschicht. Die Schichtdicke klären wir mit dem Lieferanten und nennen sie vor der Bestellung.</p>" : "") +
-      (hat(/gold\d+$/) ? "<p><b>Massives Gold:</b> Die Karat-Zahl nennt den Goldanteil (9K = 375, 10K = 417, 14K = 585, 18K = 750 von 1000). Läuft kaum an; bei Weissgold kann die Rhodinierung mit der Zeit nachlassen.</p>" : "") +
+      (hat(/^(rose)?vergoldet925$/) ? "<p><b>Vergoldetes Silber (Vermeil):</b> 925er Silber mit einer Goldschicht. Die Schichtdicke bestätigen wir dir schriftlich vor der Bestellung; die Schicht nutzt sich je nach Tragen ab.</p>" : "") +
+      (hat(/^weissvergoldet925$/) ? "<p><b>Weiss beschichtetes Silber:</b> 925er Silber mit einer weissen Edelmetallschicht. Die Schichtdicke klären wir mit dem Lieferanten und nennen sie vor der Bestellung; die Schicht nutzt sich je nach Tragen ab.</p>" : "") +
+      (hat(/platiniert/) ? "<p><b>Platiniertes Silber:</b> 925er Silber mit einer Platinschicht. Die Schichtdicke klären wir mit dem Lieferanten und nennen sie vor der Bestellung; die Schicht nutzt sich je nach Tragen ab.</p>" : "") +
+      (hat(/gold\d+$/) ? "<p><b>Massives Gold:</b> Die Karat-Zahl nennt den Goldanteil (9K = 375, 14K = 585, 18K = 750 von 1000). Läuft kaum an; bei Weissgold kann die Rhodinierung mit der Zeit nachlassen.</p>" : "") +
       (hat(/^platin$/) ? "<p><b>Platin:</b> weiss, schwer und sehr beständig.</p>" : "") +
       "<ul><li>" + (PR.auswahl.stein === "smaragd" ? "Mit lauwarmem Wasser und einem weichen Tuch reinigen. Smaragd nicht erhitzen und nicht ins Ultraschallbad geben." : /Perlen/.test(PR.name) ? "Mit einem feuchten, weichen Tuch abwischen. Perlen nicht einweichen und von Parfüm fernhalten." : farbig && PR.auswahl.stein === "moissanit" ? "Mit lauwarmem Wasser und einem weichen Tuch reinigen. Bei farbigen Steinen ist noch nicht belegt, ob die Farbe durchgefärbt oder beschichtet ist; darum nicht schrubben." : "Mit lauwarmem Wasser, etwas mildem Spülmittel und einer weichen Bürste reinigen.") + "</li><li>Vor Sport, Putzen, Baden und Schlafen ablegen.</li><li>" + (hat(/vergoldet|platiniert/) ? "Vergoldete Stücke nicht polieren und von Parfüm und Creme fernhalten." : "Einzeln und trocken aufbewahren, damit nichts verkratzt.") + "</li></ul>" +
       "<p><a href='../info/metalle.html'>Metalle und Vergoldung</a> · <a href='../info/pflege.html'>Alle Pflegehinweise</a></p>";
     rechts.appendChild(klapp("Metall und Pflege", pfl));
-    // nur was feststeht (Entscheid Dillon 22.12.2026: Versand CHF 7.–, kostenlos ab CHF 100.–; Rückgabe 14 Tage); Lieferzeit ist offen und steht deshalb nicht hier
+    // nur was feststeht (Entscheid Dillon 22.12.2026: Versand CHF 7.–, kostenlos ab CHF 100.–; Rückgabe 14 Tage); Lieferzeit: gleicher Wortlaut wie auf den Infoseiten und in der Kasse
     var vs = document.createElement("div");
-    vs.innerHTML = "<ul><li>Lieferung in die Schweiz und nach Liechtenstein.</li><li>Viele Stücke werden erst nach der Bestellung gefertigt. Die Lieferzeit steht in der Auftragsbestätigung.</li><li>Versand CHF 7.–, kostenlos ab CHF 100.–.</li><li>Rückgaberecht von 14 Tagen ab Zustellung.</li></ul><p><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe im Einzelnen</a></p>";
-    rechts.appendChild(klapp("Versand und Rückgabe", vs));
+    vs.innerHTML = "<ul><li>Lieferung in die Schweiz und nach Liechtenstein.</li><li>Viele Stücke werden erst nach der Bestellung gefertigt. Die Lieferzeit hängt vom Stück ab. Brauchst du es zu einem bestimmten Datum, frag uns vor der Bestellung.</li><li>Versand CHF 7.–, kostenlos ab CHF 100.–.</li><li>Rückgaberecht von 14 Tagen ab Zustellung.</li><li>Richtpreis in CHF, noch nicht verbindlich. Der verbindliche Preis steht in der Auftragsbestätigung.</li></ul><p><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe im Einzelnen</a></p>";
+    var vk = klapp("Versand und Rückgabe", vs); vk.id = "versand"; rechts.appendChild(vk);
+    // Link «Versand und Rückgabe» unter dem Preis: öffnet diese Klappe (ohne Skript führt er auf die Rechtsseite)
+    document.getElementById("preis").addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a.zuversand"); if (!a) return; e.preventDefault(); vk.open = true; vk.scrollIntoView({ block: "start", behavior: "smooth" }); });
     var abl = document.getElementById("ablauf"); abl.className = ""; abl.style.margin = "0"; rechts.appendChild(klapp("So läuft die Bestellung", abl));
     karte.remove();
     // Handy: Preis und Warenkorb-Knopf kleben unten, solange der grosse Knopf nicht im Bild ist
-    var klebe = document.createElement("div"); klebe.className = "klebe"; klebe.id = "klebe";
+    var klebe = document.createElement("div"); klebe.className = "klebe weg"; klebe.id = "klebe";
     klebe.innerHTML = "<b class='klebe-name'>" + esc(PR.name) + "</b><span id='klebe-preis'></span><button class='btn' type='button'>In den Warenkorb</button>"; document.body.appendChild(klebe);
     if (PR.aufBestellung) klebe.style.display = "none";   // Einzelanfertigung: kein Warenkorb
-    klebe.querySelector("button").addEventListener("click", function () { document.getElementById("korb").click(); document.getElementById("meldung").scrollIntoView({ block: "center" }); });
-    if (window.IntersectionObserver) {   // Leiste weg, solange der grosse Knopf oder das 3D-Modell im Bild ist (sie würde es verdecken)
-      var sicht = {}, io = new IntersectionObserver(function (e) { e.forEach(function (x) { sicht[x.target.id] = x.target.id === "drei" ? x.intersectionRatio >= 0.5 && x.boundingClientRect.height > 150 : x.isIntersecting; }); klebe.classList.toggle("weg", !!(sicht.korb || sicht.drei)); }, { threshold: [0, 0.01, 0.5] });
-      io.observe(document.getElementById("korb")); if (document.getElementById("drei")) io.observe(document.getElementById("drei"));
-    }
+    klebe.querySelector("button").addEventListener("click", function () { document.getElementById("korb").click(); (document.querySelector("#text[aria-invalid=true]") || document.getElementById("meldung")).scrollIntoView({ block: "center" }); });
+    if (window.IntersectionObserver) {   // Leiste weg, solange das Hauptbild mit Kennzeichnung, der grosse Knopf oder das 3D-Modell im Bild ist (sie würde es verdecken)
+      var sicht = {}, io = new IntersectionObserver(function (e) { e.forEach(function (x) { sicht[x.target.id] = x.target.id === "drei" ? x.intersectionRatio >= 0.5 && x.boundingClientRect.height > 150 : x.isIntersecting; }); klebe.classList.toggle("weg", !!(sicht.foto || sicht.korb || sicht.drei)); }, { threshold: [0, 0.01, 0.5] });
+      io.observe(document.getElementById("korb")); io.observe(document.getElementById("foto")); if (document.getElementById("drei")) io.observe(document.getElementById("drei"));
+    } else klebe.classList.remove("weg");
     if (PR.bestaetigt && PR.muster) {   // Zusagen für die gelistete Ausführung; erst zeigen, wenn das Muster geprüft ist (Feld muster in produkte.js)
       var dia = PR.auswahl.stein === "diamant", gold = /gold\d+$/.test(PR.auswahl.metall);
       var pk = ["Stein wie angegeben: " + ({ diamant: "laborgezüchteter Diamant", rubin: "synthetischer Rubin", smaragd: "synthetischer Smaragd", saphir: "synthetischer Saphir" }[PR.auswahl.stein] || "Moissanit") + ", kein Zirkonia, kein Glas",

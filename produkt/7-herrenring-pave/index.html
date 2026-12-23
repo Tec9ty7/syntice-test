@@ -10,9 +10,13 @@
 <meta name="description" content="Herrenring Pavé mit rundem Moissanit im eckigen Kopf, kleine Steine an den Schultern, 925er Silber, in 1 oder 2 ct. Ab CHF 139 (Richtpreis).">
 <link rel="canonical" href="https://brillaure.ch/produkt/7-herrenring-pave/">
 <meta property="og:type" content="product"><meta property="og:title" content="Herrenring Pavé mit Moissanit, 925er Silber – Brillaure"><meta property="og:description" content="Herrenring Pavé mit rundem Moissanit im eckigen Kopf, kleine Steine an den Schultern, 925er Silber, in 1 oder 2 ct. Ab CHF 139 (Richtpreis)."><meta property="og:url" content="https://brillaure.ch/produkt/7-herrenring-pave/"><meta property="og:image" content="https://brillaure.ch/shop/bilder/p7.webp">
+<link rel="alternate" hreflang="de-CH" href="https://brillaure.ch/produkt/7-herrenring-pave/">
+<link rel="alternate" hreflang="fr" href="https://brillaure.ch/fr/produkt/7-herrenring-pave/">
+<link rel="alternate" hreflang="en" href="https://brillaure.ch/en/produkt/7-herrenring-pave/">
+<link rel="alternate" hreflang="x-default" href="https://brillaure.ch/produkt/7-herrenring-pave/">
 <link rel="preload" as="image" href="../../shop/bilder/p7.webp">
 <base href="../../konfigurator/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Herrenring Pavé","description":"Der Herrenring aus 925er Silber hat einen eckigen Kopf mit rundem Moissanit, an den Schultern sitzen kleine Steine. Er wirkt kräftig und ist für Männer gedacht, die breitere Ringe mögen. Der Hauptstein ist mit 1 ct oder 2 ct wählbar. Die Angaben in ct meinen die Diamantgrösse, also den Durchmesser; ein Moissanit wiegt etwas weniger.","image":"https://brillaure.ch/shop/bilder/p7.webp","sku":"BR-7","brand":{"@type":"Brand","name":"Brillaure"},"material":"925er Silber","offers":{"@type":"AggregateOffer","url":"https://brillaure.ch/produkt/7-herrenring-pave/","priceCurrency":"CHF","lowPrice":139,"highPrice":189}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Herrenring Pavé","description":"Den Hauptstein gibt es mit 1 ct oder 2 ct. Ringgrössen ca. 54 bis 66 mm Innenumfang; die Werkstatt misst in Hongkonger Grössen (HK 15 bis 26), die Umrechnung ist ungefähr.","image":"https://brillaure.ch/shop/bilder/p7.webp","sku":"BR-7","brand":{"@type":"Brand","name":"Brillaure"},"material":"925er Silber","offers":{"@type":"AggregateOffer","url":"https://brillaure.ch/produkt/7-herrenring-pave/","priceCurrency":"CHF","lowPrice":139,"highPrice":189}}</script>
 <meta name="swice-nr" content="7">
 <link rel="stylesheet" href="../gemein/swice.css">
 <style>
@@ -107,6 +111,7 @@ legend small { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
 .punkt { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); flex: 0 0 auto; }
 .chip svg { width: 22px; height: 22px; flex: 0 0 auto; }
 .hinweis { color: var(--ink-2); font-size: 13px; margin: 8px 0 0; }
+.text-hinweis { font-size: 13px; margin: 6px 0 0; overflow-wrap: anywhere; } .text-hinweis.fehl { color: var(--pink-t); } #text[aria-invalid=true] { border-color: var(--pink); }
 input[type=text], input[type=number] { width: 100%; max-width: 320px; font: inherit; padding: 9px 12px; border: 1px solid var(--rand); border-radius: 10px; background: var(--card); color: var(--ink); }
 .produkt-fehlt .drei-rahmen, .produkt-fehlt .foto, .produkt-fehlt .skizze { display: none !important; }
 /* ---------- Produktseite (body.produkt): Bilder links, Kaufbereich rechts ---------- */
@@ -206,6 +211,12 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
 .produkt .kopfteil h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; }
 .produkt .kopfteil .lead { font-size: 17px; }
 .produkt .preis .zeile { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 15px; }
+.produkt .preis strong { display: inline-block; margin-right: 12px; vertical-align: baseline; }
+.produkt .preis .richt { display: inline-block; font-size: 13px; color: var(--ink-2); }
+.produkt .preis .zeile { flex-wrap: wrap; }
+.produkt section.karte, .produkt .skizze, .produkt .gitter > #optionen { display: none; }   /* Gerüst vor seite.js: «Deine Auswahl» und Schema gehören nicht zur Produktseite */
+.produkt .preis .zeile .zuversand { flex-basis: 100%; font-size: 13px; color: var(--ink-2); }   /* eigene Zeile: gleich hoch vor und nach dem Skript */
+.produkt .preis .zeile > span { flex: 1 1 0; min-width: 0; }   /* langer Steintext bricht neben dem Schliff-Symbol um, nicht darunter (Prüfung 2, Befund 4) */
 .produkt .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
 .produkt .chips:has(.punkt) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .produkt .chips:has(.punkt):has(:nth-child(9)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* Gelb, Weiss, Rosé je Goldgehalt */
@@ -248,24 +259,20 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
 </style>
 <!--test--><meta name="robots" content="noindex, nofollow"><!--/test-->
 </head>
-<body>
+<body class="produkt drei-wartet">
 <!--kopf--><a class='sw-sprung' href='#inhalt'>Zum Inhalt</a><!--/kopf-->
 <div class="prototyp" role="note">Testfassung – es kann noch nichts bestellt werden.</div>
-<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Brillaure Startseite'><img src='../gemein/logo/schriftzug-hell.png' alt='Brillaure' width='170' height='36'><span class='sw-slogan'>Diamonds &amp; Co.</span></a><nav class='sw-haupt' aria-label='Hauptmenü'><a href='../verlobungsringe/'>Verlobungsringe</a><a href='../trauringe/'>Trauringe</a><a href='../shop/index.html'>Schmuck</a><a href='../info/steine.html'>Steinkunde</a></nav><nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
+<!--kopf--><div class='sw-kopf' role='banner'><div class='wrap sw-kopf-in'><a class='sw-logo' href='../index.html' aria-label='Brillaure Startseite'><img src='../gemein/logo/schriftzug-hell.png' alt='Brillaure' width='170' height='36'><span class='sw-slogan'>Diamonds &amp; Co.</span></a><nav class='sw-haupt' aria-label='Hauptmenü'><a href='../verlobungsringe/'>Verlobungsringe</a><a href='../trauringe/'>Trauringe</a><a href='../shop/index.html'>Schmuck</a><a href='../info/steine.html'>Steinkunde</a></nav><!--sprache--><nav class='sw-sprache' aria-label='Sprache / Langue / Language'><a href="../produkt/7-herrenring-pave/" hreflang="de" lang="de" title="Deutsch" data-gleich aria-current="true">DE</a><a href="../fr/produkt/7-herrenring-pave/" hreflang="fr" lang="fr" title="Français" data-gleich>FR</a><a href="../en/produkt/7-herrenring-pave/" hreflang="en" lang="en" title="English" data-gleich>EN</a></nav><!--/sprache--><nav class='sw-neben' aria-label='Suchen, Merkliste, Warenkorb'><a class='sw-ik' href='../shop/index.html#suche' aria-label='Suchen' title='Suchen'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg></a><a class='sw-ik' href='../merkliste/index.html' aria-label='Merkliste' title='Merkliste'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M12 20.5C5.5 15.6 3 12.2 3 8.8 3 6.1 5.1 4 7.7 4c1.7 0 3.3.9 4.3 2.4C13 4.9 14.6 4 16.3 4 18.9 4 21 6.1 21 8.8c0 3.4-2.5 6.8-9 11.7z'/></svg><b id='sw-merkzahl' hidden></b></a><a class='sw-korb' href='../warenkorb/index.html'><span>Warenkorb</span> <b id='sw-korbzahl' data-leer>0</b></a></nav></div></div><!--/kopf-->
 <div class="wrap" role="main" id="inhalt">
-  <h1>Herrenring Pavé</h1>
-  <p class="lead">Kräftiger Herrenring mit eckigem Kopf und rundem Moissanit, kleine Steine an den Schultern.</p>
-  <p class="lang">Der Herrenring aus 925er Silber hat einen eckigen Kopf mit rundem Moissanit, an den Schultern sitzen kleine Steine. Er wirkt kräftig und ist für Männer gedacht, die breitere Ringe mögen. Der Hauptstein ist mit 1 ct oder 2 ct wählbar. Die Angaben in ct meinen die Diamantgrösse, also den Durchmesser; ein Moissanit wiegt etwas weniger.</p>
-  <noscript><p>925er Silber, Moissanit. Ab CHF 139 (Richtpreis). Für Varianten, 3D-Ansicht und Warenkorb braucht diese Seite JavaScript.</p></noscript>
-  <p class="hinweis" id="pinfo" style="margin:-8px 0 16px"></p>
+  <noscript><p>925er Silber, Moissanit. Ab CHF 139 (Richtpreis). Varianten, 3D-Ansicht und Warenkorb lassen sich in diesem Browser nicht anzeigen.</p></noscript>
 
   <div class="gitter">
     <div class="links">
       <div class="drei-rahmen">
-        <div id="drei" role="group" aria-label="3D-Ansicht des gewählten Stücks"></div>
+        <div id="drei" role="group" aria-label="3D-Ansicht des gewählten Stücks"><button type="button" class="drei-start"><strong>In 3D ansehen</strong><small>Drehbares Modell, lädt 2 bis 6 MB</small></button></div>
         <p class="bildnote"><strong>3D-Modell deiner Auswahl.</strong> Ziehen oder die Knöpfe zum Drehen; zoomen mit + und −, mit zwei Fingern oder mit Strg und Mausrad. Computergrafik, kein Foto.</p>
       </div>
-      <figure class="foto" id="foto"><img src="../shop/bilder/p7.webp" srcset="../shop/bilder/klein/p7.webp 448w, ../shop/bilder/p7.webp 896w" sizes="(max-width: 860px) 100vw, 50vw" alt="Herrenring Pavé (3D-Rendering)" width="896" height="1200" fetchpriority="high"></figure>
+      <figure class="foto" id="foto"><div class='galerie allein'><button type='button' class='gross'><img src='../shop/bilder/p7.webp' srcset='../shop/bilder/klein/p7.webp 448w, ../shop/bilder/p7.webp 896w' sizes='(max-width: 860px) 100vw, 50vw' width='896' height='1200' alt='Herrenring Pavé – Produktbild (3D-Rendering). Gross ansehen' fetchpriority='high'></button><p><b>3D-Bild</b>, kein Foto eines echten Stücks. Form, Grösse und Steinart können abweichen.</p></div></figure>
       <div class="skizze">
         <div class="buehne" id="buehne" role="img" aria-label="Vorschau"></div>
         <p class="bildnote"><strong>Deine Auswahl, schematisch.</strong> Farben und Proportionen können abweichen.</p>
@@ -273,7 +280,6 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
       <section class="karte" aria-labelledby="h-zus">
         <h2 id="h-zus">Deine Auswahl</h2>
         <dl id="zusammenfassung"></dl>
-        <div class="preis" id="preis" aria-live="polite"></div>
         <div class="knoepfe">
           <button class="btn" type="button" id="korb" hidden>In den Warenkorb</button>
           <button class="btn" type="button" id="kopieren">Zusammenfassung kopieren</button>
@@ -284,10 +290,13 @@ legend small { letter-spacing: 0; text-transform: none; font-size: 13px; }
         <p class="klein" id="ablauf"></p>
       </section>
     </div>
+    <div class="rechts"><div class="kopfteil"><p class="hinweis" id="pinfo"><a href='../shop/index.html'>Kollektion</a> / <a href='../ringe/'>Ringe</a></p>
+  <h1>Herrenring Pavé</h1>
+  <p class="lead">Kräftiger Herrenring mit eckigem Kopf und rundem Moissanit, kleine Steine an den Schultern.</p>
+  <p class="lang">Den Hauptstein gibt es mit 1 ct oder 2 ct. Ringgrössen ca. 54 bis 66 mm Innenumfang; die Werkstatt misst in Hongkonger Grössen (HK 15 bis 26), die Umrechnung ist ungefähr.</p></div><div class="preis" id="preis" aria-live="polite"><strong>CHF 139</strong> <span class='richt'>Richtpreis, noch nicht verbindlich, zuzüglich Versand</span><p class='zeile'><svg class='schliff' aria-hidden='true'><use href='../gemein/schliffe.svg#rund'/></svg><span>Moissanit, farblos · 925er Silber</span> <a class='zuversand' href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></p></div></div>
     <form id="optionen" data-ohne-senden aria-label="Optionen"></form>
   </div>
 </div>
-<div class="seitennote"><div class="wrap">Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet, Rubin, Smaragd und Saphir synthetisch.</div></div>
 
 <!--fuss--><div class='sw-fuss' role='contentinfo'><div class='wrap sw-fuss-in'><div><h2 class='sw-marke'>Brillaure</h2><p>Schmuck mit im Labor gezüchteten Steinen. Jeder Stein wird so benannt, wie er ist.</p></div><div><h2>Kollektion</h2><ul><li><a href='../verlobungsringe/'>Verlobungsringe</a></li><li><a href='../trauringe/'>Trauringe</a></li><li><a href='../ringe/'>Ringe</a></li><li><a href='../ohrschmuck/'>Ohrschmuck</a></li><li><a href='../ketten/'>Ketten und Anhänger</a></li><li><a href='../armbaender/'>Armbänder</a></li><li><a href='../shop/index.html#s=moissanit'>Moissanit-Schmuck</a></li><li><a href='../shop/index.html#s=diamant'>Labordiamant-Schmuck</a></li><li><a href='../shop/index.html#s=farbstein'>Schmuck mit Farbsteinen</a></li><li><a href='../shop/index.html'>Alle Stücke</a></li><li><a href='../konfigurator/index.html'>Eigenes Stück gestalten</a></li></ul></div><div><h2>Wissen</h2><ul><li><a href='../info/steine.html'>Steinkunde</a></li><li><a href='../info/vergleich.html'>Steine vergleichen</a></li><li><a href='../info/moissanit.html'>Moissanit</a></li><li><a href='../info/labordiamant.html'>Laborgezüchteter Diamant</a></li><li><a href='../info/farbsteine.html'>Farbsteine</a></li><li><a href='../info/metalle.html'>Metalle und Vergoldung</a></li><li><a href='../info/fassungen.html'>Fassungen</a></li></ul></div><div><h2>Hilfe</h2><ul><li><a href='../info/fragen.html'>Fragen und Antworten</a></li><li><a href='../info/ringgroesse.html'>Ringgrösse messen</a></li><li><a href='../info/pflege.html'>Pflege</a></li><li><a href='../info/geschenke.html'>Geschenkfinder</a></li><li><a href='../info/kontakt.html'>Kontakt</a></li><li><a href='../info/ueber.html'>Über Brillaure</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href='../recht/agb.html'>AGB</a></li><li><a href='../recht/versand-rueckgabe.html'>Versand und Rückgabe</a></li><li><a href='../recht/datenschutz.html'>Datenschutz</a></li><li><a href='../recht/impressum.html'>Impressum</a></li></ul></div><p class='sw-klein'>Moissanit ist ein eigener Edelstein und kein Diamant. Diamanten bei Brillaure sind laborgezüchtet; Rubin, Smaragd und Saphir sind synthetisch. Produkt- und Tragebilder sind mit KI oder als 3D-Rendering erstellt und so gekennzeichnet. © Brillaure</p></div></div><!--/fuss-->
 <script src="daten.js"></script>

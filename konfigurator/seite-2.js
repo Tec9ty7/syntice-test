@@ -6,9 +6,9 @@
   if (!SW.PR) { import("./drei.js"); return; }
   if (SW.PR.modell === "fehlt") return;
   document.body.classList.add("drei-wartet");
-  var k = document.createElement("button"); k.type = "button"; k.className = "drei-start";
-  k.innerHTML = "<strong>In 3D ansehen</strong><small>Drehbares Modell, lädt 2 bis 6 MB</small>";
-  box.appendChild(k);
+  var k = box.querySelector(".drei-start");   // erzeugte Produktseiten bringen den Knopf schon mit (kein Layoutsprung)
+  if (!k) { k = document.createElement("button"); k.type = "button"; k.className = "drei-start";
+    k.innerHTML = "<strong>In 3D ansehen</strong><small>Drehbares Modell, lädt 2 bis 6 MB</small>"; box.appendChild(k); }
   k.addEventListener("click", function () {
     k.disabled = true; k.firstChild.textContent = "3D-Ansicht lädt …";
     import("./drei.js").then(function () { k.remove(); document.body.classList.remove("drei-wartet"); box.scrollIntoView({ block: "center" }); },
@@ -47,15 +47,15 @@
   main.appendChild(sec);
 })();
 
-/* Budget und «Zufälliges Design»: schlägt ein zufälliges Stück aus dem Sortiment vor, das ins Budget passt (Idee aus der Instagram-Auswertung, 21.12.2026) */
+/* Budget und «Vorschlag zeigen»: schlägt ein zufälliges Stück aus dem Sortiment vor, das ins Budget passt (Idee aus der Instagram-Auswertung, 21.12.2026) */
 (function () {
   var K = window.SWICE_KARTE, L = window.SWICE_PRODUKTE, form = document.getElementById("optionen");
   if (!K || !L || !form) return;
   var jetzt = window.SWICE && window.SWICE.PR ? window.SWICE.PR.nr : 0, gezeigt = [];
   var box = document.createElement("section"); box.className = "zufall"; box.setAttribute("aria-labelledby", "h-zufall");
-  box.innerHTML = "<h2 id='h-zufall'>Noch unentschlossen?</h2><p class='hinweis'>Budget eingeben und ein Stück vorschlagen lassen.</p>" +
+  box.innerHTML = "<h2 id='h-zufall'>Noch unentschlossen?</h2><p class='hinweis'>Budget eingeben, und wir zeigen ein Stück, das hineinpasst. Jeder Klick zeigt ein anderes.</p>" +
     "<div class='zeile'><div><label for='budget'>Budget in CHF (freiwillig)</label><input id='budget' type='number' inputmode='numeric' min='0' step='50' placeholder='z. B. 300'></div>" +
-    "<button type='button' class='btn zweit' id='zufall'>Zufälliges Design</button></div><div id='zufall-ergebnis' aria-live='polite'></div>";
+    "<button type='button' class='btn zweit' id='zufall'>Vorschlag zeigen</button></div><div id='zufall-ergebnis' aria-live='polite'></div>";
   form.parentNode.appendChild(box);   // unten in der Spalte, damit es den Kauf nicht unterbricht
   box.querySelector("#zufall").addEventListener("click", function () {
     var b = Math.max(0, parseFloat(box.querySelector("#budget").value) || 0), aus = box.querySelector("#zufall-ergebnis");

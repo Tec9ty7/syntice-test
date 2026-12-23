@@ -35,17 +35,19 @@ function start() {
   const IOR = { diamant: [2.42, 0.014], moissanit: [2.65, 0.03], rubin: [1.77, 0.008], saphir: [1.77, 0.008], smaragd: [1.58, 0.007] };
   // schluck3d (produkte.js): Faktor für die Farbtiefe heller Farbsteine, z. B. 0.5 = halb so dunkel (nur dieses Produkt)
   // Stein als echter Strahlengang: Licht tritt ein, wird an den Facetten innen gespiegelt und tritt gebrochen wieder aus.
+  // Helle Farbsteine (Moissanit rosa, gelb, grün; Nr. 56): eigene Farbtiefe, sonst wird Rosa weinrot und Gelb braun. [Faktor für die Farbtiefe, Ton für den Strahlengang, Faktor für die Tönung, Körperfarbe 0–1 (heller Grundton, sonst wirkt Gelb oliv)]
+  const ZART = { "#f08fb4": [0.16, "#f39ac8"], "#f2cf4a": [0.1, "#ffd23c", 1.0, 0.5], "#4cc47c": [0.8] };
   function stein(hex, form, art) {
     const key = hex + "|" + form + "|" + art;
     if (!steinCache[key]) {
-      const c = new T.Color(hex), hsl = {}; c.getHSL(hsl);
+      const zart = ZART[String(hex).toLowerCase()], c = new T.Color(zart && zart[1] || hex), hsl = {}; c.getHSL(hsl);
       if (Math.max(c.r, c.g, c.b) < 0.08) return steinCache[key] = new T.MeshPhysicalMaterial({ color: 0x08080a, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, reflectivity: 0.9, envMapIntensity: 1.5, flatShading: true });   // schwarzer Moissanit ist undurchsichtig: nur Glanz auf den Facetten
       const bunt = Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b), farbig = bunt > 0.18, kraft = Math.min(1, bunt / 0.55);
-      const ton = farbig ? new T.Color().setHSL(hsl.h, Math.min(1, hsl.s * 0.82), Math.max(0.5, Math.min(0.78, hsl.l + 0.08))) : new T.Color(1, 1, 1);
+      const ton = farbig ? (zart && zart[3] ? c.clone() : new T.Color().setHSL(hsl.h, Math.min(1, hsl.s * 0.82), Math.max(0.5, Math.min(0.78, hsl.l + 0.08)))) : new T.Color(1, 1, 1);   // mit Körperfarbe: Ton ungebleicht
       const eb = steinGeo(form).userData.ebenen, feld = []; for (let i = 0; i < 128; i++) feld.push(i < eb.length ? eb[i] : new T.Vector4(0, 1, 0, 9));
       const io = IOR[art] || IOR.diamant;
       steinCache[key] = new T.ShaderMaterial({
-        uniforms: { E: { value: feld }, np: { value: Math.min(128, eb.length) }, env: { value: licht.wuerfel }, ton: { value: ton }, schluck: { value: farbig ? 2.3 * kraft * ((SW.PR && SW.PR.schluck3d) || 1) : 0.0 }, faerb: { value: farbig ? 0.45 * kraft : 0.0 }, ior: { value: io[0] }, streu: { value: io[1] } },
+        uniforms: { E: { value: feld }, np: { value: Math.min(128, eb.length) }, env: { value: licht.wuerfel }, ton: { value: ton }, schluck: { value: farbig ? 2.3 * kraft * ((SW.PR && SW.PR.schluck3d) || 1) * (zart ? zart[0] : 1) : 0.0 }, faerb: { value: farbig ? Math.min(0.9, 0.45 * kraft * (zart && zart[2] || 1)) : 0.0 }, koerper: { value: zart && zart[3] || 0.0 }, ior: { value: io[0] }, streu: { value: io[1] } },
         vertexShader: `varying vec3 vPos; varying vec3 vCam; varying mat3 vM;
           void main(){ mat4 m = modelMatrix;
           #ifdef USE_INSTANCING
@@ -53,7 +55,7 @@ function start() {
           #endif
             vPos = position; vCam = (inverse(m) * vec4(cameraPosition, 1.0)).xyz; vM = mat3(m);
             gl_Position = projectionMatrix * viewMatrix * m * vec4(position, 1.0); }`,
-        fragmentShader: `uniform vec4 E[128]; uniform int np; uniform samplerCube env; uniform vec3 ton; uniform float schluck; uniform float faerb; uniform float ior; uniform float streu;
+        fragmentShader: `uniform vec4 E[128]; uniform int np; uniform samplerCube env; uniform vec3 ton; uniform float schluck; uniform float faerb; uniform float koerper; uniform float ior; uniform float streu;
           varying vec3 vPos; varying vec3 vCam; varying mat3 vM;
           vec3 probe(vec3 d){ return textureCube(env, normalize(vM * d)).rgb; }
           void main(){
@@ -79,6 +81,7 @@ function start() {
             }
             col += w * probe(d) * exp(-schluck * weg * (1.0 - ton)) * 0.5;
             col *= mix(vec3(1.0), ton * 1.25, faerb);
+            col = mix(col, ton * max(dot(col, vec3(0.3, 0.59, 0.11)) * 1.3, 0.75), koerper);
             gl_FragColor = vec4(spiegel * fr + col * (1.0 - fr), 1.0);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -399,9 +402,9 @@ function start() {
   }
   function steinNetz(orte, mat) { const im = new T.InstancedMesh(steinGeo("rund"), mat, orte.length); orte.forEach((o, i) => im.setMatrixAt(i, o)); im.frustumCulled = false; return im; }
   // Ankerkette: ovale Glieder entlang einer Kurve, abwechselnd um 90 Grad gedreht
-  function kettenNetz(kurve, met) {
-    const gl = new T.TorusGeometry(0.5, 0.125, 7, 18); gl.scale(1.35, 1, 1);
-    const n = Math.floor(kurve.getLength() / 1.01), im = new T.InstancedMesh(gl, met, n), M = new T.Matrix4(), hoch = new T.Vector3(0, 1, 0), Y = new T.Vector3(), Z = new T.Vector3();
+  function kettenNetz(kurve, met, k) {   // k: Gliedgrösse (Standard 1)
+    k = k || 1; const gl = new T.TorusGeometry(0.5 * k, 0.125 * k, 7, 18); gl.scale(1.35, 1, 1);
+    const n = Math.floor(kurve.getLength() / (1.01 * k)), im = new T.InstancedMesh(gl, met, n), M = new T.Matrix4(), hoch = new T.Vector3(0, 1, 0), Y = new T.Vector3(), Z = new T.Vector3();
     for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, X = kurve.getTangentAt(u); Z.crossVectors(X, hoch).normalize(); Y.crossVectors(Z, X); im.setMatrixAt(i, (i % 2 ? M.makeBasis(X, Y, Z) : M.makeBasis(X, Z, Y.negate())).setPosition(kurve.getPointAt(u))); }
     im.frustumCulled = false; return im;
   }
@@ -525,6 +528,14 @@ function start() {
   let zelt = null;   // helle Umgebung nur für glanz3d, wird erst bei Bedarf gebaut
   const KI = { an: !!(SW.PR && SW.PR.ki), geo: null };
   // Siegelring (nur bau: "siegelring"): Platte und Körper in mm; die Steinfassung liegt in der Platte, der Körper folgt unten dem Plattenumriss
+  function glatt(g, grad) {   // Normalen über Kanten unter «grad» Grad mitteln (weiche Rundung), schärfere Kanten bleiben hart
+    if (g.index) g = g.toNonIndexed();
+    const p = g.attributes.position.array, n = p.length / 9, fn = [], orte = new Map(), cg = Math.cos(grad * Math.PI / 180), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), N = new Float32Array(p.length), s = new T.Vector3();
+    const sch = j => Math.round(p[j] * 1e4) + "," + Math.round(p[j + 1] * 1e4) + "," + Math.round(p[j + 2] * 1e4);
+    for (let i = 0; i < n; i++) { a.fromArray(p, 9 * i); b.fromArray(p, 9 * i + 3).sub(a); c.fromArray(p, 9 * i + 6).sub(a); fn.push(b.clone().cross(c).normalize()); for (let k = 0; k < 3; k++) { const q = sch(9 * i + 3 * k); if (!orte.has(q)) orte.set(q, []); orte.get(q).push(i); } }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { s.set(0, 0, 0); orte.get(sch(9 * i + 3 * k)).forEach(j => { if (fn[j].dot(fn[i]) >= cg) s.add(fn[j]); }); if (s.lengthSq() < 1e-12) s.copy(fn[i]); s.normalize(); N[9 * i + 3 * k] = s.x; N[9 * i + 3 * k + 1] = s.y; N[9 * i + 3 * k + 2] = s.z; }
+    g.setAttribute("normal", new T.BufferAttribute(N, 3)); return g;
+  }
   function siegelring(Ri, r, mats, met, poliert) {
     const S = SW.S, PR = SW.PR || {}, form = S.form || "oval", o = umriss(form, false), xb = Math.max(...o.map(p => Math.abs(p[0]))), zb = Math.max(...o.map(p => Math.abs(p[1])));
     const ns = PR.seiten3d || 0, rs = 0.85, rand = 2.6, a = Math.max(r * xb + rand + ns * 1.6 * rs, 0.8 * (r * zb + rand)), b = Math.max(r * zb + rand, 0.8 * a);   // a quer zum Finger (x), b längs (z)
@@ -535,14 +546,16 @@ function start() {
     const halbZ = x => { let m = 0; umr.forEach((p, i) => { const q = umr[(i + 1) % umr.length]; if ((p[0] - x) * (q[0] - x) <= 0 && p[0] !== q[0]) m = Math.max(m, Math.abs(p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]))); }); return m; };
     const pd = 2.0, bev = 0.45, yB = Ri + 1.5, yT = yB + pd;   // Plattenstärke 2 mm über 1,5 mm Körper, Kante gerundet
     const sh = new T.Shape(umr.map(p => new T.Vector2(p[0], p[1]))), pg = new T.ExtrudeGeometry(sh, { depth: pd - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelOffset: -bev, bevelSegments: 5, curveSegments: 4 });
-    pg.rotateX(-Math.PI / 2); pg.translate(0, yB + bev, 0); pg.computeVertexNormals(); wurzel.add(netz(pg, Object.assign(poliert.clone(), { roughness: 0.22 })));   // Platte leicht seidig: senkrechte Kanten spiegeln sonst dunkle Zonen als schwarze Streifen
+    pg.rotateX(-Math.PI / 2); pg.translate(0, yB + bev, 0); const pm = Object.assign(poliert.clone(), { roughness: 0.22 }); wurzel.add(netz(glatt(pg, 40), pm));   // Platte leicht seidig; weiche Normalen über die Umrissstücke, sonst senkrechte Hell-dunkel-Streifen an der Kante
+    const kr = new T.Shape(umr.map(p => new T.Vector2(p[0] * 0.998, p[1] * 0.998))), kg0 = new T.ExtrudeGeometry(kr, { depth: 0.5 * pd, bevelEnabled: false, curveSegments: 4 });   // Kragen: untere Plattenhälfte mit gerader Wand, keine Rundung und keine Kerbe über dem Körper
+    kg0.rotateX(-Math.PI / 2); kg0.translate(0, yB, 0); wurzel.add(netz(glatt(kg0, 40), pm));
     // Körper: Querschnitt fast rechteckig (oben) bis gerundet (unten); oben liegt die Aussenseite waagrecht unter der Platte
-    const xe = 0.94 * a, yo = yB + 0.3, th0 = Math.atan2(xe, yo), d0 = yo / Math.cos(th0) - Ri, dU = 2.1, wU = 3.4, w0 = 2 * 0.96 * halbZ(xe);
+    const xe = 0.96 * a, yo = yB + 0.6, th0 = Math.atan2(xe, yo), d0 = yo / Math.cos(th0) - Ri, dU = 2.1, wU = 3.4, w0 = 2 * 0.97 * halbZ(xe);   // Körper reicht 0,6 mm in den Kragen
     const SN = 288, Q = 64, pos = [], idx = [], pw = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
     for (let i = 0; i < SN; i++) {
       const th = 2 * Math.PI * i / SN - Math.PI, at = Math.abs(th); let d, w, e;
-      if (at <= th0) { d = yo / Math.cos(th) - Ri; w = 2 * 0.96 * halbZ(Math.min(xe, (Ri + d) * Math.sin(at))); e = 0.6; }
-      else { const u = (at - th0) / (Math.PI - th0), t = 1 - Math.pow(1 - u, 2.2); d = d0 + (dU - d0) * t; w = w0 + (wU - w0) * Math.min(1, 1.25 * t); e = 0.6 + 0.35 * t; }
+      if (at <= th0) { d = yo / Math.cos(th) - Ri; w = 2 * 0.97 * halbZ(Math.min(xe, (Ri + d) * Math.sin(at))); e = 0.6; }
+      else { const u = (at - th0) / (Math.PI - th0), t = 1 - Math.pow(1 - u, 2.2), tw = Math.min(1, 1.5 * u), sw = tw * tw * (3 - 2 * tw); d = d0 + (dU - d0) * t; w = w0 + (wU - w0) * sw; e = 0.6 + 0.35 * t; }   // Schultern laufen weich von der Platte zur Schiene, ohne Überhang mit dunkler Kerbe
       for (let j = 0; j < Q; j++) { const al = 2 * Math.PI * j / Q, rr = Ri + d * (pw(Math.cos(al), e) + 1) / 2; pos.push(rr * Math.sin(th), rr * Math.cos(th), pw(Math.sin(al), e) * w / 2); }
     }
     for (let i = 0; i < SN; i++) { const i2 = (i + 1) % SN; for (let j = 0; j < Q; j++) { const j2 = (j + 1) % Q; idx.push(i * Q + j, i * Q + j2, i2 * Q + j2, i * Q + j, i2 * Q + j2, i2 * Q + j); } }
@@ -613,9 +626,9 @@ function start() {
         } });
         wurzel.add(netz(verbinde(metallteile), met), steinNetz(so, kl));
         const im = new T.InstancedMesh(new T.SphereGeometry(1, 12, 8), met, ku.length); ku.forEach((o, i) => im.setMatrixAt(i, o)); im.frustumCulled = false; wurzel.add(im);
-        const rh = 1.5 * r; hy = Ra + 0.38 * rh; const h = kopf(S.form, rh, "krappen4", mats, met); h.rotation.y = Math.PI; h.scale.y = 0.72; h.position.set(0, hy, 5.1); wurzel.add(h);   // Herz im Bild deutlich grösser als 1 ct; Spitze zeigt zum Band
+        const rh = 1.5 * r; hy = Ra + 0.12 * rh; const h = kopf(S.form, rh, "krappen4", mats, met); h.rotation.y = Math.PI; h.scale.y = 0.62; h.position.set(0, hy, 5.1); wurzel.add(h);   // Herz im Bild deutlich grösser als 1 ct; Spitze zeigt zum Band; sitzt in der Krone (Rundiste knapp vor den Kronenblättern), nicht davor
         const oben = kopf("rund", 1.0, "krappen4", kl, met); oben.position.set(0, hy - 0.1, 5.1 + 0.95 * rh + 0.7); wurzel.add(oben);
-        wurzel.add(netz(zylGeo([0, hy - 1.4, 5.1 + 0.6 * rh], [0, hy - 1.4, 5.8 + 0.95 * rh], 0.3, 8), met), netz(zylGeo([0, Ra - 0.8, 2.2], [0, hy - 0.6 * rh, 4.6], 0.6, 10), met));
+        wurzel.add(netz(zylGeo([0, hy - 1.1, 5.1 + 0.6 * rh], [0, hy - 1.1, 5.8 + 0.95 * rh], 0.4, 10), met), netz(zylGeo([0, Ra - 0.8, 2.2], [0, hy - 0.42 * rh, 4.4], 0.6, 10), met));
         wurzel.rotation.set(-Math.PI / 2, 0, Math.PI);   // steht wie auf dem Lieferantenfoto: Krone oben, Herz nach vorn
       } else if (B === "siegelring") {   // Einzelanfertigung (aufBestellung): flache Siegelplatte (S.platte: oval | kissen | achteck), massive Schiene, die sich nach unten verjüngt; Stein in Zarge in der Platte; seiten3d = kleine farblose Steine je Seite
         const sd = siegelring(Ri, r, mats, met, glanz || met); Ra = sd.Ra; hy = sd.hy;
@@ -737,6 +750,7 @@ function start() {
           const fx = sx - s * Math.sin(ph) * 0.9 * r2, fy = sy - Math.cos(ph) * 0.9 * r2, wb = Math.atan2(fx * 1.06, fy);
           wurzel.add(netz(zylGeo([fx, fy, 0], [(Ra - 0.5) * Math.sin(wb), (Ra - 0.5) * Math.cos(wb), 0], 0.6), met));
         });
+        if (B === "halo" && !(SW.PR && SW.PR.halo3d) && !schieneOben) [-1, 1].forEach(s => { const th = 0.17, rr = Ri + tb; wurzel.add(netz(zylGeo([s * rr * Math.sin(th), rr * Math.cos(th), 0], [s * 0.98 * r, hy - 0.36 * r, 0], 0.36, 12), met)); });   // Nr. 4 Varianten-Modell: Schultern tragen den Kranz, kein offener Spalt zwischen Kranz und Schiene
         if (B === "smaragd") {
           const rz = 0.95, kl = stein("#eef4fa", "rund", "diamant"), lang = f => f === "rund" ? rz : rz * 1.35;   // Nr. 13 nach Lieferantenbild: Navette und Rund im Wechsel, Navette längs der Schiene
           [-1, 1].forEach(s => { let bog = Math.asin(Math.min(0.9, 0.78 * r / Ra)) + 0.3 / Ra; ["marquise", "rund", "marquise", "rund", "marquise"].forEach(f => { bog += lang(f) / Ra; const th = bog, tr = new T.Group(), z = kopf(f, lang(f), "zarge", kl, met); bog += (lang(f) + 0.4) / Ra; z.rotation.y = s * Math.PI / 2; tr.add(z); tr.position.set(s * (Ra + 0.35) * Math.sin(th), (Ra + 0.35) * Math.cos(th), 0); tr.rotation.z = -s * th; wurzel.add(tr); }); });
@@ -835,7 +849,7 @@ function start() {
         ztop = -Rd; zbot = Rd; W = 2 * Rd; boden = -dk; ysteg = -dk / 2;
       } else if (S.stil === "dreistein") {   // drei Steine untereinander, von klein nach gross
         const rr = [0.6 * r, 0.8 * r, r], verb = []; let zz = 0;
-        rr.forEach((q, i) => { if (i) { verb.push(zylGeo([0, -0.3 * q, zz + rr[i - 1] * 0.8], [0, -0.3 * q, zz + rr[i - 1] * 1.12 + q * 0.3], 0.3, 8)); zz += rr[i - 1] * 1.12 + q * 1.12; } const k = kopf(S.form, q, "krappen4", mats, met); k.position.z = zz; g.add(k); });
+        rr.forEach((q, i) => { if (i) { verb.push(zylGeo([0, -0.3 * q, zz + rr[i - 1] * 0.8], [0, -0.3 * q, zz + rr[i - 1] * 1.12 + q * 0.3 + 0.3], 0.3, 8)); zz += rr[i - 1] * 1.12 + q * 1.12 + 0.3; } const k = kopf(S.form, q, "krappen4", mats, met); k.position.z = zz; g.add(k); });   // 0,3 mm Luft zwischen den Köpfen: Krappen greifen nicht ineinander
         g.add(netz(verbinde(verb), met));
         ztop = -rr[0] * 1.05; zbot = zz + r * 1.05; W = 2 * r * 1.05; boden = -0.97 * rr[0]; ysteg = -0.3 * rr[0];
       } else {
@@ -848,8 +862,11 @@ function start() {
           const sg = new T.ExtrudeGeometry(new T.Shape(st.map(p => new T.Vector2(p[0] * Math.cos(p[1]), p[0] * Math.sin(p[1])))), { depth: 0.3 * r, bevelEnabled: true, bevelSize: 0.06 * r, bevelThickness: 0.06 * r, bevelSegments: 2 });
           sg.rotateX(Math.PI / 2); sg.translate(0, -0.2 * r, 0); g.add(netz(sg, met));
         }
-        g.add(kopf(S.form, r, fk, mats, met));
-        const f = S.stil === "blume" ? 1.72 : S.bau === "bluete" ? 2.05 : { halo: 1.46, zarge: 1.19 }[fk] || 1.05, o = umriss(S.form, false), mitte = o.filter(p => Math.abs(p[0]) < 0.12).map(p => -p[1]);
+        if (S.bau === "fest") {   // Nr. 14/17 nach Lieferantenbild: breiter, rund polierter Rand (Stein sichtbar ca. 3/4 des Aussendurchmessers)
+          const st = netz(steinGeo(S.form), mats), zg = netz(profilGeo(S.form === "rund" ? Array.from({ length: 128 }, (_, i) => [Math.cos(i * Math.PI / 64), Math.sin(i * Math.PI / 64)]) : umriss(S.form, false), [[0.97, 0.05], [1.02, 0.15], [1.1, 0.2], [1.2, 0.19], [1.26, 0.13], [1.28, 0.02], [1.28, -0.4], [1.16, -0.7], [0.8, -0.88], [0.42, -0.96], [0.2, -0.96]]), met);
+          st.scale.setScalar(r); zg.scale.setScalar(r); g.add(st, zg);
+        } else g.add(kopf(S.form, r, fk, mats, met));
+        const f = S.stil === "blume" ? 1.72 : S.bau === "bluete" ? 2.05 : S.bau === "fest" ? 1.28 : { halo: 1.46, zarge: 1.19 }[fk] || 1.05, o = umriss(S.form, false), mitte = o.filter(p => Math.abs(p[0]) < 0.12).map(p => -p[1]);
         ztop = -(mitte.length ? Math.max(...mitte) : Math.max(...o.map(p => -p[1]))) * r * f; zbot = Math.max(...o.map(p => p[1])) * r * f; W = 2 * Math.max(...o.map(p => Math.abs(p[0]))) * r * f; boden = -0.97 * r; ysteg = -0.3 * r;
       }
       const ao = 1.7, yc = boden + 1.28, zc = ztop - ao - 0.3, yk = boden + 0.5;
@@ -872,7 +889,11 @@ function start() {
         steg(-0.75 * r, un, xe, ze, [-0.45 * r, 0.15 * r]);   // unten rechts, Haken links unter dem Stein
         const bs = new T.InstancedMesh(steinGeo("rund"), mats, so.length); so.forEach((o, i) => bs.setMatrixAt(i, o)); bs.frustumCulled = false; g.add(bs); W = 2 * xe; zbot = un + 0.8;
       }
-      if (fest) { const seite = s => new T.CatmullRomCurve3([[s * 70, yk, ze - 50], [s * 30, yk, ze - 17], [s * (xe + 7), ysteg, ze - 3.2], [s * xe, ysteg, ze]].map(p => new T.Vector3(...p))); g.add(kettenNetz(seite(-1), met), kettenNetz(seite(1), met)); }
+      if (fest && !bg) {   // Nr. 14/17 nach Lieferantenbild: Kette setzt oben seitlich an (etwa 10 und 2 Uhr, 40°) und steigt steil und fast gerade auf (ca. 62°); feine Ankerkette
+        const wa = 40 * Math.PI / 180, wk = 62 * Math.PI / 180, ax = W / 2 * Math.cos(wa) - 0.05, az = -W / 2 * Math.sin(wa) + 0.05, dx = Math.cos(wk), dz = -Math.sin(wk);
+        const seite = s => new T.CatmullRomCurve3([[s * (ax + 75 * dx), yk, az + 75 * dz], [s * (ax + 25 * dx), yk, az + 25 * dz], [s * (ax + 4 * dx + 0.6), ysteg, az + 4 * dz + 0.3], [s * ax, ysteg, az]].map(p => new T.Vector3(...p)));
+        g.add(kettenNetz(seite(-1), met, 0.72), kettenNetz(seite(1), met, 0.72));
+      } else if (fest) { const seite = s => new T.CatmullRomCurve3([[s * 70, yk, ze - 50], [s * 30, yk, ze - 17], [s * (xe + 7), ysteg, ze - 3.2], [s * xe, ysteg, ze]].map(p => new T.Vector3(...p))); g.add(kettenNetz(seite(-1), met), kettenNetz(seite(1), met)); }
       const sch = S.bau === "scheibe";
       if (sch) {   // Röhrchen-Öse mit Kugel wie beim Lieferantenbild; kleiner glatter Buchstabe an der Kette
         g.add(netz(verbinde([zylGeo([0, ysteg, ztop + 0.5], [0, ysteg, zc + 1.0], 0.62, 16), new T.SphereGeometry(0.78, 16, 12).translate(0, ysteg, zc + 0.6)]), met));
@@ -918,15 +939,15 @@ function start() {
       for (let i = 0; i < NU; i++) { rahmen(2 * Math.PI * i / NU); for (let j = 0; j < NP; j++) { const w = 2 * Math.PI * j / NP, x = GW * hoch2(Math.cos(w)), y = GH * hoch2(Math.sin(w)); const py = C.y + nn.y * x + uu.y * y; pos.push(C.x + nn.x * x + uu.x * y, mi ? Math.max(-YC, Math.min(YC, py)) : py, C.z + nn.z * x + uu.z * y); } }   // miami: wie beim Schleifen oben und unten auf YC gekappt
       for (let i = 0; i < NU; i++) for (let j = 0; j < NP; j++) { const i2 = (i + 1) % NU, j2 = (j + 1) % NP, p = i * NP + j, q = i2 * NP + j, r = i2 * NP + j2, s = i * NP + j2; idx.push(p, q, r, p, r, s); }
       const gg = new T.BufferGeometry(); gg.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); gg.setIndex(idx); gg.computeVertexNormals();
-      const glied = new T.InstancedMesh(gg, met, n); glied.frustumCulled = false; wurzel.add(glied);
+      const glied = new T.InstancedMesh(gg, mi ? satin : met, n); glied.frustumCulled = false; wurzel.add(glied);   // miami: grosse flache Stellen leicht seidig, sonst spiegeln sie dunkle Zonen der Umgebung als schwarze Flächen
       const voll = S.fassung === "voll", akzent = S.fassung === "akzent", lok = [], korn = [];
-      const KS = grob ? 20 : 22, rSt = mi ? 0.145 : 0.19, rK = 0.034, sv = new T.Vector3();
-      if (mi) {   // Nr. 21 nach Lieferantenbild: Steine nur auf den zwei flachen Stellen jedes Glieds, zwei Reihen, mit Abstand (weniger dicht als Pavé)
-        const N = 720, P = new T.Vector3(), H = new T.Vector3(0, 1, 0), Xh = new T.Vector3(); let weg = 0, frei = 0;
+      const KS = grob ? 20 : 22, rSt = mi ? 0.09 : 0.19, rK = 0.034, sv = new T.Vector3();
+      if (mi) {   // Nr. 21: Steine auf den zwei flachen Stellen jedes Glieds, dicht wie Pavé (drei Reihen, versetzt); Stein nur, wo die Fläche unter ihm flach ist
+        const N = 1440, P = new T.Vector3(), H = new T.Vector3(0, 1, 0), Xh = new T.Vector3(), yAuf = x => GH * Math.sqrt(Math.sqrt(Math.max(0, 1 - Math.pow(x / GW, 4)))); let weg = 0, frei = 0, reihe = 0;
         for (let k = 0; k < N; k++) { rahmen(2 * Math.PI * k / N); const flach = C.y + GH * uu.y - YC; if (k) weg += P.distanceTo(sv.set(C.x, 0, C.z)); P.set(C.x, 0, C.z);
-          if (flach < 0.08) { frei = weg; continue; } if (weg - frei < 0.16) continue; frei = weg + 0.15;
+          if (flach < 0.04) { frei = weg + 0.07; reihe = 0; continue; } if (weg < frei) continue; frei = weg + 0.165;
           Xh.set(tt.x, 0, tt.z).normalize(); zz.crossVectors(Xh, H);
-          [-0.155, 0.155].forEach(x => lok.push(new T.Matrix4().makeBasis(Xh, H, zz).scale(sv.setScalar(rSt)).setPosition(C.x + nn.x * x, YC - 0.004, C.z + nn.z * x))); }
+          (reihe++ % 2 ? [-0.095, 0.095] : [-0.19, 0, 0.19]).forEach(x => { if (C.y + yAuf(Math.abs(x) + rSt * 0.6) * uu.y < YC - 0.012) return; lok.push(new T.Matrix4().makeBasis(Xh, H, zz).scale(sv.setScalar(rSt)).setPosition(C.x + nn.x * x, YC - 0.004, C.z + nn.z * x)); }); }
       } else for (let k = 0; k < KS; k++) {
         rahmen(2 * Math.PI * k / KS); zz.crossVectors(tt, uu);
         [-0.155, 0.155].forEach(x => lok.push(new T.Matrix4().makeBasis(tt, uu, zz).scale(sv.setScalar(rSt)).setPosition(C.x + nn.x * x + uu.x * (GH - 0.004), C.y + nn.y * x + uu.y * (GH - 0.004), C.z + nn.z * x + uu.z * (GH - 0.004))));
@@ -1108,7 +1129,8 @@ function start() {
       const ohne = ix => { const b = []; for (let i = 0; i < ix.length; i += 3) { v.set(0, 0, 0); for (let j = 0; j < 3; j++) { const k = ix[i + j] * 3; v.x += P[k] / 3; v.y += P[k + 1] / 3; v.z += P[k + 2] / 3; }
         v.sub(ort); const h = v.dot(achse), q = Math.sqrt(Math.max(0, v.lengthSq() - h * h)); if (q > r * 1.02 || h < -0.6 * r) b.push(ix[i], ix[i + 1], ix[i + 2]); } return b; };
       g.setIndex(ohne(g.index.array)); if (g.userData.steine) g.userData.steine.setIndex(ohne(g.userData.steine.index.array));
-      g.userData.einzel = [{ ort, achse, r, fassung: m.fassung }]; return;
+      // optional in p{nr}.json: «gross» (Stein × Faktor, füllt die Fassung), «heben» (Stein entlang der Achse, in Steinradien) – Ausschnitt bleibt bei r
+      g.userData.einzel = [{ ort: ort.clone().addScaledVector(achse, (m.heben || 0) * r), achse, r: r * (m.gross || 1), fassung: m.fassung }]; return;
     }
     const z = g.userData.zentren, sg = g.userData.steine; if (!sg || SW.PR.kiSteine !== "einzel" || !z || !z.length) return;
     const P = g.attributes.position.array, alle = [...g.index.array, ...sg.index.array], bleibt = [], liste = [];
@@ -1127,7 +1149,10 @@ function start() {
   }
   document.addEventListener("swice", baue);
   baue(); requestAnimationFrame(bild);
-  window.SWICE_3D = { neu: baue, zustand: () => ({ radius, dreiecke: renderer.info.render.triangles, aufrufe: renderer.info.render.calls }), halt: halt, blick: (t, p, z) => { winkel.t = t; winkel.p = p; zoom = z || 1; halt(); schmutzig = true; }, hand: zeigHand };
+  window.SWICE_3D = { neu: baue, zustand: () => ({ radius, dreiecke: renderer.info.render.triangles, aufrufe: renderer.info.render.calls }), halt: halt, blick: (t, p, z) => { winkel.t = t; winkel.p = p; zoom = z || 1; halt(); schmutzig = true; }, hand: zeigHand,
+    // Nur für Shopbilder (drei_produktbild.js): dunkler Schiefergrund wie die KI-Bilder; weiter = Abstand mal Faktor. Die Ansicht im Shop bleibt hell.
+    grund: n => { if (!hand) scene.background = n === "schiefer" ? (schieferGrund || (schieferGrund = schiefer())) : studio; schmutzig = true; }, weiter: f => { halt(); zoom *= f; schmutzig = true; } };
+  let schieferGrund = null;
 }
 
 // Studio-Umgebung: dunkler Raum mit Lichtflächen. "weich" für Metall; "wuerfel" zusätzlich mit vielen Lichtpunkten für das Funkeln der Steine.
@@ -1197,8 +1222,17 @@ function studiolicht(renderer, zelt) {   // zelt: helles Lichtzelt (glanz3d), Gr
     m.position.set(45 * Math.sin(a), h, 45 * Math.cos(a)); m.lookAt(0, 0, 0); s.add(m);
   };
   tafel(0, 55, 70, 46, 2.6, 3); tafel(-70, 16, 36, 60, 3.2, 3); tafel(62, 12, 22, 60, 2.6, 4); tafel(8, 20, 14, 46, 2.2, 3); tafel(180, 18, 60, 36, 2.6, 4);
-  [-34, 34, 112, -128].forEach(a => tafel(a, 2, 13, 80, 0.02, 4));
+  [-34, 34, 112, -128].forEach(a => tafel(a, 2, 13, 80, 0.2, 4));   // Abschatter dunkelgrau statt schwarz: ebene polierte Flächen (Nr. 21, 36, 7) spiegeln sonst schwarz
   const p = new T.PMREMGenerator(renderer), tex = p.fromScene(s, 0.008, 0.1, 100, { size: 512 }).texture; p.dispose(); return tex;
+}
+function schiefer() {   // dunkler Schiefer wie der Grund der KI-Bilder: oben kühles Dunkelgrau, Licht hinter dem Stück, unten fast schwarz, feine Körnung
+  const c = document.createElement("canvas"); c.width = 768; c.height = 1024; const x = c.getContext("2d");
+  let g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, "#2c3137"); g.addColorStop(0.45, "#1d2126"); g.addColorStop(1, "#0b0d10"); x.fillStyle = g; x.fillRect(0, 0, 768, 1024);
+  g = x.createRadialGradient(384, 430, 40, 384, 470, 620); g.addColorStop(0, "rgba(120,132,146,.30)"); g.addColorStop(0.55, "rgba(70,80,92,.10)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 768, 1024);
+  let z = 7; const zuf = () => (z = (z * 16807) % 2147483647) / 2147483647;   // fester Zufall: jedes Bild gleich
+  for (let i = 0; i < 26; i++) { const y = 380 + zuf() * 660, d = 2 + zuf() * 7; x.fillStyle = "rgba(150,165,180," + (0.012 + zuf() * 0.02) + ")"; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(256, y - 30 + zuf() * 60, 512, y - 30 + zuf() * 60, 768, y - 40 + zuf() * 80); x.lineTo(768, y - 40 + d); x.bezierCurveTo(512, y + d, 256, y + d, 0, y + d); x.fill(); }   // Schichten im Stein
+  const bild = x.getImageData(0, 0, 768, 1024), w = bild.data; for (let i = 0; i < w.length; i += 4) { const k = (zuf() - 0.5) * 7; w[i] += k; w[i + 1] += k; w[i + 2] += k; } x.putImageData(bild, 0, 0);
+  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; return tex;
 }
 function hohlkehle() {   // nahtloser, warm-heller Hintergrund
   const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d");
