@@ -491,8 +491,26 @@ var ENX = (function () {
     [/^(A–Z und 0–9, max\. )(\d+)$/, function (m) { return "A–Z and 0–9, max. " + m[2] + " characters"; }],
     [/^für CHF (\d+) gibt es noch kein Stück\. Das günstigste kostet ab CHF (\d+)\.$/i, function (m) { return "There is no piece for CHF " + m[1] + " yet. The cheapest costs from CHF " + m[2] + "."; }]
   ];
+  /* Texte der Seiten mit «?l=» (seitentexte.tsv): ganzer Text, «2. Schritt: Zusatz» oder Aufzählung mit Komma; null = nicht dabei */
+  function seite(L, s) {
+    function hat(x) { return Object.prototype.hasOwnProperty.call(L, x); }
+    if (hat(s)) return L[s];
+    var m = /^(\d\. )([^:]+)(?:: (.+))?$/.exec(s);
+    if (m && hat(m[2]) || m && tr1(m[2]) !== null) return m[1] + (hat(m[2]) ? L[m[2]] : tr1(m[2])) + (m[3] ? ": " + (hat(m[3]) ? L[m[3]] : m[3]) : "");
+    if ((m = /^Filter( \(\d+\))$/.exec(s))) return L.Filter + m[1];
+    if ((m = /^Kopieren hat nicht geklappt\. Link: (.+)$/.exec(s))) return "Copying did not work. Link: " + m[1];
+    if ((m = /^(\d+) mm breit$/.exec(s))) return m[1] + " mm wide";
+    var t = s.split(", "), dabei = false;
+    if (t.length < 2 || t.length > 6) return null;
+    var neu = t.map(function (x, k) {
+      var y = hat(x) ? L[x] : /^\d+ mm breit$/.test(x) ? seite(L, x) : null; if (y !== null) dabei = true; else y = tr1(x, k > 0);
+      return y === null ? x : k ? y.charAt(0).toLowerCase() + y.slice(1) : y;
+    });
+    return dabei ? neu.join(", ") : null;
+  }
   function tr1(s, teil) {   // ein Text ohne Rand-Leerraum; null = unverändert; teil: Stück hinter « · », nicht gross schreiben
     if (!s) return null;
+    if (typeof window !== "undefined" && window.SWICE_SEITEN) { var w = seite(window.SWICE_SEITEN, s); if (w !== null) return w; }
     if (Object.prototype.hasOwnProperty.call(EXAKT, s)) return EXAKT[s];
     var i, m, r;
     for (i = 0; i < MUSTER.length; i++) if ((m = MUSTER[i][0].exec(s))) return MUSTER[i][1](m);

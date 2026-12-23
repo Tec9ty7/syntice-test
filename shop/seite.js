@@ -11,6 +11,9 @@
   var WELT = [["", "Alle Steine", "Moissanit, laborgezüchtete Diamanten und synthetische Farbsteine zusammen."], ["moissanit", "Moissanit", "Moissanit ist ein eigener Edelstein und kein Diamant."], ["diamant", "Labordiamant", "Laborgezüchtete Diamanten."], ["farbstein", "Farbsteine", "Rubin, Smaragd und Saphir, synthetisch hergestellt."]];
   var Z = { f: "", g: "", s: "", c: "", m: "", a: "", t: "", o: "", q: "", p: "" };
   P.forEach(window.SWICE_KARTE.bereite);
+  // Suche und Sortierung kennen auch die Namen in der gezeigten Sprache (FR/EN)
+  function nameHier(p) { return window.SWICE_T ? window.SWICE_T(p.name) : p.name; }
+  function suchtext(p) { if (!window.SWICE_T) return p._such; return p._suchHier || (p._suchHier = p._such + " " + window.SWICE_KARTE.glatt([nameHier(p), window.SWICE_T(p._metall), window.SWICE_T(p._stein)].join(" "))); }
   function passt(p, ohneKat, ohneWelt) {
     if (!ohneKat && Z.f && ARTEN[Z.f].indexOf(p.auswahl.art) < 0) return false;
     if (Z.g && p.gruppe !== Z.g && p.gruppe !== "unisex") return false;
@@ -20,7 +23,7 @@
     if (Z.m && p._toene.indexOf(Z.m) < 0) return false;
     if (Z.a && p.name.toLowerCase().indexOf(Z.a) < 0) return false;   // Machart steht seit dem Namensschema vom 12.12.2026 im Namen
     if (Z.t && (Z.t === "cool") !== !!p.cool) return false;
-    if (Z.q && window.SWICE_KARTE.glatt(Z.q).split(/\s+/).some(function (w) { return p._such.indexOf(w) < 0; })) return false;
+    if (Z.q && window.SWICE_KARTE.glatt(Z.q).split(/\s+/).some(function (w) { return suchtext(p).indexOf(w) < 0; })) return false;
     return true;
   }
   function aktive() { return ["g", "p", "c", "m", "a", "t", "q"].filter(function (k) { return Z[k]; }).length; }
@@ -40,7 +43,7 @@
     var liste = P.filter(function (p) { return passt(p); });
     if (Z.o === "auf") liste.sort(function (a, b) { return a._ab - b._ab; });
     else if (Z.o === "ab") liste.sort(function (a, b) { return b._ab - a._ab; });
-    else if (Z.o === "name") liste.sort(function (a, b) { return a.name.localeCompare(b.name, "de"); });
+    else if (Z.o === "name") liste.sort(function (a, b) { return nameHier(a).localeCompare(nameHier(b), document.documentElement.lang); });
     var n = aktive();
     document.getElementById("anzahl").innerHTML = liste.length + (liste.length === 1 ? " Stück" : " Stücke") + (n ? " · <button type='button' class='sw-link' id='zurueck'>Filter zurücksetzen</button>" : "");
     document.getElementById("filterknopf").textContent = "Filter" + (n ? " (" + n + ")" : "");
@@ -49,7 +52,7 @@
   }
   function inAdresse() {
     var h = Object.keys(Z).filter(function (k) { return Z[k]; }).map(function (k) { return k + "=" + encodeURIComponent(Z[k]); }).join("&");
-    try { history.replaceState(null, "", h ? "#" + h : location.pathname); } catch (x) {}
+    try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (x) {}
   }
   function ausAdresse() {
     Object.keys(Z).forEach(function (k) { Z[k] = ""; });

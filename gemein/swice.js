@@ -11,12 +11,13 @@
   var RECHT = [["recht/agb.html", "AGB"], ["recht/versand-rueckgabe.html", "Versand und Rückgabe"], ["recht/datenschutz.html", "Datenschutz"], ["recht/impressum.html", "Impressum"]];
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   /* Sprachumschalter. «seite» = Adresse der deutschen Seite ab «Website» (z. B. "produkt/1-x/"). Produkt- und Infoseiten gibt es in allen drei Sprachen,
-     Warenkorb und Kasse über «?l=»; sonst führt FR/EN zum Einstieg der Sprache (Geschenkfinder). Eingesetzt von den Buildern zwischen <!--sprache--> und <!--/sprache-->. */
+     Startseite, Kollektion, Kategorien, Merkliste, Konfiguratoren, Warenkorb und Kasse über «?l=»; sonst (Rechtstexte) führt FR/EN zur Startseite der Sprache. Eingesetzt von den Buildern zwischen <!--sprache--> und <!--/sprache-->. */
+  var EINE = /^(?:(?:index\.html)?(?=[?#]|$)|(?:shop|ringe|ohrschmuck|ketten|armbaender|merkliste|verlobungsringe|trauringe|konfigurator|warenkorb|kasse)\/)/;   // eine Datei für alle Sprachen, übersetzt im Browser
   function sprachen(basis, sprache, seite) {
-    var alle = /^(produkt\/|info\/(?!auf-bestellung))/.test(seite), korb = /^(warenkorb|kasse)\//.test(seite);
+    var alle = /^(produkt\/|info\/(?!auf-bestellung))/.test(seite), korb = EINE.test(seite);
     return "<!--sprache--><nav class='sw-sprache' aria-label='Sprache / Langue / Language'>" + [["de", "DE", "Deutsch"], ["fr", "FR", "Français"], ["en", "EN", "English"]].map(function (s) {
       var l = s[0], gleich = alle || korb || l === "de";
-      var ziel = korb ? seite + "?l=" + l : l === "de" ? seite : l + "/" + (alle ? seite : "info/geschenke.html");
+      var ziel = l === "de" ? seite : korb || !alle ? (korb && seite || "index.html") + "?l=" + l : l + "/" + seite;
       return '<a href="' + (basis + ziel || "./") + '" hreflang="' + l + '" lang="' + l + '" title="' + s[2] + '"' + (gleich ? " data-gleich" : "") + (l === sprache ? ' aria-current="true"' : "") + ">" + s[1] + "</a>";
     }).join("") + "</nav><!--/sprache-->";
   }
@@ -38,11 +39,11 @@
   rahmen.sprachen = sprachen;
   if (typeof module === "object" && module.exports) { module.exports = rahmen; return; }   // Aufruf aus Node (rahmen_bauen.js)
   var BASIS = new URL("../", document.currentScript.src).href;                 // Ordner «Website»
-  /* ---------- Sprache in Warenkorb und Kasse ----------
-     Es gibt nur eine Warenkorb- und Kassenseite. Von fr/- und en/-Seiten aus bekommt der Verweis «?l=fr|en»; dort übersetzt derselbe Übersetzer wie in der Vorschau. */
+  /* ---------- Sprache auf den Seiten mit einer Datei (EINE) ----------
+     Startseite, Kollektion, Warenkorb usw. gibt es nur einmal. Von fr/- und en/-Seiten aus bekommt der Verweis «?l=fr|en»; dort übersetzt derselbe Übersetzer wie in der Vorschau. */
   var PFAD = location.href.slice(BASIS.length).split(/[?#]/)[0];
   var SPRACHE = (/[?&]l=(de|en|fr)(&|$)/.exec(location.search) || /^(en|fr)\//.exec(PFAD) || [])[1];
-  // Sprache für diesen Tab merken: Shop, Kategorien und Startseite gibt es nur deutsch, von dort sollen Warenkorb, Produkt- und Infoseiten wieder in der Sprache erscheinen.
+  // Sprache für diesen Tab merken, damit auch Links ohne «?l=» in der Sprache bleiben.
   // Eine deutsche Produkt- oder Infoseite (Übersetzung vorhanden, also bewusst deutsch) beendet das.
   try {
     if (SPRACHE) sessionStorage.setItem("swice-sprache", SPRACHE);
@@ -51,17 +52,25 @@
   } catch (e) {}
   if (SPRACHE === "en" || SPRACHE === "fr") {
     var merke = function (e) {
-      var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.closest(".sw-sprache") || a.href.indexOf(BASIS) !== 0) return;
+      var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.closest(".sw-sprache") || a.href.indexOf(BASIS) !== 0 || a.getAttribute("href").charAt(0) === "#") return;
       var p = a.href.slice(BASIS.length);
-      if (/^(warenkorb|kasse)\//.test(p)) { if (!a.search) a.search = "?l=" + SPRACHE; }
+      if (EINE.test(p)) { if (!a.search) a.search = "?l=" + SPRACHE; }
       else { var m = /^(?:(?:en|fr)\/)?((?:produkt\/|info\/(?!auf-bestellung)).*)$/.exec(p); if (m && p !== SPRACHE + "/" + m[1]) a.href = BASIS + SPRACHE + "/" + m[1]; }
     };
     ["pointerdown", "click"].forEach(function (t) { document.addEventListener(t, merke, true); });
-    if (/^(warenkorb|kasse)\//.test(location.href.slice(BASIS.length))) {
+    if (EINE.test(location.href.slice(BASIS.length))) {
       window.SWICE_KORBSEITE = SPRACHE; document.documentElement.lang = SPRACHE;
-      var us = document.createElement("script"); us.src = BASIS + SPRACHE + "/" + SPRACHE + ".js";
-      us.onload = function () { var h = document.querySelector("h1"); if (h && window.SWICE_T) document.title = "Brillaure – " + window.SWICE_T(h.textContent); };
-      document.head.appendChild(us);
+      // erst zeigen, wenn übersetzt ist (kein Aufblitzen der deutschen Texte); spätestens nach 1,5 s oder bei einem Ladefehler
+      var zeig = function () { document.body.style.visibility = ""; }; document.body.style.visibility = "hidden"; setTimeout(zeig, 1500);
+      ["seiten", SPRACHE].forEach(function (n) {
+        var us = document.createElement("script"); us.async = false; us.src = BASIS + SPRACHE + "/" + n + ".js"; us.onerror = zeig;
+        if (n === SPRACHE) us.onload = function () {
+          var h = document.querySelector("h1"), neu = window.SWICE_T && window.SWICE_T(document.title);
+          if (neu) document.title = neu !== document.title || !h ? neu : "Brillaure – " + window.SWICE_T(h.textContent);
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", zeig); else zeig();
+        };
+        document.head.appendChild(us);
+      });
     }
   }
   /* ---------- Warenkorb ---------- */
@@ -121,7 +130,7 @@
     }); });
   }
   var nb = document.querySelector(".nachbar"), na = nb && nb.querySelector("[aria-current]"); if (na) nb.scrollLeft = na.offsetLeft - 16;   // Handy: Leiste zur aktiven Seite rollen
-  Array.prototype.forEach.call(document.querySelectorAll(".sw-kopf a, .sw-fuss a"), function (l) { if (l.getAttribute("href").indexOf("#") < 0 && l.href.replace(/index\.html$/, "") === hierher) l.setAttribute("aria-current", "page"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".sw-kopf a, .sw-fuss a"), function (l) { if (!l.closest(".sw-sprache") && l.getAttribute("href").indexOf("#") < 0 && l.href.replace(/index\.html$/, "") === hierher) l.setAttribute("aria-current", "page"); });
   /* Sprunglink für Tastatur und Vorlesegeräte */
   var ziel = document.getElementById("inhalt") || document.querySelector("main, [role=main]"), sp = document.querySelector(".sw-sprung");
   if (ziel && sp) { if (!ziel.id) ziel.id = "inhalt"; ziel.tabIndex = -1; sp.addEventListener("click", function (e) { e.preventDefault(); ziel.focus(); ziel.scrollIntoView(); }); }

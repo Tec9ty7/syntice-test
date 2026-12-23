@@ -10,6 +10,14 @@
 var FRX = (function () {
   "use strict";
   var EXAKT = {
+    "hier ca. 17 mm = Grösse 54": "ici env. 17 mm = taille 54",
+    "Länge in mm = Ringgrösse": "longueur en mm = taille",
+    "Ring liegt flach auf einem Lineal, gemessen wird der Innendurchmesser von Innenkante zu Innenkante": "Bague posée à plat sur une règle : on mesure le diamètre intérieur, d’un bord intérieur à l’autre",
+    "Papierstreifen liegt um den Finger; die Länge bis zur Markierung ist der Umfang und damit die Ringgrösse": "Bande de papier autour du doigt : la longueur jusqu’à la marque est la circonférence et donc la taille",
+    "Runde Steine von 0,25 bis 3 Karat im gleichen Massstab, 4,1 bis 9,4 Millimeter Durchmesser": "Pierres rondes de 0,25 à 3 carats à la même échelle, de 4,1 à 9,4 millimètres de diamètre",
+    "Seitenansicht eines geschliffenen Steins mit Tafel, Krone, Rundiste, Pavillon und Spitze": "Vue de profil d’une pierre taillée avec table, couronne, rondiste, pavillon et pointe",
+    "Kreise für die Ringgrössen 46 bis 66": "Cercles pour les tailles 46 à 66",
+    "Messstreifen mit Skala von 45 bis 68 Millimeter": "Bande de mesure graduée de 45 à 68 millimètres",
     "je Ohrhänger, als Diamantgrösse": "par boucle, équivalent diamant",
     "Dazu haben wir nichts. Stell eine Antwort auf «Egal».": "Aucune pièce ne correspond. Remettez une question sur «Peu importe».",
     "Kein Set in diesem Budget. Am nächsten liegen:": "Aucun duo dans ce budget. Les plus proches :",
@@ -329,8 +337,26 @@ var FRX = (function () {
     [/^(A–Z und 0–9, max\. )(\d+)$/, function (m) { return "A–Z et 0–9, max. " + m[2] + " caractères"; }],
     [/^für CHF (\d+) gibt es noch kein Stück\. Das günstigste kostet ab CHF (\d+)\.$/i, function (m) { return "Pour CHF " + m[1] + ", il n'y a pas encore de pièce. La moins chère coûte dès CHF " + m[2] + "."; }]
   ];
+  /* Texte der Seiten mit «?l=» (seitentexte.tsv): ganzer Text, «2. Schritt: Zusatz» oder Aufzählung mit Komma; null = nicht dabei */
+  function seite(L, s) {
+    function hat(x) { return Object.prototype.hasOwnProperty.call(L, x); }
+    if (hat(s)) return L[s];
+    var m = /^(\d\. )([^:]+)(?:: (.+))?$/.exec(s);
+    if (m && hat(m[2]) || m && tr1(m[2]) !== null) return m[1] + (hat(m[2]) ? L[m[2]] : tr1(m[2])) + (m[3] ? " : " + (hat(m[3]) ? L[m[3]] : m[3]) : "");
+    if ((m = /^Filter( \(\d+\))$/.exec(s))) return L.Filter + m[1];
+    if ((m = /^Kopieren hat nicht geklappt\. Link: (.+)$/.exec(s))) return "La copie n’a pas fonctionné. Lien : " + m[1];
+    if ((m = /^(\d+) mm breit$/.exec(s))) return m[1] + " mm de large";
+    var t = s.split(", "), dabei = false;
+    if (t.length < 2 || t.length > 6) return null;
+    var neu = t.map(function (x, k) {
+      var y = hat(x) ? L[x] : /^\d+ mm breit$/.test(x) ? seite(L, x) : null; if (y !== null) dabei = true; else y = tr1(x, k > 0);
+      return y === null ? x : k ? y.charAt(0).toLowerCase() + y.slice(1) : y;
+    });
+    return dabei ? neu.join(", ") : null;
+  }
   function tr1(s, teil) {   // ein Text ohne Rand-Leerraum; null = unverändert; teil: Stück hinter « · », nicht gross schreiben
     if (!s) return null;
+    if (typeof window !== "undefined" && window.SWICE_SEITEN) { var w = seite(window.SWICE_SEITEN, s); if (w !== null) return w; }
     if (Object.prototype.hasOwnProperty.call(EXAKT, s)) return EXAKT[s];
     var i, m, r;
     for (i = 0; i < MUSTER.length; i++) if ((m = MUSTER[i][0].exec(s))) return MUSTER[i][1](m);

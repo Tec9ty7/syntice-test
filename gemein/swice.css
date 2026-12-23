@@ -134,7 +134,7 @@ h1, h2, .text h1, .text h2 { font-family: var(--serif); font-weight: 400; letter
 .sw-karte .bild { background: var(--soft); color: var(--ink-2); }
 [hidden] { display: none !important; }   /* Klassen mit eigenem display dürfen «hidden» nicht aushebeln */
 .sw-karte .ki, .sw-karte .band { border-radius: 0; }
-.sw-karte .band { background: #fff; font-size: 12px; letter-spacing: .02em; padding: 3px 8px; }
+.sw-karte .band { background: #fff; font-size: 12px; letter-spacing: .02em; padding: 3px 8px; max-width: calc(100% - 60px); }
 .sw-karte .inhalt { padding: 12px 0 0; }
 .sw-karte .inhalt b { font-size: 14.5px; font-weight: 500; }
 .sw-karte .art { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.35; margin-top: 4px; }
@@ -338,6 +338,7 @@ div.drei-knoepfe button { width: 44px; height: 44px; }
 @media (max-width: 980px) { .sw-kopf nav.sw-sprache { grid-column: 1 / -1; grid-row: 1; justify-content: flex-end; margin: -10px -8px -6px 0; } .sw-logo, .sw-kopf nav.sw-neben { grid-row: 2; } }
 /* Handy: Menü bricht um, statt den letzten Punkt abzuschneiden (FR/EN) */
 @media (max-width: 640px) { .sw-kopf nav.sw-haupt { flex-wrap: wrap; overflow: visible; gap: 0 14px; font-size: 13px; } }
+@media (max-width: 385px) { .sw-kopf nav.sw-haupt { gap: 0 9px; font-size: 12px; } }
 /* Tippflächen 22.12.2026: allein stehende Textlinks mindestens 44 px hoch (unsichtbare Fläche, Layout unverändert); Links mitten im Fliesstext bleiben (WCAG 2.5.8) */
 #pinfo a, .produkt .liefer a, .produkt li > span > a, .text p > a:only-child, .text li > a:last-child, .kasse label a, .kasse p > a { position: relative; }
 #pinfo a::after, .produkt .liefer a::after, .produkt li > span > a::after, .text p > a:only-child::after, .text li > a:last-child::after, .kasse label a::after, .kasse p > a::after { content: ""; position: absolute; inset: -14px -6px; }
